@@ -1,6 +1,6 @@
 # CHANGELOG
 
-## Unreleased
+## v3.6.4 - 2026-11-28
 
 - AIP All-terrain, Boomer, Heavy, Infernodier, Raider, Sniper, and Tactical build Support Commanders
 - AIP Assault no longer builds Locusts, artillery bots, tactical missile bots, or advanced combat fabber bots
