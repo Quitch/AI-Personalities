@@ -1,8 +1,20 @@
 # CHANGELOG
 
+## v3.6.4 - 2026-11-28
+
+- AIP All-terrain, Boomer, Heavy, Infernodier, Raider, Sniper, and Tactical build Support Commanders
+- AIP Assault no longer builds Locusts, artillery bots, tactical missile bots, or advanced combat fabber bots
+- AIP Tactical builds anti-nuke launchers
+- AIP Platoon forms its largest amphibious platoons
+- AIP Heavy, Infernodier, Sniper, and Tactical add mobile radar and anti-nuke to land platoons, keep tactical missile bots with their artillery, and send Booms through teleporters
+- AIP Legonis Machina uses the Galactic War boss's unit mix: more naval, less land
+- AIP personalities send at most one mobile anti-nuke with each teleporting land platoon, and AIP Heavy, Infernodier, Sniper, and Tactical send at most one with each land platoon
+- AIP personalities send Locusts through teleporters
+- AIP personalities count only units that can join when they form land platoons
+
 ## v3.6.3 - 2026-10-17
 
-- Stock AI personalities behave as in the unmodded game again while Penchant AI is enabled: they build walls and combat fabber bots, build anti-air without waiting for enemy air, add mobile anti-nuke and radar to land platoons, and do not send Booms through teleporters
+- Stock AI personalities behave as in the unmodded game again while Penchant AI is enabled: they build combat fabber bots, build anti-air without waiting for enemy air, add mobile anti-nuke and radar to land platoons, and do not send Booms through teleporters
 - Penchant personalities pick up the same base game AI updates: they build walls (unless they skip basic defences), add mobile radar and anti-nuke to land platoons, wait for a naval threat before building naval defences, and build fighters and anti-air structures without waiting for enemy air
 - The stock Random AI no longer gives MLA-only Penchant personalities to faction commanders
 - AIP-Random no longer reveals its pick when the lobby refuses to start the game, such as when a player is not ready
