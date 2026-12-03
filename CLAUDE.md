@@ -209,13 +209,27 @@ Max template plus the stock transfer `Hover` and the Penchant AI Boom and Locust
 stale the same way: re-diff each against the base entry it mirrors and keep
 only the intentional differences. Issue #33 was this kind of drift from build 124683. A
 copy can also keep an old mod edit that a re-sync removed from the stock entry, as
-"Tactical - Advanced Air Defense" did (#39). The Close row of every Penchant-owned land
+"Tactical - Advanced Air Defense" did (#39). The Artillery and Fortress artillery entries
+subtract `(Orbital - Land)`, the base game's own term for structures in orbit, from
+their `UnitCountAroundBase` enemy structure count, unlike the stock artillery entries:
+`Structure` matches the Kessler, which moves in orbit, so the search is a column up to
+orbit and counts enemy structures in orbit, which artillery cannot hit (#64). The stock
+`Basic Artillery` (which Artillery still runs), `TML` and `Long Range Artillery` keep
+`Structure`. The Close row of every Penchant-owned land
 template (NoPercentage, and the Penchant AI Transfer templates) also subtracts
 `NukeDefense`, unlike base, so a platoon takes at most the one Ward its Defense row
 allows (#52). The NoPercentage and Platoon land attack builds subtract `SelfDestruct`
 from their pool count, unlike base, because their templates take no Booms (#56). The
 Penchant AI Transfer templates' anti-nuke row requires `Mobile`, unlike base, as the
-NoPercentage and GWO rows do, so no structure can join the platoon (#58).
+NoPercentage and GWO rows do, so no structure can join the platoon (#58). The Boom and
+Locust rows that the four Penchant-owned `_Transfer` templates add require it too
+(`Bot & Mobile & SelfDestruct`, `Bot & Mobile & Deconstruction`), as GWO's do: by the PA
+dev team's reading, a teleport platoon drops a unit that cannot teleport, and that unit
+never returns to the pool (#63). The `CanAttackWithPoolUnits*` tests in the `penchants/`
+platoon builds carry no `unit_type_string0`, unlike the base entries they mirror: the
+engine takes the pool units from the template and does not read that key (#63). Fortress
+has no wall build: `Fortress - Wall` had priority 0, which the engine never selects, and
+was deleted (#63).
 `modinfo.json`'s `build` field records the PA build the mod was last verified against.
 
 ### MLA-only personalities and `aipRandom`
@@ -280,8 +294,9 @@ stay in sync, but they **do** drift, and the drift is silent because nothing che
 On 2026-11-27, 25 of the 39 files both trees share were identical (the three
 `penchant_ai.json` files exist only here, by design). The drift has run both ways. This
 repo's resync of the shadowed base files to build 124683 (#30) has not reached GWO.
-GWO's Penchant fixes #542-#544 came back here as #37, #33 and #35. GWO tracks the fixes
-made here as #705 (#36), #706 (#33), #707 (#38), #708 (#42), #711 (#39), #724 (#52), #725 (#53) and #726 (#56). When
+GWO's Penchant fixes #542-#544 came back here as #37, #33 and #35, and its fixes #771-#773
+as #63. GWO tracks the fixes
+made here as #705 (#36), #706 (#33), #707 (#38), #708 (#42), #711 (#39), #724 (#52), #725 (#53), #726 (#56) and #790 (#64). When
 changing a penchant file, diff the GWO counterpart and port the change deliberately in
 whichever direction is correct, and before filing a Penchant bug, check whether GWO
 already fixed it. Expect to find pre-existing
