@@ -215,7 +215,15 @@ template (NoPercentage, and the Penchant AI Transfer templates) also subtracts
 allows (#52). The NoPercentage and Platoon land attack builds subtract `SelfDestruct`
 from their pool count, unlike base, because their templates take no Booms (#56). The
 Penchant AI Transfer templates' anti-nuke row requires `Mobile`, unlike base, as the
-NoPercentage and GWO rows do, so no structure can join the platoon (#58).
+NoPercentage and GWO rows do, so no structure can join the platoon (#58). The Boom and
+Locust rows of all four Penchant-owned `_Transfer` templates require it too
+(`Bot & Mobile & SelfDestruct`, `Bot & Mobile & Deconstruction`), unlike base: by the PA
+dev team's reading, a teleport platoon drops a unit that cannot teleport, and that unit
+never returns to the pool (#62). The `CanAttackWithPoolUnits*` tests in the `penchants/`
+platoon builds carry no `unit_type_string0`, unlike the base entries they mirror: the
+engine takes the pool units from the template and does not read that key (#62). Fortress
+has no wall build: `Fortress - Wall` had priority 0, which the engine never selects, and
+was deleted (#62).
 `modinfo.json`'s `build` field records the PA build the mod was last verified against.
 
 ### MLA-only personalities and `aipRandom`
@@ -280,7 +288,8 @@ stay in sync, but they **do** drift, and the drift is silent because nothing che
 On 2026-11-27, 25 of the 39 files both trees share were identical (the three
 `penchant_ai.json` files exist only here, by design). The drift has run both ways. This
 repo's resync of the shadowed base files to build 124683 (#30) has not reached GWO.
-GWO's Penchant fixes #542-#544 came back here as #37, #33 and #35. GWO tracks the fixes
+GWO's Penchant fixes #542-#544 came back here as #37, #33 and #35, and its fixes #771-#773
+as #62. GWO tracks the fixes
 made here as #705 (#36), #706 (#33), #707 (#38), #708 (#42), #711 (#39), #724 (#52), #725 (#53) and #726 (#56). When
 changing a penchant file, diff the GWO counterpart and port the change deliberately in
 whichever direction is correct, and before filing a Penchant bug, check whether GWO
