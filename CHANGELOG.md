@@ -1,6 +1,6 @@
 # CHANGELOG
 
-## Unreleased
+## v3.6.5 - 2026-12-03
 
 - AIP Artillery and Fortress's own artillery builds no longer count enemy orbital structures as targets
 
