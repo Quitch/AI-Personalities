@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- AIP Artillery and Fortress build less artillery against enemy orbital structures
+- AIP Artillery and Fortress's own artillery builds no longer count enemy orbital structures as targets
 
 ## v3.6.4 - 2026-11-28
 
