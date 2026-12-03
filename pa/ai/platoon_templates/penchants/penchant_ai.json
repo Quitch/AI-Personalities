@@ -9,13 +9,13 @@
           "squad": "Fast"
         },
         {
-          "unit_types": "Bot & SelfDestruct",
+          "unit_types": "Bot & Mobile & SelfDestruct",
           "min_count": 0,
           "max_count": 40,
           "squad": "Suicide"
         },
         {
-          "unit_types": "Bot & Deconstruction",
+          "unit_types": "Bot & Mobile & Deconstruction",
           "min_count": 0,
           "max_count": 40,
           "squad": "Fast"
@@ -79,13 +79,13 @@
           "squad": "Fast"
         },
         {
-          "unit_types": "Bot & SelfDestruct",
+          "unit_types": "Bot & Mobile & SelfDestruct",
           "min_count": 0,
           "max_count": -1,
           "squad": "Suicide"
         },
         {
-          "unit_types": "Bot & Deconstruction",
+          "unit_types": "Bot & Mobile & Deconstruction",
           "min_count": 0,
           "max_count": -1,
           "squad": "Fast"
