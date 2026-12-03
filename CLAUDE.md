@@ -209,7 +209,11 @@ Max template plus the stock transfer `Hover` and the Penchant AI Boom and Locust
 stale the same way: re-diff each against the base entry it mirrors and keep
 only the intentional differences. Issue #33 was this kind of drift from build 124683. A
 copy can also keep an old mod edit that a re-sync removed from the stock entry, as
-"Tactical - Advanced Air Defense" did (#39). The Close row of every Penchant-owned land
+"Tactical - Advanced Air Defense" did (#39). The Artillery and Fortress artillery entries
+subtract `(Orbital & FabOrbBuild)` from their `UnitCountAroundBase` enemy structure
+count, unlike base: `Structure` matches the Kessler, which moves in orbit, so the search
+is a column up to orbit and would count enemy structures in orbit, which artillery
+cannot hit (#64). The Close row of every Penchant-owned land
 template (NoPercentage, and the Penchant AI Transfer templates) also subtracts
 `NukeDefense`, unlike base, so a platoon takes at most the one Ward its Defense row
 allows (#52). The NoPercentage and Platoon land attack builds subtract `SelfDestruct`

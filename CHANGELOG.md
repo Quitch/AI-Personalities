@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## Unreleased
+
+- AIP Artillery and Fortress no longer build artillery against enemy orbital structures
+
 ## v3.6.4 - 2026-11-28
 
 - AIP All-terrain, Boomer, Heavy, Infernodier, Raider, Sniper, and Tactical build Support Commanders
