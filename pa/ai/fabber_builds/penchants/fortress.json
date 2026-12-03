@@ -1562,50 +1562,6 @@
       }
     },
     {
-      "name": "Fortress - Wall",
-      "to_build": "Wall",
-      "instance_count": 1,
-      "priority": 0,
-      "base_sort": "FromPerimeter",
-      "builders": ["AnyBasicFabber", "AnyAdvancedFabber"],
-      "build_conditions": [
-        [
-          {
-            "test_type": "HasPersonalityTag",
-            "string0": "Fortress",
-            "boolean": true
-          },
-          { "test_type": "CanAffordBuildDemand" },
-          {
-            "test_type": "UnitCountInBase",
-            "unit_type_string0": "Structure & Defense",
-            "compare0": ">=",
-            "value0": 1
-          },
-          { "test_type": "CanFindPlaceToBuild", "string0": "Wall" }
-        ]
-      ],
-      "placement_rules": {
-        "placement_type": "FromMainBasePerimeter",
-        "unit_count_rules": [
-          {
-            "unit_type_string": "Structure & Defense - AirDefense",
-            "alliance": "Ally",
-            "compare_type": ">=",
-            "range": 8,
-            "count": 1
-          },
-          {
-            "unit_type_string": "Structure & Wall",
-            "alliance": "Ally",
-            "compare_type": "<",
-            "range": 20,
-            "count": 4
-          }
-        ]
-      }
-    },
-    {
       "name": "Fortress - Umbrella",
       "to_build": "Umbrella",
       "instance_count": 1,
