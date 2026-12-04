@@ -23,8 +23,8 @@ function penchantAI() {
         percent_naval: 0,
         percent_orbital: 0,
       },
-      aipAllTerrainMla: {
-        display_name: "!LOC:AIP All-terrain" + " (MLA)",
+      aipAllTerrain: {
+        display_name: "!LOC:AIP All-terrain",
         personality_tags: [
           "Default",
           "PreventsWaste",
@@ -43,12 +43,12 @@ function penchantAI() {
         percent_naval: 0.45,
         percent_orbital: 0.05,
       },
-      aipArtilleryMla: {
-        display_name: "!LOC:AIP Artillery" + " (MLA)",
+      aipArtillery: {
+        display_name: "!LOC:AIP Artillery",
         personality_tags: ["Default", "PreventsWaste", "Artillery"],
       },
-      aipAssaultMla: {
-        display_name: "!LOC:AIP Assault" + " (MLA)",
+      aipAssault: {
+        display_name: "!LOC:AIP Assault",
         personality_tags: [
           "PreventsWaste",
           "Assault",
@@ -61,8 +61,8 @@ function penchantAI() {
           "PenchantT2Naval",
         ],
       },
-      aipBoomerMla: {
-        display_name: "!LOC:AIP Boomer" + " (MLA)",
+      aipBoomer: {
+        display_name: "!LOC:AIP Boomer",
         personality_tags: [
           "Default",
           "PreventsWaste",
@@ -124,8 +124,8 @@ function penchantAI() {
         min_basic_fabbers: 4,
         min_advanced_fabbers: 1,
       },
-      aipFortressMla: {
-        display_name: "!LOC:AIP Fortress" + " (MLA)",
+      aipFortress: {
+        display_name: "!LOC:AIP Fortress",
         personality_tags: [
           "Default",
           "PreventsWaste",
@@ -151,8 +151,8 @@ function penchantAI() {
         metal_demand_check: 0.75,
         energy_demand_check: 0.85,
       },
-      aipHeavyMla: {
-        display_name: "!LOC:AIP Heavy" + " (MLA)",
+      aipHeavy: {
+        display_name: "!LOC:AIP Heavy",
         personality_tags: [
           "PreventsWaste",
           "Heavy",
@@ -166,8 +166,8 @@ function penchantAI() {
           "PenchantT2Naval",
         ],
       },
-      aipInfernodierMla: {
-        display_name: "!LOC:AIP Infernodier" + " (MLA)",
+      aipInfernodier: {
+        display_name: "!LOC:AIP Infernodier",
         personality_tags: [
           "PreventsWaste",
           "Infernodier",
@@ -207,8 +207,8 @@ function penchantAI() {
         adv_eco_mod: 3,
         adv_eco_mod_alone: 2,
       },
-      aipMinelayerMla: {
-        display_name: "!LOC:AIP Minelayer" + " (MLA)",
+      aipMinelayer: {
+        display_name: "!LOC:AIP Minelayer",
         personality_tags: ["PreventsWaste", "Minelayer"],
       },
       aipNaval: {
@@ -219,8 +219,8 @@ function penchantAI() {
         percent_naval: 0.75,
         percent_orbital: 0,
       },
-      aipNukerMla: {
-        display_name: "!LOC:AIP Nuker" + " (MLA)",
+      aipNuker: {
+        display_name: "!LOC:AIP Nuker",
         adv_eco_mod: 1,
         personality_tags: ["Default", "PreventsWaste", "Nuker"],
       },
@@ -236,8 +236,8 @@ function penchantAI() {
         display_name: "!LOC:AIP Platoon",
         personality_tags: ["PreventsWaste", "Platoon", "PenchantPlatoon"],
       },
-      aipRaiderMla: {
-        display_name: "!LOC:AIP Raider" + " (MLA)",
+      aipRaider: {
+        display_name: "!LOC:AIP Raider",
         personality_tags: [
           "PreventsWaste",
           "Raider",
@@ -275,8 +275,8 @@ function penchantAI() {
         min_basic_fabbers: 2,
         min_advanced_fabbers: 1,
       },
-      aipSniperMla: {
-        display_name: "!LOC:AIP Sniper" + " (MLA)",
+      aipSniper: {
+        display_name: "!LOC:AIP Sniper",
         personality_tags: [
           "PreventsWaste",
           "Sniper",
@@ -311,8 +311,8 @@ function penchantAI() {
         metal_demand_check: 0.75,
         energy_demand_check: 0.85,
       },
-      aipTacticalMla: {
-        display_name: "!LOC:AIP Tactical (MLA)",
+      aipTactical: {
+        display_name: "!LOC:AIP Tactical",
         percent_vehicle: 0.25,
         percent_bot: 0.45,
         personality_tags: [
@@ -347,6 +347,30 @@ function penchantAI() {
         min_basic_fabbers: 4,
       },
     };
+    var factions = ["MLA", "Legion", "Bugs", "Exiles"];
+    var factionSupport = {
+      aipAllTerrain: ["MLA", "Legion"],
+      aipArtillery: ["MLA", "Legion"],
+      aipAssault: ["MLA", "Legion"],
+      aipBoomer: ["MLA", "Legion"],
+      aipFortress: ["MLA", "Legion"],
+      aipHeavy: ["MLA", "Legion"],
+      aipInfernodier: ["MLA", "Legion"],
+      aipMinelayer: ["MLA", "Legion"],
+      aipNuker: ["MLA", "Legion"],
+      aipRaider: ["MLA", "Legion"],
+      aipSniper: ["MLA", "Legion"],
+      aipTactical: ["MLA", "Legion"],
+    };
+
+    var factionSuffix = function (name) {
+      var supported = factionSupport[name];
+      if (!supported || _.difference(factions, supported).length === 0) {
+        return "";
+      }
+      return " (" + supported.join(", ") + ")";
+    };
+
     var aipCompletePersonalities = _.mapValues(
       aipPersonalities,
       function (personality, name) {
@@ -355,6 +379,7 @@ function penchantAI() {
           personality
         );
         result.name = name;
+        result.display_name = result.display_name + factionSuffix(name);
         result.personality_tags = result.personality_tags.concat("PenchantAI");
         return result;
       }
@@ -363,44 +388,53 @@ function penchantAI() {
     _.assign(model.aiPersonalities(), aipCompletePersonalities);
     model.aiPersonalities.valueHasMutated();
 
-    var isMLA = function (slot) {
-      var mlaCommanders = [
-        "/pa/units/commanders/imperial_",
-        "/pa/units/commanders/quad_",
-        "/pa/units/commanders/raptor_",
-        "/pa/units/commanders/tank_",
-      ];
-      return _.some(mlaCommanders, function (commander) {
-        return _.startsWith(slot.commander(), commander);
+    var previous = model.previousAIPersonality();
+    if (
+      _.endsWith(previous, "Mla") &&
+      aipCompletePersonalities[previous.slice(0, -3)]
+    ) {
+      model.previousAIPersonality(previous.slice(0, -3));
+    }
+
+    var commanderFactions = [
+      { faction: "MLA", prefixes: ["imperial_", "quad_", "raptor_", "tank_"] },
+      { faction: "Legion", prefixes: ["l_"] },
+    ];
+
+    var slotFaction = function (slot) {
+      var folder = "/pa/units/commanders/";
+      var commander = slot.commander() || "";
+      if (!_.startsWith(commander, folder)) {
+        return null;
+      }
+      var name = commander.slice(folder.length);
+      var match = _.find(commanderFactions, function (candidate) {
+        return _.some(candidate.prefixes, function (prefix) {
+          return _.startsWith(name, prefix);
+        });
       });
+      return match ? match.faction : null;
     };
 
-    var validPersonalities = function (personalityNames) {
-      return _.filter(personalityNames, function (name) {
-        return !_.startsWith(name, "aipRandom");
-      });
-    };
-
-    var isMlaPersonality = function (name) {
-      return _.endsWith(name, "Mla");
+    var supports = function (name, faction) {
+      var supported = factionSupport[name];
+      return !supported || _.includes(supported, faction);
     };
 
     var filterValidPersonalities = function (slot) {
-      var aipPersonalityNames = _.keys(aipCompletePersonalities);
-      var noMlaPersonalities = _.reject(aipPersonalityNames, isMlaPersonality);
-
-      if (isMLA(slot)) {
-        return validPersonalities(aipPersonalityNames);
-      }
-      return validPersonalities(noMlaPersonalities);
+      var faction = slotFaction(slot);
+      return _.filter(_.keys(aipCompletePersonalities), function (name) {
+        return !_.startsWith(name, "aipRandom") && supports(name, faction);
+      });
     };
 
-    var stockRandomPersonalities = function () {
+    var stockRandomPersonalities = function (slot) {
+      var faction = slotFaction(slot);
       return _.filter(model.aiPersonalityNames(), function (name) {
         return (
           !_.startsWith(name, "Idle") &&
           !_.includes(name, "Random") &&
-          !isMlaPersonality(name)
+          supports(name, faction)
         );
       });
     };
@@ -415,8 +449,8 @@ function penchantAI() {
           var chosenPersonality;
           if (personality === "aipRandom") {
             chosenPersonality = _.sample(filterValidPersonalities(slot));
-          } else if (personality === "Random" && !isMLA(slot)) {
-            chosenPersonality = _.sample(stockRandomPersonalities());
+          } else if (personality === "Random" && slotFaction(slot) !== "MLA") {
+            chosenPersonality = _.sample(stockRandomPersonalities(slot));
           }
           if (chosenPersonality) {
             slot.aiPersonality(chosenPersonality);
