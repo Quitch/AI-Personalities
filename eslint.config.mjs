@@ -173,6 +173,17 @@ export default defineConfig([
       "lodash/prefer-wrapper-method": "off",
     },
   },
+  {
+    // Dev-only Node tooling (export-ignore): never loaded by PA, so modern syntax is fine.
+    files: ["scripts/**/*.js"],
+    languageOptions: {
+      ecmaVersion: "latest",
+      sourceType: "commonjs",
+      globals: {
+        ...globals.node,
+      },
+    },
+  },
   // Prettier config last to disable conflicting rules
   prettier,
 ]);
