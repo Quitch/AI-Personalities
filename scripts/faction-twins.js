@@ -1,7 +1,8 @@
 "use strict";
 // node scripts/faction-twins.js --write|--check <faction> <source dir> --media <PA media dir>
-// Generates pa/ai/*_builds/penchants/<faction>/ and pa/ai/unit_maps/penchant_<faction>.json
-// from the MLA penchant files, the faction's build files, and scripts/factions/<faction>.js.
+// Generates pa/ai/*_builds/penchants/<faction>/ from the MLA penchant files, the faction's
+// build files, and scripts/factions/<faction>.js, plus pa/ai/unit_maps/penchant_<faction>.json
+// when the config's unitMap names units (otherwise --write removes that file).
 // Each twin of a penchant entry is gated "<behaviour tag> true". A factory that a
 // personality's suppressors empty and no twin refills gets the faction's own combat entries
 // back under the behaviour tag. --check regenerates in memory and reports drift.

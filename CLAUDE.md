@@ -259,7 +259,8 @@ covered too. **A faction entry is gated wherever the stock shadows gate its MLA
 counterpart** (user ruling, 2026-12-04): the suppressors by factory and tier,
 `PenchantAI` on the AA bots and the combat fabber vehicle (stock gates its AA builds and
 Basic Combat Fabber Bot that way), and the T1 naval suppressor on the Frigate and the
-Corvette Intel entry. The rule applies to entries that name a unit: Legion's land
+Corvette Intel entry. The Starcannon's Advanced AA Bot stays ungated, as stock's unit
+cannon has no advanced anti-air entry. The rule applies to entries that name a unit: Legion's land
 transfer platoon builds stay ungated (user ruling, 2026-12-04), because the stock and
 Penchant AI transfer pools select by unit type with no faction filter, so a Legion army
 already gets Penchant's transfer swap as a Legion Absurd army gets stock's, and runs
@@ -274,7 +275,9 @@ penchant entry with its unit names translated ("translated" mode). `--write` pri
 mode and any change it could not apply for every twin; read that output after a
 re-sync. Unit mapping comes from the faction's own entry names (`Legion - <stock
 name>`) and the user's rulings in the faction config (`units`, `personalityUnits`,
-`extraTwins`, `overrides`). `suppressorTwins` twins MLA entries that test a Penchant tag
+`extraTwins`, `overrides`). `stockUnits: true` adds the base game's unit map to the
+faction's for the generator and the lint, for a faction whose factories build stock
+units under stock keys. `suppressorTwins` twins MLA entries that test a Penchant tag
 `true`: the Penchant AI anti-air builds go to `penchants/legion/penchant_ai.json`, and
 "MissleShip - AA" to `penchants/legion/suppressors.json`. `suppressedCopies` adds
 one-at-a-time copies of `Legion - Frigate` and `Legion - Corvette - Intel` there, under

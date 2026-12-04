@@ -13,7 +13,9 @@ module.exports = {
   // "- Intel" entries, fighters, Support Commander) stay ungated. Where the stock shadows
   // gate an MLA entry, its Legion counterpart is gated the same way: the AA bots and
   // the combat fabber vehicle take PenchantAI (see suppressorTwins), and the Frigate and
-  // "Legion - Corvette - Intel" take the T1 naval suppressor (see suppressedCopies).
+  // "Legion - Corvette - Intel" take the T1 naval suppressor (see suppressedCopies). The
+  // Starcannon's "Legion - Advanced AA Bot" stays ungated: stock's unit cannon has no
+  // advanced anti-air entry to match.
   shadows: {
     "factory_builds/legion_factory_land_builds.json": {
       "Legion - Basic Assault Bot": "PenchantT1Bot",
