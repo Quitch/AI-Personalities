@@ -7,7 +7,6 @@ module.exports = {
   version: "1.34.4-124743",
   entryPrefix: "Legion - ",
   pairing: "name",
-  unitMaps: ["unit_maps/legion.json"],
 
   // Suppressor per entry, by factory and tier. Entries not listed (fabbers, scouts,
   // "- Intel" entries, fighters, Support Commander) stay ungated. Where the stock shadows
