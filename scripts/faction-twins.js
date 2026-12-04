@@ -59,11 +59,34 @@ function context(faction, sourceDir, media) {
     files: {},
     log: [],
     made: [],
+    named: new Set(),
   };
+}
+
+// A condition fix renames the unit types of a twin's counts (`types`), where the faction
+// types its unit unlike the stock unit, and inserts tests (`add`) before the placement
+// test in every group, where the faction's own entry lacks a cap stock has.
+function fixConditions(entry, fix) {
+  for (const group of entry.build_conditions) {
+    for (const condition of group) {
+      const type = (fix.types || {})[condition.unit_type_string0];
+      if (type) {
+        condition.unit_type_string0 = type;
+      }
+    }
+    const at = group.findIndex((c) => c.test_type === "CanFindPlaceToBuild");
+    group.splice(at < 0 ? group.length : at, 0, ...data.clone(fix.add || []));
+  }
 }
 
 function add(ctx, file, entry, mode, report, tag) {
   Object.assign(entry, (ctx.faction.overrides || {})[entry.name]);
+  const fix = (ctx.faction.conditionFixes || {})[entry.name];
+  if (fix) {
+    fixConditions(entry, fix);
+    report.push("condition fix");
+  }
+  ctx.named.add(entry.name);
   const target = file.replace(
     "/penchants/",
     "/penchants/" + ctx.faction.dir + "/"
@@ -107,8 +130,8 @@ function stockSource(ctx, name, entry, file) {
 }
 
 // The faction entry mirrors the stock entry when the names pair or the conditions match.
-// A faction with alwaysDelta starts every twin from its own entry, which keeps tests
-// only the faction's entries carry (Bugs' research tokens).
+// A faction with alwaysDelta starts every twin that has a stock source from its own entry,
+// which keeps tests only the faction's entries carry (Bugs' research tokens).
 function mirrors(ctx, base, source) {
   if (!base || !source) {
     return false;
@@ -128,16 +151,10 @@ function mirrors(ctx, base, source) {
 
 function twinOf(ctx, tag, penchant, file, unit, sourceName, namePrefix) {
   const isCannon = penchant.builders.every((b) => b === "UnitCannon");
-  if (isCannon && !ctx.canBuild(ctx.cannon, unit)) {
+  if (isCannon && !(ctx.cannon && ctx.canBuild(ctx.cannon, unit))) {
+    const why = ctx.cannon ? ctx.cannon + " cannot build it" : "no unit cannon";
     ctx.log.push(
-      file +
-        ": " +
-        penchant.name +
-        " -> " +
-        unit +
-        " skipped: " +
-        ctx.cannon +
-        " cannot build it"
+      file + ": " + penchant.name + " -> " + unit + " skipped: " + why
     );
     return null;
   }
@@ -370,6 +387,14 @@ function build(faction, sourceDir, media) {
   suppressorTwins(ctx);
   suppressedCopies(ctx);
   fallbackTwins(ctx);
+  for (const name of [
+    ...Object.keys(faction.overrides || {}),
+    ...Object.keys(faction.conditionFixes || {}),
+  ]) {
+    if (!ctx.named.has(name)) {
+      throw new Error("override or condition fix for unknown twin " + name);
+    }
+  }
   const outputs = {};
   for (const [file, entries] of Object.entries(ctx.files)) {
     outputs[file] = { build_list: entries };

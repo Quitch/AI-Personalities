@@ -306,7 +306,7 @@ Three facts the design rests on (tested 2026-12-04, labs 124743, local server):
   Penchant ones.
 
 **Bugs** (`scripts/factions/bugs.js`, source the Community Mods zip) differs from Legion
-in three ways:
+in four ways:
 
 - **Unit pairings come from Queller-AI's `docs/factions.md`** (Bug Faction section),
   because Bugs' own entries are named after Bugs units and its basic land entries all
@@ -315,9 +315,14 @@ in three ways:
   combat entries take `PenchantT1Bot` and the Basic Hive's `PenchantT1Vehicle`, as the
   hives are typed, whatever the unit's own type. The Advanced Hive is typed both, so
   either T2 land suppressor gates it (a gate map value can be a list of tags).
-- **Every twin starts from Bugs' own entry** (`alwaysDelta`): Bugs locks units behind
-  research, and only its own entries carry the `UnitCount` tests on the unlock tokens.
-  `stockUnits` lets the checks accept the MLA ships that Bugs' naval hives build.
+- **Every twin with a stock source starts from Bugs' own entry** (`alwaysDelta`): Bugs
+  locks units behind research, and only its own entries carry the `UnitCount` tests on
+  the unlock tokens. A penchant entry with no stock source is still translated, without
+  Bugs' tests; none of those targets a locked unit. `stockUnits` lets the checks accept
+  the MLA ships that Bugs' naval hives build.
+- **A delta carries only what the penchant changed**, so where Bugs' own entry lacks a
+  cap that stock has, or types its unit unlike the stock unit, `conditionFixes` adds the
+  cap or renames the count's types for that twin.
 
 All-terrain builds only `Hover` and `Amphibious` units where the faction has them
 (user ruling, 2026-12-04). Minelayer does not support Bugs: it has no mines.
