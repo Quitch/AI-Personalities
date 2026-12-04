@@ -143,7 +143,8 @@ module.exports = {
   },
 
   // All-terrain builds only Hover and Amphibious units (user ruling, 2026-12-04): the
-  // Crocodile, and the Puma and Cyclops in place of the Slammer.
+  // Crocodile, and the Puma and Cyclops in place of the Slammer. Its suppressors empty
+  // the basic bot and advanced naval factories, so the fallback gives those back.
   personalityUnits: {
     AllTerrain: {
       BasicAssaultBot: [],
