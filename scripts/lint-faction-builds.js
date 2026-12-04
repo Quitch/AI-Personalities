@@ -6,6 +6,8 @@
 // because the builder's buildable_types accept the unit. A pair that fails the second
 // test makes the engine log "not able to do" for every attempt. A faction with stockUnits
 // builds base-game units too (Bugs' naval hives build MLA ships), so the stock map counts.
+// A faction config's stockNames lists the stock keys its own entries name; the base
+// game's map is always loaded, so they resolve.
 const path = require("node:path");
 const data = require("./lib/ai-data.js");
 const unitTypes = require("./lib/unit-types.js");
@@ -37,6 +39,17 @@ function shippedFiles(faction) {
   );
 }
 
+function stockNames(faction, media) {
+  const stock = data.unitMap(data.stockAiFiles(media));
+  const out = {};
+  for (const name of faction.stockNames || []) {
+    if (stock[name]) {
+      out[name] = stock[name];
+    }
+  }
+  return out;
+}
+
 function context(faction, sourceDir, media) {
   const sourceAi = data.aiFiles(path.join(sourceDir, "pa", "ai"));
   const known = new Set();
@@ -49,6 +62,7 @@ function context(faction, sourceDir, media) {
     faction: faction,
     map: {
       ...(faction.stockUnits ? data.unitMap(data.stockAiFiles(media)) : {}),
+      ...stockNames(faction, media),
       ...data.unitMap(sourceAi),
       ...data.unitMap(data.aiFiles(data.REPO_AI)),
     },
