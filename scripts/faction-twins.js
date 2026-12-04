@@ -37,7 +37,11 @@ function context(faction, sourceDir, media) {
       names[stockKey] = unit.faction[0];
     }
   }
-  const map = { ...data.unitMap(sourceAi), ...faction.unitMap };
+  const map = {
+    ...(faction.stockUnits ? data.unitMap(data.stockAiFiles(media)) : {}),
+    ...data.unitMap(sourceAi),
+    ...faction.unitMap,
+  };
   const catalogue = unitTypes.catalogue(media, sourceDir);
   return {
     faction: faction,
@@ -363,17 +367,23 @@ function build(faction, sourceDir, media) {
   for (const [file, entries] of Object.entries(ctx.files)) {
     outputs[file] = { build_list: entries };
   }
-  outputs["unit_maps/penchant_" + faction.dir + ".json"] = {
-    unit_map: faction.unitMap,
-  };
+  if (Object.keys(faction.unitMap || {}).length) {
+    outputs[unitMapFile(faction)] = { unit_map: faction.unitMap };
+  }
   return { outputs: outputs, log: ctx.log };
 }
 
+function unitMapFile(faction) {
+  return "unit_maps/penchant_" + faction.dir + ".json";
+}
+
 function strayFiles(faction, outputs) {
+  const unitMap = path.join(data.REPO_AI, unitMapFile(faction));
   return ["factory_builds", "fabber_builds"]
     .flatMap((dir) =>
       data.listJson(path.join(data.REPO_AI, dir, "penchants", faction.dir))
     )
+    .concat(fs.existsSync(unitMap) ? [unitMap] : [])
     .map((file) => data.rel(data.REPO_AI, file))
     .filter((file) => !outputs[file]);
 }

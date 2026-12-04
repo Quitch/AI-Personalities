@@ -4,7 +4,8 @@
 // unit-map name they use exists in the faction's map or this repo's, and every builder
 // can build what it is given, either because the faction's own AI data pairs them or
 // because the builder's buildable_types accept the unit. A pair that fails the second
-// test makes the engine log "not able to do" for every attempt.
+// test makes the engine log "not able to do" for every attempt. A faction with stockUnits
+// builds base-game units too (Bugs' naval hives build MLA ships), so the stock map counts.
 const path = require("node:path");
 const data = require("./lib/ai-data.js");
 const unitTypes = require("./lib/unit-types.js");
@@ -38,11 +39,6 @@ function shippedFiles(faction) {
 
 function context(faction, sourceDir, media) {
   const sourceAi = data.aiFiles(path.join(sourceDir, "pa", "ai"));
-  const ownMap = path.join(
-    data.REPO_AI,
-    "unit_maps",
-    "penchant_" + faction.dir + ".json"
-  );
   const known = new Set();
   for (const item of data.buildEntries(sourceAi)) {
     for (const builder of item.entry.builders || []) {
@@ -51,7 +47,11 @@ function context(faction, sourceDir, media) {
   }
   return {
     faction: faction,
-    map: { ...data.unitMap(sourceAi), ...data.readJson(ownMap).unit_map },
+    map: {
+      ...(faction.stockUnits ? data.unitMap(data.stockAiFiles(media)) : {}),
+      ...data.unitMap(sourceAi),
+      ...data.unitMap(data.aiFiles(data.REPO_AI)),
+    },
     catalogue: unitTypes.catalogue(media, sourceDir),
     known: known,
   };
