@@ -268,6 +268,11 @@
       "builders": ["LegionFactoryBasicBot"],
       "build_conditions": [
         [
+          {
+            "test_type": "HasPersonalityTag",
+            "string0": "PenchantAI",
+            "boolean": false
+          },
           { "test_type": "AloneOnPlanet", "boolean": false },
           { "test_type": "CanAffordBuildDemand" },
           {
@@ -286,6 +291,11 @@
           }
         ],
         [
+          {
+            "test_type": "HasPersonalityTag",
+            "string0": "PenchantAI",
+            "boolean": false
+          },
           { "test_type": "AloneOnPlanet", "boolean": false },
           { "test_type": "CanAffordBuildDemand" },
           {
@@ -306,6 +316,11 @@
         ],
         [
           {
+            "test_type": "HasPersonalityTag",
+            "string0": "PenchantAI",
+            "boolean": false
+          },
+          {
             "test_type": "BaseThreatRatio",
             "string0": "Air",
             "string1": "AntiAir",
@@ -314,6 +329,11 @@
           }
         ],
         [
+          {
+            "test_type": "HasPersonalityTag",
+            "string0": "PenchantAI",
+            "boolean": false
+          },
           { "test_type": "AloneOnPlanet", "boolean": true },
           { "test_type": "CanAffordBuildDemand" },
           {
@@ -344,6 +364,11 @@
       "builders": ["LegionFactoryBasicVehicle"],
       "build_conditions": [
         [
+          {
+            "test_type": "HasPersonalityTag",
+            "string0": "PenchantAI",
+            "boolean": false
+          },
           { "test_type": "AloneOnPlanet", "boolean": false },
           { "test_type": "CanAffordBuildDemand" },
           { "test_type": "CanDeployLandFromBase", "boolean": true },
@@ -356,6 +381,11 @@
           }
         ],
         [
+          {
+            "test_type": "HasPersonalityTag",
+            "string0": "PenchantAI",
+            "boolean": false
+          },
           { "test_type": "AloneOnPlanet", "boolean": true },
           { "test_type": "CanAffordBuildDemand" },
           {
@@ -924,6 +954,11 @@
       "builders": ["LegionFactoryAdvancedBot"],
       "build_conditions": [
         [
+          {
+            "test_type": "HasPersonalityTag",
+            "string0": "PenchantAI",
+            "boolean": false
+          },
           { "test_type": "AloneOnPlanet", "boolean": false },
           { "test_type": "CanAffordBuildDemand" },
           {
@@ -942,6 +977,11 @@
           }
         ],
         [
+          {
+            "test_type": "HasPersonalityTag",
+            "string0": "PenchantAI",
+            "boolean": false
+          },
           { "test_type": "AloneOnPlanet", "boolean": false },
           { "test_type": "CanAffordBuildDemand" },
           {
@@ -962,6 +1002,11 @@
         ],
         [
           {
+            "test_type": "HasPersonalityTag",
+            "string0": "PenchantAI",
+            "boolean": false
+          },
+          {
             "test_type": "BaseThreatRatio",
             "string0": "Air",
             "string1": "AntiAir",
@@ -970,6 +1015,11 @@
           }
         ],
         [
+          {
+            "test_type": "HasPersonalityTag",
+            "string0": "PenchantAI",
+            "boolean": false
+          },
           { "test_type": "AloneOnPlanet", "boolean": true },
           { "test_type": "CanAffordBuildDemand" },
           {

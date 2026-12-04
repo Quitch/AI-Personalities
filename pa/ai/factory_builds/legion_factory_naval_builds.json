@@ -86,6 +86,11 @@
       "builders": ["LegionFactoryBasicNaval"],
       "build_conditions": [
         [
+          {
+            "test_type": "HasPersonalityTag",
+            "string0": "PenchantT1Naval",
+            "boolean": false
+          },
           { "test_type": "AloneOnPlanet", "boolean": false },
           { "test_type": "CanAffordBuildDemand" },
           {
@@ -104,6 +109,11 @@
           }
         ],
         [
+          {
+            "test_type": "HasPersonalityTag",
+            "string0": "PenchantT1Naval",
+            "boolean": false
+          },
           { "test_type": "AloneOnPlanet", "boolean": false },
           { "test_type": "CanAffordBuildDemand" },
           {
@@ -123,6 +133,11 @@
           }
         ],
         [
+          {
+            "test_type": "HasPersonalityTag",
+            "string0": "PenchantT1Naval",
+            "boolean": false
+          },
           {
             "test_type": "BaseThreatRatio",
             "string0": "Air",

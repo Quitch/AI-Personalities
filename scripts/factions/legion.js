@@ -10,13 +10,17 @@ module.exports = {
   unitMaps: ["unit_maps/legion.json", "unit_maps/penchant_legion.json"],
 
   // Suppressor per entry, by factory and tier. Entries not listed (fabbers, scouts,
-  // "- Intel" entries, fighters, AA, combat fabbers, Support Commander) stay ungated,
-  // except "Legion - Corvette - Intel": see suppressedCopies.
+  // "- Intel" entries, fighters, Support Commander) stay ungated. Where the stock shadows
+  // gate an MLA entry, its Legion counterpart is gated the same way: the AA bots and
+  // the combat fabber vehicle take PenchantAI (see suppressorTwins), and the Frigate and
+  // "Legion - Corvette - Intel" take the T1 naval suppressor (see suppressedCopies).
   shadows: {
     "factory_builds/legion_factory_land_builds.json": {
       "Legion - Basic Assault Bot": "PenchantT1Bot",
       "Legion - Basic Sniper Bot": "PenchantT1Bot",
       "Legion - Suicide Bot": "PenchantT1Bot",
+      "Legion - Basic AA Bot": "PenchantAI",
+      "Legion - Basic Combat Fabber Vehicle": "PenchantAI",
       "Legion - Light Laser Tank": "PenchantT1Vehicle",
       "Legion - Basic Armor Tank": "PenchantT1Vehicle",
       "Legion - Amphibious Tank": "PenchantT1Vehicle",
@@ -25,6 +29,7 @@ module.exports = {
       "Legion - Advanced Artillery Bot": "PenchantT2Bot",
       "Legion - Advanced Heavy Bot": "PenchantT2Bot",
       "Legion - Advanced Suicide Bot": "PenchantT2Bot",
+      "Legion - Advanced AA Bot": "PenchantAI",
       "Legion - Advanced Laser Tank": "PenchantT2Vehicle",
       "Legion - Advanced Armor Tank": "PenchantT2Vehicle",
       "Legion - Advanced Artillery Vehicle": "PenchantT2Vehicle",
@@ -38,6 +43,7 @@ module.exports = {
     },
     "factory_builds/legion_factory_naval_builds.json": {
       "Legion - Destroyer": "PenchantT1Naval",
+      "Legion - Frigate": "PenchantT1Naval",
       "Legion - Attack Sub": "PenchantT1Naval",
       "Legion - Corvette - Intel": "PenchantT1Naval",
       "Legion - Corvette": "PenchantT1Naval",
@@ -48,6 +54,7 @@ module.exports = {
     },
     "factory_builds/legion_factory_sc_builds.json": {
       "Legion - Basic Assault Bot": "PenchantT1Bot",
+      "Legion - Basic AA Bot": "PenchantAI",
       "Legion - Basic Sniper Bot": "PenchantT1Bot",
       "Legion - Light Laser Tank": "PenchantT1Vehicle",
       "Legion - Amphibious Tank": "PenchantT1Vehicle",
@@ -140,6 +147,7 @@ module.exports = {
     },
     Raider: { MissileSub: [], NanoSwarm: [] },
     Tactical: { TML: ["LegionDefenseAdvancedTactical"] },
+    PenchantAI: { FlakTank: ["LegionBotAdvancedAA"] },
   },
 
   // Field changes after generation, by twin name. The Necromancer is All-terrain's only
@@ -184,9 +192,15 @@ module.exports = {
   ],
 
   // Gated faction entries that a suppressing personality still runs, changed by `set`.
-  // Stock "Gunboat - Intel" builds one scout at a time; Legion's Corvette entry has no
-  // limit, so without this a T1 naval suppressor would still build Corvettes freely.
+  // On MLA those personalities build one anti-air Frigate ("Frigate - AA") and one
+  // scout ("Gunboat - Intel") at a time; Legion's own entries have no limit.
   suppressedCopies: [
+    {
+      file: "factory_builds/legion_factory_naval_builds.json",
+      entry: "Legion - Frigate",
+      tag: "PenchantT1Naval",
+      set: { instance_count: 1 },
+    },
     {
       file: "factory_builds/legion_factory_naval_builds.json",
       entry: "Legion - Corvette - Intel",
@@ -195,9 +209,33 @@ module.exports = {
     },
   ],
 
-  // Entries in this repo's stock shadows that test a suppressor true. Legion's own
-  // Frigate entry is already the anti-air build, so it stays ungated and needs no twin.
+  // MLA entries in this repo that test a Penchant tag true, twinned for Legion: the
+  // Penchant AI anti-air builds (they wait for enemy air when alone) and "MissleShip - AA".
   suppressorTwins: [
+    {
+      file: "factory_builds/penchants/penchant_ai.json",
+      entry: "Penchant AI - Basic AA Bot",
+      stock: "Basic AA Bot",
+      tag: "PenchantAI",
+      prefix: "Penchant AI",
+      out: "penchant_ai.json",
+    },
+    {
+      file: "factory_builds/penchants/penchant_ai.json",
+      entry: "Penchant AI - Basic AA Bot - UC",
+      stock: "Basic AA Bot - UC",
+      tag: "PenchantAI",
+      prefix: "Penchant AI",
+      out: "penchant_ai.json",
+    },
+    {
+      file: "factory_builds/penchants/penchant_ai.json",
+      entry: "Penchant AI - Advanced AA Vehicle",
+      stock: "Advanced AA Vehicle",
+      tag: "PenchantAI",
+      prefix: "Penchant AI",
+      out: "penchant_ai.json",
+    },
     {
       file: "factory_builds/factory_naval_builds.json",
       entry: "MissleShip - AA",

@@ -44,6 +44,11 @@
       "builders": ["LegionOrbitalAdvancedCannon"],
       "build_conditions": [
         [
+          {
+            "test_type": "HasPersonalityTag",
+            "string0": "PenchantAI",
+            "boolean": false
+          },
           { "test_type": "EnemyAirPresenceOnPlanet", "boolean": true },
           { "test_type": "CanAffordBuildDemand" }
         ]
