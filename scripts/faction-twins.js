@@ -239,9 +239,11 @@ function suppressorTwins(ctx) {
     if (!penchant) {
       throw new Error("suppressor twin " + spec.entry + " not found");
     }
-    const target = kind(spec.file) + "/penchants/suppressors.json";
+    const out = spec.out || "suppressors.json";
+    const target = kind(spec.file) + "/penchants/" + out;
     for (const unit of unitsFor(ctx, spec.tag, penchant.to_build)) {
-      const args = [spec.tag, penchant, spec.file, unit, spec.stock, null];
+      const prefix = spec.prefix || null;
+      const args = [spec.tag, penchant, spec.file, unit, spec.stock, prefix];
       const result = twinOf(ctx, ...args);
       if (result) {
         add(ctx, target, result.twin, result.mode, result.report, spec.tag);
@@ -296,9 +298,14 @@ function byBuilder(entries) {
   return out;
 }
 
-function emptied(ctx, gated, suppressors, behaviour, builder) {
+// A factory is emptied when nothing unlimited is left in it: no faction entry that the
+// personality's tags leave ungated, and no twin under one of its tags.
+function emptied(ctx, gated, carried, builder) {
   const refilled = ctx.made.some(
-    (m) => behaviour.includes(m.tag) && m.entry.builders.includes(builder)
+    (m) =>
+      carried.has(m.tag) &&
+      m.entry.instance_count === -1 &&
+      m.entry.builders.includes(builder)
   );
   const survivors = ctx.own.filter(function (o) {
     const g = gated.find(
@@ -307,7 +314,7 @@ function emptied(ctx, gated, suppressors, behaviour, builder) {
     return (
       o.entry.builders.includes(builder) &&
       o.entry.instance_count === -1 &&
-      !(g && suppressors.has(g.tag))
+      !(g && carried.has(g.tag))
     );
   });
   return !refilled && !survivors.length;
@@ -317,7 +324,7 @@ function fallbackTwins(ctx) {
   const gated = gatedEntries(ctx);
   for (const p of Object.values(personalities.personalities())) {
     const behaviour = p.tags.filter((t) => Object.hasOwn(ctx.mla, t));
-    const suppressors = new Set(p.tags.filter((t) => t.startsWith("Penchant")));
+    const carried = new Set(p.tags);
     const tag = behaviour[0];
     const home =
       tag && ctx.mla[tag].find((i) => kind(i.file) === "factory_builds");
@@ -325,10 +332,13 @@ function fallbackTwins(ctx) {
       continue;
     }
     const removed = gated.filter(
-      (g) => suppressors.has(g.tag) && kind(g.file) === "factory_builds"
+      (g) =>
+        data.isSuppressor(g.tag) &&
+        carried.has(g.tag) &&
+        kind(g.file) === "factory_builds"
     );
     for (const [builder, list] of Object.entries(byBuilder(removed))) {
-      if (!emptied(ctx, gated, suppressors, behaviour, builder)) {
+      if (!emptied(ctx, gated, carried, builder)) {
         continue;
       }
       const suffix = builder === ctx.cannon ? " - UC" : "";

@@ -101,6 +101,12 @@ function isGate(condition, tag) {
   );
 }
 
+// Suppressors stop a tier of default builds (PenchantT1Bot ...); PenchantAI only swaps
+// an entry for Penchant's own version of it.
+function isSuppressor(tag) {
+  return /^PenchantT[0-9]/.test(tag);
+}
+
 function isPenchantGate(condition) {
   return (
     isGate(condition) &&
@@ -250,6 +256,7 @@ module.exports = {
   gate: gate,
   isGate: isGate,
   isPenchantGate: isPenchantGate,
+  isSuppressor: isSuppressor,
   listJson: listJson,
   loadFaction: loadFaction,
   parseArgs: parseArgs,

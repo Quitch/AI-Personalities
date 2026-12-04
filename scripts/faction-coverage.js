@@ -24,6 +24,12 @@ function gatedFor(entry, tags) {
   return Array.from(gates(entry, false)).some((t) => tags.has(t));
 }
 
+function suppressedFor(entry, tags) {
+  return Array.from(gates(entry, false)).some(
+    (t) => data.isSuppressor(t) && tags.has(t)
+  );
+}
+
 function twinFiles(faction, dirs) {
   return dirs
     .flatMap((dir) =>
@@ -53,7 +59,7 @@ function coverage(personality, factories, shadows, twins) {
   let empty = 0;
   for (const factory of factories) {
     const here = shadows.filter((e) => e.builders.includes(factory));
-    if (!here.some((e) => gatedFor(e, tags))) {
+    if (!here.some((e) => suppressedFor(e, tags))) {
       continue;
     }
     const ungated = here.filter(
@@ -114,7 +120,9 @@ function main() {
   const twins = twinFiles(faction, ["factory_builds"]);
   const factories = Array.from(
     new Set(
-      shadows.filter((e) => gates(e, false).size).flatMap((e) => e.builders)
+      shadows
+        .filter((e) => Array.from(gates(e, false)).some(data.isSuppressor))
+        .flatMap((e) => e.builders)
     )
   ).sort(data.compareText);
 
