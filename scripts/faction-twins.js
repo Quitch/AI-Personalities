@@ -236,7 +236,7 @@ function suppressorTwins(ctx) {
   for (const spec of ctx.faction.suppressorTwins || []) {
     const shadow = data.readJson(path.join(data.REPO_AI, spec.file));
     const penchant = shadow.build_list.find((e) => e.name === spec.entry);
-    const target = kind(spec.file) + "/penchants/naval_aa.json";
+    const target = kind(spec.file) + "/penchants/suppressors.json";
     for (const unit of unitsFor(ctx, spec.tag, penchant.to_build)) {
       const args = [spec.tag, penchant, spec.file, unit, spec.stock, null];
       const result = twinOf(ctx, ...args);
@@ -244,6 +244,23 @@ function suppressorTwins(ctx) {
         add(ctx, target, result.twin, result.mode, result.report, spec.tag);
       }
     }
+  }
+}
+
+function suppressedCopies(ctx) {
+  for (const spec of ctx.faction.suppressedCopies || []) {
+    const source = path.join(ctx.sourceDir, "pa", "ai", spec.file);
+    const entry = data
+      .readJson(source)
+      .build_list.find((e) => e.name === spec.entry);
+    if (!entry) {
+      throw new Error("suppressed copy " + spec.entry + " not found");
+    }
+    const twin = data.withGate(entry, spec.tag, true);
+    Object.assign(twin, spec.set);
+    twin.name = "Penchant - " + entry.name;
+    const target = kind(spec.file) + "/penchants/suppressors.json";
+    add(ctx, target, twin, "copy under " + spec.tag, [], spec.tag);
   }
 }
 
@@ -322,6 +339,7 @@ function build(faction, sourceDir, media) {
   penchantTwins(ctx);
   extraTwins(ctx);
   suppressorTwins(ctx);
+  suppressedCopies(ctx);
   fallbackTwins(ctx);
   const outputs = {};
   for (const [file, entries] of Object.entries(ctx.files)) {

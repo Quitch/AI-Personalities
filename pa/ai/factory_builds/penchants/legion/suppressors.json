@@ -96,6 +96,60 @@
           }
         ]
       ]
+    },
+    {
+      "name": "Penchant - Legion - Corvette - Intel",
+      "to_build": "LegionNavalBasicScout",
+      "instance_count": 1,
+      "priority": 98,
+      "max_num_assisters": 10,
+      "builders": ["LegionFactoryBasicNaval"],
+      "build_conditions": [
+        [
+          {
+            "test_type": "HasPersonalityTag",
+            "string0": "PenchantT1Naval",
+            "boolean": true
+          },
+          { "test_type": "BaseThreatened", "boolean": false },
+          {
+            "test_type": "UnitCountOnPlanet",
+            "unit_type_string0": "Air & Factory",
+            "compare0": "<",
+            "value0": 1
+          },
+          {
+            "test_type": "UnitCountPerPlanetRadius",
+            "unit_type_string0": "(Naval & Basic & Offense & Mobile & Custom1) - Fabber - Construction - AirDefense - Sub - Titan",
+            "compare0": "<",
+            "value0": 150
+          },
+          { "test_type": "CanDeployNavalFromBase", "boolean": true },
+          { "test_type": "HaveFullPlanetIntel", "boolean": false }
+        ],
+        [
+          {
+            "test_type": "HasPersonalityTag",
+            "string0": "PenchantT1Naval",
+            "boolean": true
+          },
+          { "test_type": "BaseThreatened", "boolean": false },
+          {
+            "test_type": "UnitCountOnPlanet",
+            "unit_type_string0": "Air & Factory",
+            "compare0": "<",
+            "value0": 1
+          },
+          {
+            "test_type": "UnitCountOnPlanet",
+            "unit_type_string0": "(Naval & Basic & Offense & Mobile & Custom1) - Fabber - Construction - AirDefense - Sub - Titan",
+            "compare0": "<",
+            "value0": 1
+          },
+          { "test_type": "CanDeployNavalFromBase", "boolean": true },
+          { "test_type": "HaveFullPlanetIntel", "boolean": false }
+        ]
+      ]
     }
   ]
 }

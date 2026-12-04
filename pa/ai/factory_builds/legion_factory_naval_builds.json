@@ -142,6 +142,11 @@
       "builders": ["LegionFactoryBasicNaval"],
       "build_conditions": [
         [
+          {
+            "test_type": "HasPersonalityTag",
+            "string0": "PenchantT1Naval",
+            "boolean": false
+          },
           { "test_type": "BaseThreatened", "boolean": false },
           {
             "test_type": "UnitCountOnPlanet",
@@ -159,6 +164,11 @@
           { "test_type": "HaveFullPlanetIntel", "boolean": false }
         ],
         [
+          {
+            "test_type": "HasPersonalityTag",
+            "string0": "PenchantT1Naval",
+            "boolean": false
+          },
           { "test_type": "BaseThreatened", "boolean": false },
           {
             "test_type": "UnitCountOnPlanet",

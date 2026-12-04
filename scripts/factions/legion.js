@@ -10,7 +10,8 @@ module.exports = {
   unitMaps: ["unit_maps/legion.json", "unit_maps/penchant_legion.json"],
 
   // Suppressor per entry, by factory and tier. Entries not listed (fabbers, scouts,
-  // "- Intel" entries, fighters, AA, combat fabbers, Support Commander) stay ungated.
+  // "- Intel" entries, fighters, AA, combat fabbers, Support Commander) stay ungated,
+  // except "Legion - Corvette - Intel": see suppressedCopies.
   shadows: {
     "factory_builds/legion_factory_land_builds.json": {
       "Legion - Basic Assault Bot": "PenchantT1Bot",
@@ -38,6 +39,7 @@ module.exports = {
     "factory_builds/legion_factory_naval_builds.json": {
       "Legion - Destroyer": "PenchantT1Naval",
       "Legion - Attack Sub": "PenchantT1Naval",
+      "Legion - Corvette - Intel": "PenchantT1Naval",
       "Legion - Corvette": "PenchantT1Naval",
       "Legion - Battleship": "PenchantT2Naval",
       "Legion - Advanced Frigate": "PenchantT2Naval",
@@ -178,6 +180,18 @@ module.exports = {
       tag: "Fortress",
       entry: "Legion - Shield - Threat",
       like: "Fortress - Advanced Land Defense - Threat",
+    },
+  ],
+
+  // Gated faction entries that a suppressing personality still runs, changed by `set`.
+  // Stock "Gunboat - Intel" builds one scout at a time; Legion's Corvette entry has no
+  // limit, so without this a T1 naval suppressor would still build Corvettes freely.
+  suppressedCopies: [
+    {
+      file: "factory_builds/legion_factory_naval_builds.json",
+      entry: "Legion - Corvette - Intel",
+      tag: "PenchantT1Naval",
+      set: { instance_count: 1 },
     },
   ],
 
