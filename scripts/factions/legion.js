@@ -4,10 +4,10 @@
 module.exports = {
   name: "Legion",
   mod: "com.pa.legion-expansion-server",
-  version: "1.34.3-124743",
+  version: "1.34.4-124743",
   entryPrefix: "Legion - ",
   pairing: "name",
-  unitMaps: ["unit_maps/legion.json", "unit_maps/penchant_legion.json"],
+  unitMaps: ["unit_maps/legion.json"],
 
   // Suppressor per entry, by factory and tier. Entries not listed (fabbers, scouts,
   // "- Intel" entries, fighters, Support Commander) stay ungated. Where the stock shadows
@@ -96,12 +96,7 @@ module.exports = {
 
   dir: "legion",
 
-  // Units Legion's unit map lacks, under Penchant's own keys.
-  unitMap: {
-    PenchantLegionLandMine: {
-      spec_id: "/pa/units/land/l_land_mine/l_land_mine.json",
-    },
-  },
+  unitMap: {},
 
   // Stock builder key -> Legion builder key, for builders no paired entry names.
   builders: {
@@ -124,7 +119,7 @@ module.exports = {
     DroneCarrier: "LegionNavalAdvancedDestroyer",
     Gunboat: "LegionNavalBasicScout",
     HoverTank: null,
-    LandMine: "PenchantLegionLandMine",
+    LandMine: "LegionDefenseBasicMine",
     MiniUnitCannon: null,
     MissileSub: "LegionNavalAdvancedDestroyer",
     MissleShip: "LegionNavalAdvancedTactical",

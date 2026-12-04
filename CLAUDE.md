@@ -202,8 +202,8 @@ single most important invariant in this repo.
 Consequently, only the files that actually needed a gate are shipped here - unlike
 `GW-AI-Overhaul`'s `pa/ai_penchant/`, this is not a complete AI tree, and the stock
 unit maps, `neural_networks/`, `ai_config.json` and the untouched build files are left
-to the base game. The faction shadows and `unit_maps/penchant_legion.json` (see "Faction
-support" below) are the only other files under `pa/ai/` outside `penchants/`. Note also that TITANS' versions of most of these files live under `pa_ex1/ai/` on
+to the base game. The faction shadows (see "Faction support" below) are the only other
+files under `pa/ai/` outside `penchants/`. Note also that TITANS' versions of most of these files live under `pa_ex1/ai/` on
 disk but are addressed as `/pa/ai/...` at runtime, which is why the mod's copies sit at
 `pa/ai/` - when diffing against the base install, check `pa_ex1/ai/` first and fall back
 to `pa/ai/`.
@@ -283,9 +283,11 @@ time while Legion's own entries have no limit. Where a personality's suppressors
 factory and no
 twin refills it, the generator re-adds the faction's own combat entries for that
 factory under the behaviour tag, so a manually picked personality never idles a
-factory. `pa/ai/unit_maps/penchant_legion.json` names Legion units Legion's map lacks
-(the Spoiler land mine). `faction-coverage.js` prints the personality x factory matrix
-and fails on an empty factory or a `factionSupport` row that the twins do not back.
+factory. The Spoiler twins in `penchants/legion/minelayer.json` use Legion's own
+`LegionDefenseBasicMine` key, which Legion's unit map has from 1.34.4. A faction
+config's `unitMap` can name units a faction's map lacks, under Penchant's own keys;
+Legion needs none. `faction-coverage.js` prints the personality x factory matrix and
+fails on an empty factory or a `factionSupport` row that the twins do not back.
 
 Three facts the design rests on (tested 2026-12-04, labs 124743, local server):
 
@@ -296,9 +298,8 @@ Three facts the design rests on (tested 2026-12-04, labs 124743, local server):
   machines. A side effect, accepted by the user: Penchant's copies of
   `platoon_land_builds.json` and `platoon_templates.json` beat Exiles' copies.
 - **Absent faction.** Without Legion, its keys resolve to nothing and the engine never
-  evaluates those entries, so the shadows and twins are inert. The one trace is a single
-  `ERROR Error opening struct UnitSpec spec "/pa/units/land/l_land_mine/l_land_mine.json"`
-  per game, when `penchant_legion.json` loads.
+  evaluates those entries, so the shadows and twins are inert and leave nothing in the
+  logs.
 - **Sources are the published release**, not a faction repo's development branch, and
   the config records the version (`version`). When the faction releases AI changes,
   re-run both `--check`s against the new release, then `--write` and review the diff.
