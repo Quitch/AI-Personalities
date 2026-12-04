@@ -4,16 +4,18 @@
 module.exports = {
   name: "Legion",
   mod: "com.pa.legion-expansion-server",
-  version: "1.34.3-124743",
+  version: "1.34.4-124743",
   entryPrefix: "Legion - ",
   pairing: "name",
-  unitMaps: ["unit_maps/legion.json", "unit_maps/penchant_legion.json"],
+  unitMaps: ["unit_maps/legion.json"],
 
   // Suppressor per entry, by factory and tier. Entries not listed (fabbers, scouts,
   // "- Intel" entries, fighters, Support Commander) stay ungated. Where the stock shadows
   // gate an MLA entry, its Legion counterpart is gated the same way: the AA bots and
   // the combat fabber vehicle take PenchantAI (see suppressorTwins), and the Frigate and
-  // "Legion - Corvette - Intel" take the T1 naval suppressor (see suppressedCopies).
+  // "Legion - Corvette - Intel" take the T1 naval suppressor (see suppressedCopies). The
+  // Starcannon's "Legion - Advanced AA Bot" stays ungated: stock's unit cannon has no
+  // advanced anti-air entry to match.
   shadows: {
     "factory_builds/legion_factory_land_builds.json": {
       "Legion - Basic Assault Bot": "PenchantT1Bot",
@@ -96,12 +98,7 @@ module.exports = {
 
   dir: "legion",
 
-  // Units Legion's unit map lacks, under Penchant's own keys.
-  unitMap: {
-    PenchantLegionLandMine: {
-      spec_id: "/pa/units/land/l_land_mine/l_land_mine.json",
-    },
-  },
+  unitMap: {},
 
   // Stock builder key -> Legion builder key, for builders no paired entry names.
   builders: {
@@ -124,7 +121,7 @@ module.exports = {
     DroneCarrier: "LegionNavalAdvancedDestroyer",
     Gunboat: "LegionNavalBasicScout",
     HoverTank: null,
-    LandMine: "PenchantLegionLandMine",
+    LandMine: "LegionDefenseBasicMine",
     MiniUnitCannon: null,
     MissileSub: "LegionNavalAdvancedDestroyer",
     MissleShip: "LegionNavalAdvancedTactical",
