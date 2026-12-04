@@ -200,9 +200,10 @@ is not expressed through such a gate silently retunes the vanilla AI.** That is 
 single most important invariant in this repo.
 
 Consequently, only the files that actually needed a gate are shipped here - unlike
-`GW-AI-Overhaul`'s `pa/ai_penchant/`, this is not a complete AI tree, and `unit_maps/`,
-`neural_networks/`, `ai_config.json` and the untouched build files are left to the base
-game. Note also that TITANS' versions of most of these files live under `pa_ex1/ai/` on
+`GW-AI-Overhaul`'s `pa/ai_penchant/`, this is not a complete AI tree, and the stock
+unit maps, `neural_networks/`, `ai_config.json` and the untouched build files are left
+to the base game. The faction shadows and `unit_maps/penchant_legion.json` (see "Faction
+support" below) are the only other files under `pa/ai/` outside `penchants/`. Note also that TITANS' versions of most of these files live under `pa_ex1/ai/` on
 disk but are addressed as `/pa/ai/...` at runtime, which is why the mod's copies sit at
 `pa/ai/` - when diffing against the base install, check `pa_ex1/ai/` first and fall back
 to `pa/ai/`.
@@ -280,8 +281,10 @@ Three facts the design rests on (tested 2026-12-04, labs 124743, local server):
   `priority` is **90**. Raising it to 99 or above makes the faction shadows lose on some
   machines. A side effect, accepted by the user: Penchant's copies of
   `platoon_land_builds.json` and `platoon_templates.json` beat Exiles' copies.
-- **Absent faction.** Without Legion, its keys resolve to nothing; the engine never
-  evaluates those entries and logs nothing. The shadows and twins are inert then.
+- **Absent faction.** Without Legion, its keys resolve to nothing and the engine never
+  evaluates those entries, so the shadows and twins are inert. The one trace is a single
+  `ERROR Error opening struct UnitSpec spec "/pa/units/land/l_land_mine/l_land_mine.json"`
+  per game, when `penchant_legion.json` loads.
 - **Sources are the published release**, not a faction repo's development branch, and
   the config records the version (`version`). When the faction releases AI changes,
   re-run both `--check`s against the new release, then `--write` and review the diff.
