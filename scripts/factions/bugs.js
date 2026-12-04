@@ -13,7 +13,8 @@ module.exports = {
   entryPrefix: "Bugs - ",
   pairing: "name",
   dir: "bugs",
-  // Every twin starts from Bugs' own entry, which keeps its research-token tests.
+  // Every twin with a stock source starts from Bugs' own entry, which keeps its
+  // research-token tests.
   alwaysDelta: true,
   // The naval hives build MLA ships under the base game's keys.
   stockUnits: true,
@@ -195,7 +196,9 @@ module.exports = {
 
   // Queller models the Alpha Boomer on the Boom. Fortress keeps the Bugs-only defences,
   // aligned by role (user ruling, 2026-12-04): the Acid Turret like the Laser Defense
-  // Tower, the Lilu Nest like the Pelter, and its anti-air entries like the flak.
+  // Tower, the Lilu Nest like the Pelter, and its anti-air entries like the flak. Bugs'
+  // two artillery Lilu Nest entries differ only in their cap, which the Pelter's cap
+  // replaces, so their twins come out the same.
   extraTwins: [
     { tag: "Boomer", entry: "Bugs - Alpha Boomer", like: "Boomer - Boom Bot" },
     {

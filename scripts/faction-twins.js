@@ -65,28 +65,43 @@ function context(faction, sourceDir, media) {
 
 // A condition fix renames the unit types of a twin's counts (`types`), where the faction
 // types its unit unlike the stock unit, and inserts tests (`add`) before the placement
-// test in every group, where the faction's own entry lacks a cap stock has.
+// test in every group, where the faction's own entry lacks a cap stock has. A type that
+// renames nothing fails the run, so a re-sync cannot drop a fix silently.
 function fixConditions(entry, fix) {
+  const types = fix.types || {};
+  const renamed = new Set();
   for (const group of entry.build_conditions) {
     for (const condition of group) {
-      const type = (fix.types || {})[condition.unit_type_string0];
-      if (type) {
-        condition.unit_type_string0 = type;
+      for (const field of ["unit_type_string0", "unit_type_string1"]) {
+        if (Object.hasOwn(types, condition[field])) {
+          renamed.add(condition[field]);
+          condition[field] = types[condition[field]];
+        }
       }
     }
     const at = group.findIndex((c) => c.test_type === "CanFindPlaceToBuild");
     group.splice(at < 0 ? group.length : at, 0, ...data.clone(fix.add || []));
   }
+  const unused = Object.keys(types).filter((t) => !renamed.has(t));
+  if (unused.length) {
+    throw new Error(
+      "condition fix for " +
+        entry.name +
+        " renamed nothing: " +
+        unused.join(", ")
+    );
+  }
 }
 
 function add(ctx, file, entry, mode, report, tag) {
-  Object.assign(entry, (ctx.faction.overrides || {})[entry.name]);
-  const fix = (ctx.faction.conditionFixes || {})[entry.name];
+  const key = entry.name;
+  Object.assign(entry, (ctx.faction.overrides || {})[key]);
+  const fix = (ctx.faction.conditionFixes || {})[key];
   if (fix) {
     fixConditions(entry, fix);
     report.push("condition fix");
   }
-  ctx.named.add(entry.name);
+  ctx.named.add(key);
   const target = file.replace(
     "/penchants/",
     "/penchants/" + ctx.faction.dir + "/"
