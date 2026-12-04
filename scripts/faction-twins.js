@@ -236,6 +236,9 @@ function suppressorTwins(ctx) {
   for (const spec of ctx.faction.suppressorTwins || []) {
     const shadow = data.readJson(path.join(data.REPO_AI, spec.file));
     const penchant = shadow.build_list.find((e) => e.name === spec.entry);
+    if (!penchant) {
+      throw new Error("suppressor twin " + spec.entry + " not found");
+    }
     const target = kind(spec.file) + "/penchants/suppressors.json";
     for (const unit of unitsFor(ctx, spec.tag, penchant.to_build)) {
       const args = [spec.tag, penchant, spec.file, unit, spec.stock, null];
@@ -255,6 +258,11 @@ function suppressedCopies(ctx) {
       .build_list.find((e) => e.name === spec.entry);
     if (!entry) {
       throw new Error("suppressed copy " + spec.entry + " not found");
+    }
+    if ((ctx.faction.shadows[spec.file] || {})[spec.entry] !== spec.tag) {
+      throw new Error(
+        "suppressed copy " + spec.entry + " is not gated " + spec.tag
+      );
     }
     const twin = data.withGate(entry, spec.tag, true);
     Object.assign(twin, spec.set);
