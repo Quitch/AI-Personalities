@@ -42,7 +42,10 @@ function unsupportedTags(faction, mla) {
   const listed = faction.unsupported || [];
   const tags = new Set();
   for (const key of listed) {
-    const own = all[key] ? behaviourTags(mla, all[key]) : [];
+    if (!all[key]) {
+      throw new Error("unsupported personality " + key + " not found");
+    }
+    const own = behaviourTags(mla, all[key]);
     if (!own.length) {
       throw new Error(
         "unsupported personality " + key + " has no behaviour tag"
