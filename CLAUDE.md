@@ -355,7 +355,9 @@ manual pick plays Exiles' own build lists with the same `PenchantAI` exceptions.
 
 All-terrain builds only `Hover` and `Amphibious` units where the faction has them
 (user ruling, 2026-12-04): on Exiles, the Crocodile, Puma, and Cyclops, unlimited as
-Exiles' own entries are. Minelayer does not support Bugs: it has no mines.
+Exiles' own entries are. Its suppressors empty Exiles' basic bot and advanced naval
+factories, so the fallback gives those back Exiles' own basic bots and advanced ships.
+Minelayer does not support Bugs: it has no mines.
 
 These files exist only here. GWO's `pa/ai_penchant/` has none, and its `races.js`
 keeps Penchant MLA-only.
