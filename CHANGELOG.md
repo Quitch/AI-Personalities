@@ -2,8 +2,9 @@
 
 ## Unreleased
 
+- AIP All-terrain, Artillery, Assault, Boomer, Fortress, Heavy, Infernodier, Nuker, Raider, Sniper, and Tactical support Bugs: they build the Bug Faction's equivalents of their units, and Random can give them to Bugs commanders
 - AIP All-terrain, Artillery, Assault, Boomer, Fortress, Heavy, Infernodier, Minelayer, Nuker, Raider, Sniper, and Tactical support Legion: they build Legion's equivalents of their units, and Random can give them to Legion commanders
-- Personality names in the lobby list the factions they support, such as "AIP Raider (MLA, Legion)"
+- Personality names in the lobby list the factions they support, such as "AIP Raider (MLA, Legion, Bugs)"
 - With Exiles enabled, every AI uses Penchant AI's land platoon builds and templates instead of Exiles' versions
 
 ## v3.6.5 - 2026-12-03
