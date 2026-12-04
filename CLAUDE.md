@@ -266,7 +266,11 @@ penchant entry with its unit names translated ("translated" mode). `--write` pri
 mode and any change it could not apply for every twin; read that output after a
 re-sync. Unit mapping comes from the faction's own entry names (`Legion - <stock
 name>`) and the user's rulings in the faction config (`units`, `personalityUnits`,
-`extraTwins`, `overrides`). Where a personality's suppressors empty a factory and no
+`extraTwins`, `overrides`). `penchants/legion/suppressors.json` holds the entries that
+test a suppressor tag `true`: the Legion twin of "MissleShip - AA" (`suppressorTwins`)
+and a one-at-a-time copy of `Legion - Corvette - Intel` (`suppressedCopies`), which the
+gate map gates because Legion's own entry has no instance limit, unlike stock
+`Gunboat - Intel`. Where a personality's suppressors empty a factory and no
 twin refills it, the generator re-adds the faction's own combat entries for that
 factory under the behaviour tag, so a manually picked personality never idles a
 factory. `pa/ai/unit_maps/penchant_legion.json` names Legion units Legion's map lacks
