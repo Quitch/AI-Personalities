@@ -116,14 +116,20 @@ function isPenchantGate(condition) {
   );
 }
 
+// A gate map value is one tag or a list of tags.
+function tagList(value) {
+  return Array.isArray(value) ? value : [value];
+}
+
 function clone(value) {
   return JSON.parse(JSON.stringify(value));
 }
 
-function withGate(entry, tag, value) {
+function withGate(entry, tags, value) {
   const copy = clone(entry);
+  const gates = tagList(tags).map((tag) => gate(tag, value));
   copy.build_conditions = copy.build_conditions.map(function (group) {
-    return [gate(tag, value)].concat(group);
+    return gates.concat(group);
   });
   return copy;
 }
@@ -266,6 +272,7 @@ module.exports = {
   rel: rel,
   specRoots: specRoots,
   stockAiFiles: stockAiFiles,
+  tagList: tagList,
   syncFiles: syncFiles,
   unitInfo: unitInfo,
   unitMap: unitMap,

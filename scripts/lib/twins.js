@@ -340,12 +340,14 @@ function translateEntry(penchant, unit, base, ctx) {
   if (base) {
     twin.builders = data.clone(base.builders);
   } else {
-    twin.builders = penchant.builders.map(function (b) {
-      if (!ctx.builders[b]) {
-        report.push("no faction builder for " + b);
-      }
-      return ctx.builders[b] || b;
-    });
+    twin.builders = penchant.builders
+      .filter(function (b) {
+        if (!ctx.builders[b]) {
+          report.push("no faction builder for " + b + "; dropped");
+        }
+        return ctx.builders[b];
+      })
+      .map((b) => ctx.builders[b]);
   }
   twin.build_conditions = penchant.build_conditions.map(function (group) {
     return group.map(function (c) {

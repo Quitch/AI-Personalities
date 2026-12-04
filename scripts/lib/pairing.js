@@ -120,9 +120,10 @@ function pairUnits(faction, sourceDir, media) {
     addPair(units, pair);
   }
   for (const [source, target] of Object.entries(faction.units || {})) {
+    const list = [].concat(target || []);
     units[source] = {
-      faction: target ? [target] : [],
-      method: target ? "ruling" : "none (ruling)",
+      faction: list,
+      method: list.length ? "ruling" : "none (ruling)",
     };
   }
   return { pairs: pairs, units: units };

@@ -107,11 +107,16 @@ function stockSource(ctx, name, entry, file) {
 }
 
 // The faction entry mirrors the stock entry when the names pair or the conditions match.
+// A faction with alwaysDelta starts every twin from its own entry, which keeps tests
+// only the faction's entries carry (Bugs' research tokens).
 function mirrors(ctx, base, source) {
   if (!base || !source) {
     return false;
   }
-  if (base.entry.name === ctx.faction.entryPrefix + source.entry.name) {
+  if (
+    ctx.faction.alwaysDelta ||
+    base.entry.name === ctx.faction.entryPrefix + source.entry.name
+  ) {
     return true;
   }
   const score = pairing.similarity(
@@ -265,7 +270,8 @@ function suppressedCopies(ctx) {
     if (!entry) {
       throw new Error("suppressed copy " + spec.entry + " not found");
     }
-    if ((ctx.faction.shadows[spec.file] || {})[spec.entry] !== spec.tag) {
+    const gated = (ctx.faction.shadows[spec.file] || {})[spec.entry];
+    if (!gated || !data.tagList(gated).includes(spec.tag)) {
       throw new Error(
         "suppressed copy " + spec.entry + " is not gated " + spec.tag
       );
@@ -284,7 +290,8 @@ function gatedEntries(ctx) {
     const source = path.join(ctx.sourceDir, "pa", "ai", file);
     for (const entry of data.readJson(source).build_list) {
       if (Object.hasOwn(gates, entry.name)) {
-        gated.push({ file: file, entry: entry, tag: gates[entry.name] });
+        const tags = data.tagList(gates[entry.name]);
+        gated.push({ file: file, entry: entry, tags: tags });
       }
     }
   }
@@ -303,11 +310,12 @@ function byBuilder(entries) {
 }
 
 // A factory is emptied when nothing unlimited is left in it: no faction entry that the
-// personality's tags leave ungated, and no twin under one of its tags.
-function emptied(ctx, gated, carried, builder) {
+// personality's tags leave ungated, and no twin under one of its behaviour tags (an
+// anti-air swap does not refill a combat factory).
+function emptied(ctx, gated, carried, behaviour, builder) {
   const refilled = ctx.made.some(
     (m) =>
-      carried.has(m.tag) &&
+      behaviour.includes(m.tag) &&
       m.entry.instance_count === -1 &&
       m.entry.builders.includes(builder)
   );
@@ -318,7 +326,7 @@ function emptied(ctx, gated, carried, builder) {
     return (
       o.entry.builders.includes(builder) &&
       o.entry.instance_count === -1 &&
-      !(g && carried.has(g.tag))
+      !(g && g.tags.some((t) => carried.has(t)))
     );
   });
   return !refilled && !survivors.length;
@@ -337,12 +345,11 @@ function fallbackTwins(ctx) {
     }
     const removed = gated.filter(
       (g) =>
-        data.isSuppressor(g.tag) &&
-        carried.has(g.tag) &&
+        g.tags.some((t) => data.isSuppressor(t) && carried.has(t)) &&
         kind(g.file) === "factory_builds"
     );
     for (const [builder, list] of Object.entries(byBuilder(removed))) {
-      if (!emptied(ctx, gated, carried, builder)) {
+      if (!emptied(ctx, gated, carried, behaviour, builder)) {
         continue;
       }
       const suffix = builder === ctx.cannon ? " - UC" : "";
