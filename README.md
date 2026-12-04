@@ -23,7 +23,7 @@ All personalities are based on Absurd difficulty.
 
 - Prefers to use amphibious units.
 - Prefers to use hover units.
-- Supports MLA and Legion.
+- Supports MLA, Legion, and Bugs.
 
 ### Amphibious
 
@@ -32,18 +32,18 @@ All personalities are based on Absurd difficulty.
 ### Artillery
 
 - Likes to use static artillery.
-- Likes to use Catapults (MLA only).
-- Supports MLA and Legion.
+- Likes to use Catapults (MLA) and Pikes (Bugs).
+- Supports MLA, Legion, and Bugs.
 
 ### Assault
 
 - Prefers to use assault units.
-- Supports MLA and Legion.
+- Supports MLA, Legion, and Bugs.
 
 ### Boomer
 
 - Likes to use a lot of Booms.
-- Supports MLA and Legion.
+- Supports MLA, Legion, and Bugs.
 
 ### Bot
 
@@ -77,7 +77,7 @@ All personalities are based on Absurd difficulty.
 ### Fortress
 
 - Likes to build defences.
-- Supports MLA and Legion.
+- Supports MLA, Legion, and Bugs.
 
 ### Foundation
 
@@ -86,13 +86,13 @@ All personalities are based on Absurd difficulty.
 ### Heavy
 
 - Prefers to use armoured units.
-- Supports MLA and Legion.
+- Supports MLA, Legion, and Bugs.
 
 ### Infernodier
 
 - Prefers to use armoured units on land.
 - Prefers to use long-range units on land.
-- Supports MLA and Legion.
+- Supports MLA, Legion, and Bugs.
 
 ### Land
 
@@ -118,7 +118,7 @@ All personalities are based on Absurd difficulty.
 ### Nuker
 
 - Likes to build nukes.
-- Supports MLA and Legion.
+- Supports MLA, Legion, and Bugs.
 
 ### Orbital
 
@@ -132,7 +132,7 @@ All personalities are based on Absurd difficulty.
 ### Raider
 
 - Prefers to use fast units.
-- Supports MLA and Legion.
+- Supports MLA, Legion, and Bugs.
 
 ### Random
 
@@ -151,7 +151,7 @@ All personalities are based on Absurd difficulty.
 ### Sniper
 
 - Prefers to use long-range units.
-- Supports MLA and Legion.
+- Supports MLA, Legion, and Bugs.
 
 ### Swarm
 
@@ -165,7 +165,7 @@ All personalities are based on Absurd difficulty.
 
 - Prefers bots.
 - Prefers to use tactical missile units.
-- Supports MLA and Legion.
+- Supports MLA, Legion, and Bugs.
 
 ### Tank
 

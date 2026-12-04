@@ -65,12 +65,15 @@ function coverage(personality, factories, shadows, twins) {
     const ungated = here.filter(
       (e) => e.instance_count === -1 && !gatedFor(e, tags)
     );
-    const themed = twins.filter(
-      (e) =>
+    const themed = twins.filter((e) => {
+      const needs = Array.from(gates(e, true));
+      return (
         e.builders.includes(factory) &&
         e.instance_count === -1 &&
-        Array.from(gates(e, true)).every((t) => tags.has(t))
-    );
+        needs.every((t) => tags.has(t)) &&
+        needs.some((t) => !t.startsWith("Penchant"))
+      );
+    });
     if (!ungated.length && !themed.length) {
       empty++;
     }

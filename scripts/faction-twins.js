@@ -60,11 +60,49 @@ function context(faction, sourceDir, media) {
     files: {},
     log: [],
     made: [],
+    named: new Set(),
   };
 }
 
+// A condition fix renames the unit types of a twin's counts (`types`), where the faction
+// types its unit unlike the stock unit, and inserts tests (`add`) before the placement
+// test in every group, where the faction's own entry lacks a cap stock has. A type that
+// renames nothing fails the run, so a re-sync cannot drop a fix silently.
+function fixConditions(entry, fix) {
+  const types = fix.types || {};
+  const renamed = new Set();
+  for (const group of entry.build_conditions) {
+    for (const condition of group) {
+      for (const field of ["unit_type_string0", "unit_type_string1"]) {
+        if (Object.hasOwn(types, condition[field])) {
+          renamed.add(condition[field]);
+          condition[field] = types[condition[field]];
+        }
+      }
+    }
+    const at = group.findIndex((c) => c.test_type === "CanFindPlaceToBuild");
+    group.splice(at < 0 ? group.length : at, 0, ...data.clone(fix.add || []));
+  }
+  const unused = Object.keys(types).filter((t) => !renamed.has(t));
+  if (unused.length) {
+    throw new Error(
+      "condition fix for " +
+        entry.name +
+        " renamed nothing: " +
+        unused.join(", ")
+    );
+  }
+}
+
 function add(ctx, file, entry, mode, report, tag) {
-  Object.assign(entry, (ctx.faction.overrides || {})[entry.name]);
+  const key = entry.name;
+  Object.assign(entry, (ctx.faction.overrides || {})[key]);
+  const fix = (ctx.faction.conditionFixes || {})[key];
+  if (fix) {
+    fixConditions(entry, fix);
+    report.push("condition fix");
+  }
+  ctx.named.add(key);
   const target = file.replace(
     "/penchants/",
     "/penchants/" + ctx.faction.dir + "/"
@@ -108,11 +146,16 @@ function stockSource(ctx, name, entry, file) {
 }
 
 // The faction entry mirrors the stock entry when the names pair or the conditions match.
+// A faction with alwaysDelta starts every twin that has a stock source from its own entry,
+// which keeps tests only the faction's entries carry (Bugs' research tokens).
 function mirrors(ctx, base, source) {
   if (!base || !source) {
     return false;
   }
-  if (base.entry.name === ctx.faction.entryPrefix + source.entry.name) {
+  if (
+    ctx.faction.alwaysDelta ||
+    base.entry.name === ctx.faction.entryPrefix + source.entry.name
+  ) {
     return true;
   }
   const score = pairing.similarity(
@@ -124,16 +167,10 @@ function mirrors(ctx, base, source) {
 
 function twinOf(ctx, tag, penchant, file, unit, sourceName, namePrefix) {
   const isCannon = penchant.builders.every((b) => b === "UnitCannon");
-  if (isCannon && !ctx.canBuild(ctx.cannon, unit)) {
+  if (isCannon && !(ctx.cannon && ctx.canBuild(ctx.cannon, unit))) {
+    const why = ctx.cannon ? ctx.cannon + " cannot build it" : "no unit cannon";
     ctx.log.push(
-      file +
-        ": " +
-        penchant.name +
-        " -> " +
-        unit +
-        " skipped: " +
-        ctx.cannon +
-        " cannot build it"
+      file + ": " + penchant.name + " -> " + unit + " skipped: " + why
     );
     return null;
   }
@@ -266,7 +303,8 @@ function suppressedCopies(ctx) {
     if (!entry) {
       throw new Error("suppressed copy " + spec.entry + " not found");
     }
-    if ((ctx.faction.shadows[spec.file] || {})[spec.entry] !== spec.tag) {
+    const gated = (ctx.faction.shadows[spec.file] || {})[spec.entry];
+    if (!gated || !data.tagList(gated).includes(spec.tag)) {
       throw new Error(
         "suppressed copy " + spec.entry + " is not gated " + spec.tag
       );
@@ -285,7 +323,8 @@ function gatedEntries(ctx) {
     const source = path.join(ctx.sourceDir, "pa", "ai", file);
     for (const entry of data.readJson(source).build_list) {
       if (Object.hasOwn(gates, entry.name)) {
-        gated.push({ file: file, entry: entry, tag: gates[entry.name] });
+        const tags = data.tagList(gates[entry.name]);
+        gated.push({ file: file, entry: entry, tags: tags });
       }
     }
   }
@@ -304,11 +343,12 @@ function byBuilder(entries) {
 }
 
 // A factory is emptied when nothing unlimited is left in it: no faction entry that the
-// personality's tags leave ungated, and no twin under one of its tags.
-function emptied(ctx, gated, carried, builder) {
+// personality's tags leave ungated, and no twin under one of its behaviour tags (an
+// anti-air swap does not refill a combat factory).
+function emptied(ctx, gated, carried, behaviour, builder) {
   const refilled = ctx.made.some(
     (m) =>
-      carried.has(m.tag) &&
+      behaviour.includes(m.tag) &&
       m.entry.instance_count === -1 &&
       m.entry.builders.includes(builder)
   );
@@ -319,7 +359,7 @@ function emptied(ctx, gated, carried, builder) {
     return (
       o.entry.builders.includes(builder) &&
       o.entry.instance_count === -1 &&
-      !(g && carried.has(g.tag))
+      !(g && g.tags.some((t) => carried.has(t)))
     );
   });
   return !refilled && !survivors.length;
@@ -338,12 +378,11 @@ function fallbackTwins(ctx) {
     }
     const removed = gated.filter(
       (g) =>
-        data.isSuppressor(g.tag) &&
-        carried.has(g.tag) &&
+        g.tags.some((t) => data.isSuppressor(t) && carried.has(t)) &&
         kind(g.file) === "factory_builds"
     );
     for (const [builder, list] of Object.entries(byBuilder(removed))) {
-      if (!emptied(ctx, gated, carried, builder)) {
+      if (!emptied(ctx, gated, carried, behaviour, builder)) {
         continue;
       }
       const suffix = builder === ctx.cannon ? " - UC" : "";
@@ -364,6 +403,14 @@ function build(faction, sourceDir, media) {
   suppressorTwins(ctx);
   suppressedCopies(ctx);
   fallbackTwins(ctx);
+  for (const name of [
+    ...Object.keys(faction.overrides || {}),
+    ...Object.keys(faction.conditionFixes || {}),
+  ]) {
+    if (!ctx.named.has(name)) {
+      throw new Error("override or condition fix for unknown twin " + name);
+    }
+  }
   const outputs = {};
   for (const [file, entries] of Object.entries(ctx.files)) {
     outputs[file] = { build_list: entries };

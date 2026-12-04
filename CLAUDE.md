@@ -245,7 +245,7 @@ has no wall build: `Fortress - Wall` had priority 0, which the engine never sele
 was deleted (#63).
 `modinfo.json`'s `build` field records the PA build the mod was last verified against.
 
-### Faction support (`pa/ai/**/legion*`, `penchants/legion/`)
+### Faction support (`pa/ai/**/legion*`, `pa/ai/*/bugs/`, `penchants/<faction>/`)
 
 Twelve personalities (All-terrain, Artillery, Assault, Boomer, Fortress, Heavy,
 Infernodier, Minelayer, Nuker, Raider, Sniper, Tactical) build named units, so each
@@ -309,6 +309,28 @@ Three facts the design rests on (tested 2026-12-04, labs 124743, local server):
   Until then the shadows hold the old release's AI for every personality, not only
   Penchant ones.
 
+**Bugs** (`scripts/factions/bugs.js`, source the Community Mods zip) differs from Legion
+in four ways:
+
+- **Unit pairings come from Queller-AI's `docs/factions.md`** (Bug Faction section),
+  because Bugs' own entries are named after Bugs units and its basic land entries all
+  copy one generic stock entry, so neither names nor conditions pair them.
+- **Hives are split by type only at T1** (user ruling, 2026-12-04): the Swarm Hive's
+  combat entries take `PenchantT1Bot` and the Basic Hive's `PenchantT1Vehicle`, as the
+  hives are typed, whatever the unit's own type. The Advanced Hive is typed both, so
+  either T2 land suppressor gates it (a gate map value can be a list of tags).
+- **Every twin with a stock source starts from Bugs' own entry** (`alwaysDelta`): Bugs
+  locks units behind research, and only its own entries carry the `UnitCount` tests on
+  the unlock tokens. A penchant entry with no stock source is still translated, without
+  Bugs' tests; none of those targets a locked unit. `stockUnits` lets the checks accept
+  the MLA ships that Bugs' naval hives build.
+- **A delta carries only what the penchant changed**, so where Bugs' own entry lacks a
+  cap that stock has, or types its unit unlike the stock unit, `conditionFixes` adds the
+  cap or renames the count's types for that twin.
+
+All-terrain builds only `Hover` and `Amphibious` units where the faction has them
+(user ruling, 2026-12-04). Minelayer does not support Bugs: it has no mines.
+
 These files exist only here. GWO's `pa/ai_penchant/` has none, and its `races.js`
 keeps Penchant MLA-only.
 
@@ -316,11 +338,11 @@ keeps Penchant MLA-only.
 
 `new_game.js`'s `factionSupport` table lists, for each of the twelve, the factions it
 supports; the other personalities work with any faction and are absent from it. The
-lobby name takes a suffix built from the table (`AIP Raider (MLA, Legion)`), dropped
+lobby name takes a suffix built from the table (`AIP Raider (MLA, Legion, Bugs)`), dropped
 only when a personality lists all four of MLA, Legion, Bugs, and Exiles. `slotFaction`
 reads the faction from the commander path (`/pa/units/commanders/` then
-`imperial_|quad_|raptor_|tank_` for MLA, `l_` for Legion); an unknown commander gets
-only personalities absent from the table. `aipRandom`, and the stock `Random` on a
+`imperial_|quad_|raptor_|tank_` for MLA, `l_` for Legion, `bug_` for Bugs); an unknown
+commander gets only personalities absent from the table. `aipRandom`, and the stock `Random` on a
 non-MLA slot, draw only personalities that support the slot's faction. The keys lost
 their old `Mla` suffix; a stored `previousAIPersonality` with that suffix is mapped to
 the new key.
@@ -332,7 +354,7 @@ faction to a personality only when its twins exist and `faction-coverage.js` is 
 
 Display names use PA's `!LOC:` prefix. The faction suffix is appended in JS before PA
 sees the string, and `loc()` (`ui/main/shared/js/localization.js`) uses everything
-after `!LOC:` as the key, so the runtime key is `AIP All-terrain (MLA, Legion)`, and it
+after `!LOC:` as the key, so the runtime key is `AIP All-terrain (MLA, Legion, Bugs)`, and it
 changes whenever a personality's support changes.
 Stock `new_game.js` binds and `loc()`s `display_name` itself, so the suffix cannot be
 kept out of the key. The mod ships no locale file; a translation must use the full key.
