@@ -156,8 +156,13 @@ module.exports = {
 
   // Fortress keeps the Exiles-only defences, aligned by role as Queller models them: the
   // Aurora Turret like the Flak Cannon, the Anti Ballistics Tower like the Advanced Laser
-  // Defense Tower.
+  // Defense Tower. Exiles' own metal-spot land tower stands in for the Single Laser Tower.
   extraTwins: [
+    {
+      tag: "Fortress",
+      entry: "Exiles - Basic Land Defense - Mex",
+      like: "Fortress - Basic Land Defense Single - Mex",
+    },
     {
       tag: "Fortress",
       entry: "Exiles - Intermediate Air Defense",
