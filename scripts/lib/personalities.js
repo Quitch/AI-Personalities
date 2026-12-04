@@ -1,7 +1,7 @@
 "use strict";
-const fs = require("fs");
-const path = require("path");
-const vm = require("vm");
+const fs = require("node:fs");
+const path = require("node:path");
+const vm = require("node:vm");
 const data = require("./ai-data.js");
 
 const NEW_GAME = path.join(

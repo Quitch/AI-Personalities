@@ -1,9 +1,9 @@
 "use strict";
-const path = require("path");
+const path = require("node:path");
 const data = require("./ai-data.js");
 
 function tokenize(expression) {
-  const tokens = String(expression).match(/[A-Za-z0-9_]+|[&|()-]/g);
+  const tokens = String(expression).match(/\w+|[&|()-]/g);
   return tokens || [];
 }
 

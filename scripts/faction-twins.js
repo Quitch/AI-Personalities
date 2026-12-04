@@ -5,8 +5,8 @@
 // Each twin of a penchant entry is gated "<behaviour tag> true". A factory that a
 // personality's suppressors empty and no twin refills gets the faction's own combat entries
 // back under the behaviour tag. --check regenerates in memory and reports drift.
-const fs = require("fs");
-const path = require("path");
+const fs = require("node:fs");
+const path = require("node:path");
 const data = require("./lib/ai-data.js");
 const pairing = require("./lib/pairing.js");
 const penchants = require("./lib/penchants.js");
@@ -380,18 +380,9 @@ async function main() {
       fs.rmSync(path.join(data.REPO_AI, file));
     }
   }
-  for (const [file, content] of Object.entries(result.outputs)) {
-    const target = path.join(data.REPO_AI, file);
-    if (args.write) {
-      await data.writeJson(target, content);
-      continue;
-    }
-    const problem = await data.drift(target, content);
-    if (problem) {
-      console.log(problem + " pa/ai/" + file);
-      drift++;
-    }
-  }
+  const problems = await data.syncFiles(result.outputs, args.write);
+  problems.forEach((line) => console.log(line));
+  drift += problems.length;
   if (args.write || args.verbose) {
     result.log.forEach((line) => console.log(line));
   }

@@ -1,12 +1,12 @@
 "use strict";
-const path = require("path");
+const path = require("node:path");
 const data = require("./ai-data.js");
 
 const UNIT_NAME_TESTS = ["CanFindPlaceToBuild", "CanAffordPotentialDrain"];
 
 function conditionKey(condition) {
   const copy = {};
-  for (const key of Object.keys(condition).sort()) {
+  for (const key of Object.keys(condition).sort(data.compareText)) {
     if (key === "debug") {
       continue;
     }
@@ -96,24 +96,28 @@ function pairEntries(faction, sourceDir, media) {
 }
 
 // Stock unit key -> faction unit keys, from the entry pairs plus the faction's rulings.
+function addPair(units, pair) {
+  const target = pair.item.entry.to_build;
+  if (!target) {
+    return;
+  }
+  for (const twin of pair.stock) {
+    const source = twin.entry.to_build;
+    if (!source) {
+      continue;
+    }
+    units[source] = units[source] || { faction: [], method: pair.method };
+    if (!units[source].faction.includes(target)) {
+      units[source].faction.push(target);
+    }
+  }
+}
+
 function pairUnits(faction, sourceDir, media) {
   const pairs = pairEntries(faction, sourceDir, media);
   const units = {};
   for (const pair of pairs) {
-    const target = pair.item.entry.to_build;
-    if (!target) {
-      continue;
-    }
-    for (const twin of pair.stock) {
-      const source = twin.entry.to_build;
-      if (!source) {
-        continue;
-      }
-      units[source] = units[source] || { faction: [], method: pair.method };
-      if (!units[source].faction.includes(target)) {
-        units[source].faction.push(target);
-      }
-    }
+    addPair(units, pair);
   }
   for (const [source, target] of Object.entries(faction.units || {})) {
     units[source] = {

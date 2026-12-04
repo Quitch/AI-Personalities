@@ -1,7 +1,7 @@
 "use strict";
-const fs = require("fs");
-const path = require("path");
-const util = require("util");
+const fs = require("node:fs");
+const path = require("node:path");
+const util = require("node:util");
 
 const REPO = path.resolve(__dirname, "..", "..");
 const REPO_AI = path.join(REPO, "pa", "ai");
@@ -31,7 +31,15 @@ function listJson(dir) {
       out.push(full);
     }
   }
-  return out.sort();
+  return out.sort(compareText);
+}
+
+// Code-unit order, as Array.prototype.sort uses by default.
+function compareText(a, b) {
+  if (a < b) {
+    return -1;
+  }
+  return a > b ? 1 : 0;
 }
 
 function rel(root, file) {
@@ -114,18 +122,6 @@ function withGate(entry, tag, value) {
   return copy;
 }
 
-function gatesOf(entry) {
-  const out = [];
-  for (const group of entry.build_conditions || []) {
-    for (const condition of group) {
-      if (isGate(condition)) {
-        out.push(condition.string0 + "=" + condition.boolean);
-      }
-    }
-  }
-  return Array.from(new Set(out)).sort();
-}
-
 async function format(file, data) {
   const prettier = require("prettier");
   const options = (await prettier.resolveConfig(file)) || {};
@@ -152,6 +148,25 @@ async function drift(file, content) {
 async function writeJson(file, data) {
   fs.mkdirSync(path.dirname(file), { recursive: true });
   fs.writeFileSync(file, await format(file, data));
+}
+
+// files maps a path under pa/ai/ to its content. Writes them all, or with write false
+// returns one "<reason> pa/ai/<path>" line per file on disk that differs.
+async function syncFiles(files, write) {
+  const entries = Object.entries(files);
+  const targets = entries.map(([file]) => path.join(REPO_AI, file));
+  if (write) {
+    await Promise.all(
+      entries.map(([, content], i) => writeJson(targets[i], content))
+    );
+    return [];
+  }
+  const reasons = await Promise.all(
+    entries.map(([, content], i) => drift(targets[i], content))
+  );
+  return entries
+    .map(([file], i) => (reasons[i] ? reasons[i] + " pa/ai/" + file : null))
+    .filter(Boolean);
 }
 
 // Each root plays the part of /pa/: a faction's pa/ folder, then pa_ex1/ over pa/.
@@ -230,9 +245,9 @@ module.exports = {
   aiFiles: aiFiles,
   buildEntries: buildEntries,
   clone: clone,
+  compareText: compareText,
   drift: drift,
   gate: gate,
-  gatesOf: gatesOf,
   isGate: isGate,
   isPenchantGate: isPenchantGate,
   listJson: listJson,
@@ -244,6 +259,7 @@ module.exports = {
   rel: rel,
   specRoots: specRoots,
   stockAiFiles: stockAiFiles,
+  syncFiles: syncFiles,
   unitInfo: unitInfo,
   unitMap: unitMap,
   withGate: withGate,

@@ -3,7 +3,7 @@
 // unit mirrors the stock entry the penchant copied (delta mode), the twin is the faction's
 // entry plus the penchant's changes to that stock entry. Otherwise (translate mode) the
 // twin is the penchant entry with its unit names translated and the faction's builders.
-const util = require("util");
+const util = require("node:util");
 const data = require("./ai-data.js");
 const pairing = require("./pairing.js");
 
@@ -25,14 +25,14 @@ function suffixes(name) {
     .filter(function (part) {
       return SUFFIXES.includes(part);
     })
-    .sort()
+    .sort(data.compareText)
     .join(",");
 }
 
 function key(condition) {
   return JSON.stringify(
     Object.keys(condition)
-      .sort()
+      .sort(data.compareText)
       .reduce(function (out, k) {
         out[k] = condition[k];
         return out;
@@ -156,27 +156,31 @@ function modify(target, condition, replacement, translate, report) {
 // A removed stock condition with an added one of the same test is a change of fields; it
 // is applied field by field to the faction's condition, so a loosely matched cap keeps
 // its own unit types. A removal with no match skips its replacement too.
+function removeOrChange(group, condition, replacement, translate, report) {
+  const found = findCondition(group, translate(condition));
+  if (!found) {
+    if (!data.isGate(condition)) {
+      const skipped = replacement ? "; its replacement was not added" : "";
+      report.push("nothing to change for " + condition.test_type + skipped);
+    }
+    return;
+  }
+  if (found.fuzzy) {
+    report.push("matched " + condition.test_type + " loosely");
+  }
+  if (replacement) {
+    modify(group[found.index], condition, replacement, translate, report);
+  } else {
+    group.splice(found.index, 1);
+  }
+}
+
 function changeGroup(group, removed, added, translate, report) {
   const pending = added.slice();
   for (const condition of removed) {
     const at = pending.findIndex((a) => a.test_type === condition.test_type);
     const replacement = at >= 0 ? pending.splice(at, 1)[0] : null;
-    const found = findCondition(group, translate(condition));
-    if (!found) {
-      if (!data.isGate(condition)) {
-        const skipped = replacement ? "; its replacement was not added" : "";
-        report.push("nothing to change for " + condition.test_type + skipped);
-      }
-      continue;
-    }
-    if (found.fuzzy) {
-      report.push("matched " + condition.test_type + " loosely");
-    }
-    if (replacement) {
-      modify(group[found.index], condition, replacement, translate, report);
-    } else {
-      group.splice(found.index, 1);
-    }
+    removeOrChange(group, condition, replacement, translate, report);
   }
   for (const condition of pending) {
     group.push(translate(condition, report));
