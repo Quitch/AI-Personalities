@@ -4,7 +4,7 @@
 module.exports = {
   name: "Legion",
   mod: "com.pa.legion-expansion-server",
-  version: "1.34.2-124739",
+  version: "1.34.3-124743",
   entryPrefix: "Legion - ",
   pairing: "name",
   unitMaps: ["unit_maps/legion.json", "unit_maps/penchant_legion.json"],
@@ -68,7 +68,6 @@ module.exports = {
       "Legion - Basic Naval Defense - Mex": "PenchantT1Defence",
       "Legion - Basic Naval Defense": "PenchantT1Defence",
       "Legion - Basic Naval Defense - Threat": "PenchantT1Defence",
-      "Legion - Wall": "PenchantT1Defence",
       "Legion - Basic Orbital Defense": "PenchantT1Defence",
       "Legion - Basic Orbital Defense - Rush": "PenchantT1Defence",
       "Legion - Advanced Air Defense": "PenchantT2Defence",
