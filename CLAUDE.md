@@ -245,7 +245,7 @@ has no wall build: `Fortress - Wall` had priority 0, which the engine never sele
 was deleted (#63).
 `modinfo.json`'s `build` field records the PA build the mod was last verified against.
 
-### Faction support (`pa/ai/**/legion*`, `pa/ai/*/bugs/`, `penchants/<faction>/`)
+### Faction support (`pa/ai/**/legion*`, `pa/ai/*/bugs/`, `pa/ai/*/exiles/`, `penchants/<faction>/`)
 
 Twelve personalities (All-terrain, Artillery, Assault, Boomer, Fortress, Heavy,
 Infernodier, Minelayer, Nuker, Raider, Sniper, Tactical) build named units, so each
@@ -328,8 +328,34 @@ in four ways:
   cap that stock has, or types its unit unlike the stock unit, `conditionFixes` adds the
   cap or renames the count's types for that twin.
 
+**Exiles** (`scripts/factions/exiles.js`, source the Community Mods zip) pairs by
+Exiles' own entry names (`Exiles - <stock name>`), with Queller-AI's `docs/factions.md`
+(Exiles section) for the units it rules out: the Folga fires only forward and the Lamya
+only on an order, so neither stands in for artillery, and the Hyena lays no mines. Exiles
+units with no MLA counterpart take their own factory and tier (the Puma, Cyclops, Shah,
+and the Brick, which the advanced naval factory builds); the Tarantula takes
+`PenchantAI`, as Legion's advanced anti-air bot does. It adds two config fields:
+
+- **`unsupported`** lists personalities that have no theme unit on the faction but whose
+  suppressors still gate its entries: Boomer and Tactical (user ruling, 2026-12-04). They
+  get no twins; every faction entry their suppressors gate, factory- and fabber-built,
+  comes back unchanged under their behaviour tag, so a manual pick plays Exiles' own
+  build lists. It is not exactly Exiles' own AI: the `PenchantAI` gates still apply (the
+  anti-air swap, and no Hyena: stock gates its basic combat fabber bot the same way, and
+  only Minelayer builds one), and entries that test other personality tags follow the
+  personality's tags.
+  `faction-coverage.js` fails if a copy differs from its entry in more than the gate and
+  name, if any other twin applies to them, or if `factionSupport` lists them.
+- **`stockNames`** lets the lint accept stock unit-map keys that the faction's own
+  entries name: Exiles' "Basic Land Defense - Mex" tests the placement of MLA's single
+  laser tower. The base game's map is always loaded, so the key resolves.
+
+Artillery and Minelayer do not support Exiles either; they carry no suppressor, so a
+manual pick plays Exiles' own build lists with the same `PenchantAI` exceptions.
+
 All-terrain builds only `Hover` and `Amphibious` units where the faction has them
-(user ruling, 2026-12-04). Minelayer does not support Bugs: it has no mines.
+(user ruling, 2026-12-04): on Exiles, the Crocodile, Puma, and Cyclops, unlimited as
+Exiles' own entries are. Minelayer does not support Bugs: it has no mines.
 
 These files exist only here. GWO's `pa/ai_penchant/` has none, and its `races.js`
 keeps Penchant MLA-only.
@@ -338,10 +364,11 @@ keeps Penchant MLA-only.
 
 `new_game.js`'s `factionSupport` table lists, for each of the twelve, the factions it
 supports; the other personalities work with any faction and are absent from it. The
-lobby name takes a suffix built from the table (`AIP Raider (MLA, Legion, Bugs)`), dropped
+lobby name takes a suffix built from the table (`AIP Boomer (MLA, Legion, Bugs)`), dropped
 only when a personality lists all four of MLA, Legion, Bugs, and Exiles. `slotFaction`
 reads the faction from the commander path (`/pa/units/commanders/` then
-`imperial_|quad_|raptor_|tank_` for MLA, `l_` for Legion, `bug_` for Bugs); an unknown
+`imperial_|quad_|raptor_|tank_` for MLA, `l_` for Legion, `bug_` for Bugs, `exiles_`
+for Exiles); an unknown
 commander gets only personalities absent from the table. `aipRandom`, and the stock `Random` on a
 non-MLA slot, draw only personalities that support the slot's faction. The keys lost
 their old `Mla` suffix; a stored `previousAIPersonality` with that suffix is mapped to
@@ -354,7 +381,7 @@ faction to a personality only when its twins exist and `faction-coverage.js` is 
 
 Display names use PA's `!LOC:` prefix. The faction suffix is appended in JS before PA
 sees the string, and `loc()` (`ui/main/shared/js/localization.js`) uses everything
-after `!LOC:` as the key, so the runtime key is `AIP All-terrain (MLA, Legion, Bugs)`, and it
+after `!LOC:` as the key, so the runtime key is `AIP Boomer (MLA, Legion, Bugs)`, and it
 changes whenever a personality's support changes.
 Stock `new_game.js` binds and `loc()`s `display_name` itself, so the suffix cannot be
 kept out of the key. The mod ships no locale file; a translation must use the full key.
