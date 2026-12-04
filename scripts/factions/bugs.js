@@ -111,6 +111,7 @@ module.exports = {
     AdvancedAirFactory: "AdvancedAirHive",
     BasicNavalFactory: "BasicNavalHive",
     AdvancedNavalFactory: "AdvancedNavalHive",
+    UnitCannon: null,
   },
 
   // Stock unit key -> Bugs unit key(s), from Queller's table. A research upgrade goes
@@ -171,9 +172,62 @@ module.exports = {
 
   overrides: {},
 
-  // Queller models the Alpha Boomer on the Boom.
+  // Where a delta cannot carry MLA's limit. The Pike is typed Basic, so MLA's count of
+  // advanced surface defence never sees it; Queller counts it as Structure & Tactical.
+  // Bugs' own Holkins entry has no cap; "& Important" leaves out the Lilu Nest.
+  conditionFixes: {
+    "Tactical - Bugs - Pike": {
+      types: {
+        "Structure & Advanced & SurfaceDefense": "Structure & Tactical",
+      },
+    },
+    "Artillery - Bugs - Holkins": {
+      add: [
+        {
+          test_type: "UnitCountInBase",
+          unit_type_string0: "Structure & Artillery & Advanced & Important",
+          compare0: "<",
+          value0: 1,
+        },
+      ],
+    },
+  },
+
+  // Queller models the Alpha Boomer on the Boom. Fortress keeps the Bugs-only defences,
+  // aligned by role (user ruling, 2026-12-04): the Acid Turret like the Laser Defense
+  // Tower, the Lilu Nest like the Pelter, and its anti-air entries like the flak.
   extraTwins: [
     { tag: "Boomer", entry: "Bugs - Alpha Boomer", like: "Boomer - Boom Bot" },
+    {
+      tag: "Fortress",
+      entry: "Bugs - Acid Turret",
+      like: "Fortress - Basic Land Defense",
+    },
+    {
+      tag: "Fortress",
+      entry: "Bugs - Acid Turret - Threat",
+      like: "Fortress - Basic Land Defense - Threat",
+    },
+    {
+      tag: "Fortress",
+      entry: "Bugs - Lilu Nest",
+      like: "Fortress - Basic Artillery",
+    },
+    {
+      tag: "Fortress",
+      entry: "Bugs - Lilu Nest - Artillery",
+      like: "Fortress - Basic Artillery",
+    },
+    {
+      tag: "Fortress",
+      entry: "Bugs - Lilu Nest - AA",
+      like: "Fortress - Advanced Air Defense",
+    },
+    {
+      tag: "Fortress",
+      entry: "Bugs - Lilu Nest - AA - Threat",
+      like: "Fortress - Advanced Air Defense - Threat",
+    },
   ],
 
   suppressedCopies: [],
