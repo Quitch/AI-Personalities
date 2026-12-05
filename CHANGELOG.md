@@ -6,6 +6,7 @@
 - AIP All-terrain, Artillery, Assault, Boomer, Fortress, Heavy, Infernodier, Minelayer, Nuker, Raider, Sniper, and Tactical support Legion: they build Legion's equivalents of their units, and Random can give them to Legion commanders
 - Personality names in the lobby list the factions they support, such as "AIP Raider (MLA, Legion, Bugs)"
 - With Exiles enabled, every AI uses Penchant AI's land platoon builds and templates instead of Exiles' versions
+- Bugs AIs build Zappers and Tempests for another planet only against aircraft
 
 ## v3.6.5 - 2026-12-03
 
