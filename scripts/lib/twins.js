@@ -183,7 +183,12 @@ function changeGroup(group, removed, added, translate, report) {
     removeOrChange(group, condition, replacement, translate, report);
   }
   for (const condition of pending) {
-    group.push(translate(condition, report));
+    const wanted = translate(condition, report);
+    if (group.some((c) => key(c) === key(wanted))) {
+      report.push("already has " + wanted.test_type + "; not added again");
+    } else {
+      group.push(wanted);
+    }
   }
 }
 
