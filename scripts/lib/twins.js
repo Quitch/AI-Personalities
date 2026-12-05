@@ -182,13 +182,22 @@ function changeGroup(group, removed, added, translate, report) {
     const replacement = at >= 0 ? pending.splice(at, 1)[0] : null;
     removeOrChange(group, condition, replacement, translate, report);
   }
+  const before = group.slice();
   for (const condition of pending) {
     const wanted = translate(condition, report);
-    if (group.some((c) => key(c) === key(wanted))) {
+    const found = findCondition(before, wanted);
+    if (found && !found.fuzzy) {
       report.push("already has " + wanted.test_type + "; not added again");
-    } else {
-      group.push(wanted);
+      continue;
     }
+    if (found) {
+      report.push(
+        "already has " +
+          wanted.test_type +
+          " with other values; added beside it"
+      );
+    }
+    group.push(wanted);
   }
 }
 
