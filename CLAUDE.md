@@ -310,8 +310,11 @@ Three facts the design rests on (tested 2026-12-04, labs 124743, local server):
   re-run both `--check`s against the new release, then `--write` and review the diff.
   Until then the shadows hold the old release's AI for every personality, not only
   Penchant ones. One exception (2026-12-05): Bugs' `factory_land_builds.json` also has
-  Bug-Faction#86 (`f7bc3ee`), not yet released, so `--check` against the 1.40 zip
-  reports it and `penchants/bugs/penchant_ai.json` until Bugs releases #86.
+  Ferret-Master/Bug-Faction#86 (`f7bc3ee`), not yet released, so `--check` against the
+  1.40 zip reports it and `penchants/bugs/penchant_ai.json` until Bugs releases #86.
+  Before the next Bugs re-sync, check #86: a `--write` from a release without it removes
+  the test, and a changed #86 needs the released version. Then drop the exception here,
+  in `bugs.js`, and in its `version`.
 
 **Bugs** (`scripts/factions/bugs.js`, source the Community Mods zip) differs from Legion
 in four ways:

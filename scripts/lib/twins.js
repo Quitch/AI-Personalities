@@ -115,6 +115,15 @@ function makeTranslator(names, ownStock, ownFaction) {
   };
 }
 
+function looselyMatches(c, wanted) {
+  return (
+    c.test_type === wanted.test_type &&
+    c.compare0 === wanted.compare0 &&
+    c.boolean === wanted.boolean &&
+    c.string0 === wanted.string0
+  );
+}
+
 function findCondition(group, wanted) {
   const exact = group.findIndex(function (c) {
     return key(c) === key(wanted);
@@ -124,12 +133,7 @@ function findCondition(group, wanted) {
   }
   const loose = [];
   group.forEach(function (c, i) {
-    if (
-      c.test_type === wanted.test_type &&
-      c.compare0 === wanted.compare0 &&
-      c.boolean === wanted.boolean &&
-      c.string0 === wanted.string0
-    ) {
+    if (looselyMatches(c, wanted)) {
       loose.push(i);
     }
   });
@@ -185,12 +189,11 @@ function changeGroup(group, removed, added, translate, report) {
   const before = group.slice();
   for (const condition of pending) {
     const wanted = translate(condition, report);
-    const found = findCondition(before, wanted);
-    if (found && !found.fuzzy) {
+    if (before.some((c) => key(c) === key(wanted))) {
       report.push("already has " + wanted.test_type + "; not added again");
       continue;
     }
-    if (found) {
+    if (before.some((c) => looselyMatches(c, wanted))) {
       report.push(
         "already has " +
           wanted.test_type +

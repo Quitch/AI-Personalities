@@ -1,8 +1,9 @@
 "use strict";
 
 // Source: the published server mod (the Community Mods zip), not a development branch.
-// Exception: factory_land_builds.json also has Bug-Faction#86 (f7bc3ee, unreleased), so
-// a --check against the 1.40 zip reports that file and penchants/bugs/penchant_ai.json.
+// Exception: factory_land_builds.json also has Ferret-Master/Bug-Faction#86 (f7bc3ee,
+// unreleased), so a --check against the 1.40 zip reports that file and
+// penchants/bugs/penchant_ai.json. Settle it at the next Bugs re-sync (see CLAUDE.md).
 // Unit roles follow Queller-AI's docs/factions.md (Bug Faction section).
 const T1_BOT = "PenchantT1Bot";
 const T1_VEHICLE = "PenchantT1Vehicle";
@@ -11,7 +12,7 @@ const T2_LAND = ["PenchantT2Bot", "PenchantT2Vehicle"];
 module.exports = {
   name: "Bugs",
   mod: "com.pa.ferretmaster.bugs",
-  version: "1.40-124667 + Bug-Faction#86",
+  version: "1.40-124667 + Ferret-Master/Bug-Faction#86",
   entryPrefix: "Bugs - ",
   pairing: "name",
   dir: "bugs",
