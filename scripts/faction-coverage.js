@@ -2,9 +2,11 @@
 // node scripts/faction-coverage.js <faction>
 // For each personality, each faction factory whose entries its suppressors gate, and the
 // unlimited entries (instance_count -1) left there: the faction's ungated entries plus the
-// twins under the personality's tags. Fails if a suppressed factory is left with none, or
-// if new_game.js's factionSupport table and the twins disagree about who supports the faction.
+// twins under the personality's tags. Fails if a suppressed factory is left with none, if
+// new_game.js's factionSupport table and the twins disagree about who supports the faction,
+// or if a personality the config lists as unsupported would not play as the faction's own AI.
 const path = require("node:path");
+const util = require("node:util");
 const data = require("./lib/ai-data.js");
 const personalities = require("./lib/personalities.js");
 
@@ -86,8 +88,10 @@ function coverage(personality, factories, shadows, twins) {
   return empty;
 }
 
-// Returns the number of personalities whose factionSupport row and twins disagree.
+// Returns the number of personalities whose factionSupport row and twins disagree. An
+// unsupported personality has copies, not themed twins, and must not be listed.
 function supportMismatches(faction) {
+  const unsupported = faction.unsupported || [];
   const themedTags = new Set(
     twinFiles(faction, ["factory_builds", "fabber_builds"])
       .flatMap((e) => Array.from(gates(e, true)))
@@ -98,6 +102,15 @@ function supportMismatches(faction) {
   for (const p of Object.values(personalities.personalities())) {
     const twinned = p.tags.some((t) => themedTags.has(t));
     const listed = (support[p.key] || []).includes(faction.name);
+    if (unsupported.includes(p.key)) {
+      if (listed) {
+        mismatch++;
+        console.log(
+          p.key + " is unsupported on " + faction.name + " but listed for it"
+        );
+      }
+      continue;
+    }
     if (twinned === listed) {
       continue;
     }
@@ -108,6 +121,62 @@ function supportMismatches(faction) {
     console.log(p.key + problem);
   }
   return mismatch;
+}
+
+// The entry without its name, its Penchant gates, and its gates on the given tags.
+function ungated(entry, tags) {
+  const copy = data.clone(entry);
+  delete copy.name;
+  copy.build_conditions = copy.build_conditions.map((group) =>
+    group.filter(
+      (c) => !data.isPenchantGate(c) && !(data.isGate(c) && tags.has(c.string0))
+    )
+  );
+  return copy;
+}
+
+function applies(entry, tags) {
+  return Array.from(gates(entry, true)).every((t) => tags.has(t));
+}
+
+// Returns the number of problems with the config's unsupported personalities. Each must
+// have an otherwise identical copy of every entry its suppressors gate, and no other twin
+// but the Penchant AI anti-air swap.
+function unsupportedProblems(faction) {
+  const all = personalities.personalities();
+  const shadows = Object.keys(faction.shadows).flatMap(
+    (file) => data.readJson(path.join(data.REPO_AI, file)).build_list
+  );
+  const twins = twinFiles(faction, ["factory_builds", "fabber_builds"]);
+  let problems = 0;
+  for (const key of faction.unsupported || []) {
+    if (!all[key]) {
+      throw new Error("unsupported personality " + key + " not found");
+    }
+    const tags = new Set(all[key].tags);
+    const left = twins.filter(
+      (e) =>
+        applies(e, tags) &&
+        !util.isDeepStrictEqual(Array.from(gates(e, true)), ["PenchantAI"])
+    );
+    for (const entry of shadows.filter((e) => suppressedFor(e, tags))) {
+      const want = ungated(entry, tags);
+      const at = left.findIndex((t) =>
+        util.isDeepStrictEqual(ungated(t, tags), want)
+      );
+      if (at < 0) {
+        problems++;
+        console.log(key + ": no copy of " + entry.name);
+      } else {
+        left.splice(at, 1);
+      }
+    }
+    for (const twin of left) {
+      problems++;
+      console.log(key + ": " + twin.name + " is not a copy");
+    }
+  }
+  return problems;
 }
 
 function main() {
@@ -137,7 +206,8 @@ function main() {
     empty ? empty + " empty factory slot(s)" : "no suppressed factory is empty"
   );
   const mismatch = supportMismatches(faction);
-  process.exitCode = empty || mismatch ? 1 : 0;
+  const unsupported = unsupportedProblems(faction);
+  process.exitCode = empty || mismatch || unsupported ? 1 : 0;
 }
 
 main();

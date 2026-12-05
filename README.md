@@ -23,7 +23,7 @@ All personalities are based on Absurd difficulty.
 
 - Prefers to use amphibious units.
 - Prefers to use hover units.
-- Supports MLA, Legion, and Bugs.
+- Supports MLA, Legion, Bugs, and Exiles.
 
 ### Amphibious
 
@@ -38,7 +38,7 @@ All personalities are based on Absurd difficulty.
 ### Assault
 
 - Prefers to use assault units.
-- Supports MLA, Legion, and Bugs.
+- Supports MLA, Legion, Bugs, and Exiles.
 
 ### Boomer
 
@@ -77,7 +77,7 @@ All personalities are based on Absurd difficulty.
 ### Fortress
 
 - Likes to build defences.
-- Supports MLA, Legion, and Bugs.
+- Supports MLA, Legion, Bugs, and Exiles.
 
 ### Foundation
 
@@ -86,13 +86,13 @@ All personalities are based on Absurd difficulty.
 ### Heavy
 
 - Prefers to use armoured units.
-- Supports MLA, Legion, and Bugs.
+- Supports MLA, Legion, Bugs, and Exiles.
 
 ### Infernodier
 
 - Prefers to use armoured units on land.
 - Prefers to use long-range units on land.
-- Supports MLA, Legion, and Bugs.
+- Supports MLA, Legion, Bugs, and Exiles.
 
 ### Land
 
@@ -118,7 +118,7 @@ All personalities are based on Absurd difficulty.
 ### Nuker
 
 - Likes to build nukes.
-- Supports MLA, Legion, and Bugs.
+- Supports MLA, Legion, Bugs, and Exiles.
 
 ### Orbital
 
@@ -132,7 +132,7 @@ All personalities are based on Absurd difficulty.
 ### Raider
 
 - Prefers to use fast units.
-- Supports MLA, Legion, and Bugs.
+- Supports MLA, Legion, Bugs, and Exiles.
 
 ### Random
 
@@ -151,7 +151,7 @@ All personalities are based on Absurd difficulty.
 ### Sniper
 
 - Prefers to use long-range units.
-- Supports MLA, Legion, and Bugs.
+- Supports MLA, Legion, Bugs, and Exiles.
 
 ### Swarm
 

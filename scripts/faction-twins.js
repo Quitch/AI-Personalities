@@ -5,7 +5,9 @@
 // when the config's unitMap names units (otherwise --write removes that file).
 // Each twin of a penchant entry is gated "<behaviour tag> true". A factory that a
 // personality's suppressors empty and no twin refills gets the faction's own combat entries
-// back under the behaviour tag. --check regenerates in memory and reports drift.
+// back under the behaviour tag. A personality the config lists as unsupported gets no
+// themed twins; every entry its suppressors gate comes back unchanged under its behaviour
+// tag, so it plays as the faction's own AI. --check regenerates in memory and reports drift.
 const fs = require("node:fs");
 const path = require("node:path");
 const data = require("./lib/ai-data.js");
@@ -29,6 +31,39 @@ function baseName(name) {
   return name.slice(prefixOf(name).length + 3);
 }
 
+function behaviourTags(mla, personality) {
+  return personality.tags.filter((t) => Object.hasOwn(mla, t));
+}
+
+// The behaviour tags of the config's unsupported personalities. A supported personality
+// that shared one would lose its twins, so that fails the run.
+function unsupportedTags(faction, mla) {
+  const all = personalities.personalities();
+  const listed = faction.unsupported || [];
+  const tags = new Set();
+  for (const key of listed) {
+    if (!all[key]) {
+      throw new Error("unsupported personality " + key + " not found");
+    }
+    const own = behaviourTags(mla, all[key]);
+    if (!own.length) {
+      throw new Error(
+        "unsupported personality " + key + " has no behaviour tag"
+      );
+    }
+    own.forEach((t) => tags.add(t));
+  }
+  for (const p of Object.values(all)) {
+    const shared = behaviourTags(mla, p).filter((t) => tags.has(t));
+    if (!listed.includes(p.key) && shared.length) {
+      throw new Error(
+        p.key + " shares unsupported tag(s) " + shared.join(", ")
+      );
+    }
+  }
+  return tags;
+}
+
 function context(faction, sourceDir, media) {
   const sourceAi = data.aiFiles(path.join(sourceDir, "pa", "ai"));
   const paired = pairing.pairUnits(faction, sourceDir, media).units;
@@ -44,6 +79,7 @@ function context(faction, sourceDir, media) {
     ...faction.unitMap,
   };
   const catalogue = unitTypes.catalogue(media, sourceDir);
+  const mla = penchants.mlaPenchants();
   return {
     faction: faction,
     sourceDir: sourceDir,
@@ -56,7 +92,8 @@ function context(faction, sourceDir, media) {
       return unitTypes.canBuild(map, catalogue, builder, unit);
     },
     cannon: faction.builders.UnitCannon,
-    mla: penchants.mlaPenchants(),
+    mla: mla,
+    unsupported: unsupportedTags(faction, mla),
     files: {},
     log: [],
     made: [],
@@ -209,6 +246,10 @@ function twinOf(ctx, tag, penchant, file, unit, sourceName, namePrefix) {
 
 function penchantTwins(ctx) {
   for (const [tag, list] of Object.entries(ctx.mla)) {
+    if (ctx.unsupported.has(tag)) {
+      ctx.log.push(tag + ": unsupported on " + ctx.faction.name + ", no twins");
+      continue;
+    }
     for (const item of list) {
       const units = unitsFor(ctx, tag, item.entry.to_build) || [];
       if (!units.length) {
@@ -246,6 +287,11 @@ function extraTwins(ctx) {
       (i) => i.entry.name === extra.like
     );
     const base = ctx.own.find((o) => o.entry.name === extra.entry);
+    if (ctx.unsupported.has(extra.tag)) {
+      throw new Error(
+        "extra twin " + extra.entry + " under unsupported " + extra.tag
+      );
+    }
     if (!item || !base) {
       throw new Error(
         "extra twin " + extra.entry + " / " + extra.like + " not found"
@@ -365,15 +411,38 @@ function emptied(ctx, gated, carried, behaviour, builder) {
   return !refilled && !survivors.length;
 }
 
+function unsupportedCopies(ctx) {
+  const gated = gatedEntries(ctx);
+  for (const p of Object.values(personalities.personalities())) {
+    const tag = behaviourTags(ctx.mla, p)[0];
+    if (!ctx.unsupported.has(tag)) {
+      continue;
+    }
+    const carried = new Set(p.tags);
+    for (const g of gated) {
+      if (!g.tags.some((t) => data.isSuppressor(t) && carried.has(t))) {
+        continue;
+      }
+      const home = ctx.mla[tag].find((i) => kind(i.file) === kind(g.file));
+      if (!home) {
+        throw new Error(tag + " has no " + kind(g.file) + " penchant file");
+      }
+      const twin = data.withGate(g.entry, tag, true);
+      twin.name = prefixOf(home.entry.name) + " - " + g.entry.name;
+      add(ctx, home.file, twin, "copy: " + p.key + " unsupported", [], tag);
+    }
+  }
+}
+
 function fallbackTwins(ctx) {
   const gated = gatedEntries(ctx);
   for (const p of Object.values(personalities.personalities())) {
-    const behaviour = p.tags.filter((t) => Object.hasOwn(ctx.mla, t));
+    const behaviour = behaviourTags(ctx.mla, p);
     const carried = new Set(p.tags);
     const tag = behaviour[0];
     const home =
       tag && ctx.mla[tag].find((i) => kind(i.file) === "factory_builds");
-    if (!home) {
+    if (!home || ctx.unsupported.has(tag)) {
       continue;
     }
     const removed = gated.filter(
@@ -402,6 +471,7 @@ function build(faction, sourceDir, media) {
   extraTwins(ctx);
   suppressorTwins(ctx);
   suppressedCopies(ctx);
+  unsupportedCopies(ctx);
   fallbackTwins(ctx);
   for (const name of [
     ...Object.keys(faction.overrides || {}),
