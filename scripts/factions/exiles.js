@@ -21,10 +21,11 @@ module.exports = {
   unsupported: ["aipBoomer", "aipTactical"],
 
   // Each entry takes its stock namesake's gate. Units with no stock namesake take their
-  // own type and factory tier: the Puma and Cyclops T2 bot, the Shah T2 vehicle, the
-  // Brick (built by the advanced naval factory) T2 naval. The Tarantula takes PenchantAI,
-  // as Legion's advanced anti-air bot does. The Meerkat, Cape, scouts, fabbers and
-  // titans stay ungated, as stock's do.
+  // own type and factory tier: the Puma and Cyclops T2 bot, the Brick (built by the
+  // advanced naval factory) T2 naval. The Tarantula takes PenchantAI, as Legion's advanced
+  // anti-air bot does. The Shah stays ungated, so every personality builds it (user ruling,
+  // 2026-12-05): its own entry already has the Penchant AI anti-air test, for orbital. The
+  // Meerkat, Cape, scouts, fabbers and titans stay ungated, as stock's do.
   shadows: {
     "factory_builds/exiles/factory_land_builds.json": {
       "Exiles - Basic Assault Bot": "PenchantT1Bot",
@@ -44,7 +45,6 @@ module.exports = {
       "Exiles - Advanced Armor Tank": "PenchantT2Vehicle",
       "Exiles - Advanced Artillery Vehicle": "PenchantT2Vehicle",
       "Exiles - Advanced AA Vehicle": "PenchantAI",
-      "Exiles - Advanced Orbital Defence Vehicle": "PenchantT2Vehicle",
     },
     "factory_builds/exiles/factory_air_builds.json": {
       "Exiles - Advanced Air Bomber": "PenchantT2Air",
@@ -196,6 +196,15 @@ module.exports = {
       set: { instance_count: 1 },
     },
   ],
+
+  // Exiles' Shah entry as raised in an Exiles PR (user ruling, 2026-12-05): the Advanced
+  // AA Vehicle's priority. Remove it at the re-sync to the Exiles release that ships it,
+  // which fails until then.
+  sourceFixes: {
+    "factory_builds/exiles/factory_land_builds.json": {
+      "Exiles - Advanced Orbital Defence Vehicle": { priority: 199 },
+    },
+  },
 
   // The Penchant AI anti-air builds, twinned for Exiles.
   suppressorTwins: [

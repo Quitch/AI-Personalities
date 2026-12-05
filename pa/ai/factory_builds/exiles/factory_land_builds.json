@@ -1318,15 +1318,10 @@
       "to_build": "ExilesAdvancedOrbitalDefenceVehicle",
       "instance_count": -1,
       "max_num_assisters": 10,
-      "priority": 97,
+      "priority": 199,
       "builders": ["ExilesAdvancedVehicleFactory"],
       "build_conditions": [
         [
-          {
-            "test_type": "HasPersonalityTag",
-            "string0": "PenchantT2Vehicle",
-            "boolean": false
-          },
           { "test_type": "AloneOnPlanet", "boolean": false },
           { "test_type": "CanAffordBuildDemand" },
           {
@@ -1346,11 +1341,6 @@
         ],
         [
           {
-            "test_type": "HasPersonalityTag",
-            "string0": "PenchantT2Vehicle",
-            "boolean": false
-          },
-          {
             "test_type": "BaseThreatRatio",
             "string0": "Orbital",
             "string1": "AntiOrbital",
@@ -1359,11 +1349,6 @@
           }
         ],
         [
-          {
-            "test_type": "HasPersonalityTag",
-            "string0": "PenchantT2Vehicle",
-            "boolean": false
-          },
           { "test_type": "AloneOnPlanet", "boolean": true },
           { "test_type": "CanAffordBuildDemand" },
           {
