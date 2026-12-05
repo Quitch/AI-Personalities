@@ -349,17 +349,17 @@ function penchantAI() {
     };
     var factions = ["MLA", "Legion", "Bugs", "Exiles"];
     var factionSupport = {
-      aipAllTerrain: ["MLA", "Legion", "Bugs"],
+      aipAllTerrain: ["MLA", "Legion", "Bugs", "Exiles"],
       aipArtillery: ["MLA", "Legion", "Bugs"],
-      aipAssault: ["MLA", "Legion", "Bugs"],
+      aipAssault: ["MLA", "Legion", "Bugs", "Exiles"],
       aipBoomer: ["MLA", "Legion", "Bugs"],
-      aipFortress: ["MLA", "Legion", "Bugs"],
-      aipHeavy: ["MLA", "Legion", "Bugs"],
-      aipInfernodier: ["MLA", "Legion", "Bugs"],
+      aipFortress: ["MLA", "Legion", "Bugs", "Exiles"],
+      aipHeavy: ["MLA", "Legion", "Bugs", "Exiles"],
+      aipInfernodier: ["MLA", "Legion", "Bugs", "Exiles"],
       aipMinelayer: ["MLA", "Legion"],
-      aipNuker: ["MLA", "Legion", "Bugs"],
-      aipRaider: ["MLA", "Legion", "Bugs"],
-      aipSniper: ["MLA", "Legion", "Bugs"],
+      aipNuker: ["MLA", "Legion", "Bugs", "Exiles"],
+      aipRaider: ["MLA", "Legion", "Bugs", "Exiles"],
+      aipSniper: ["MLA", "Legion", "Bugs", "Exiles"],
       aipTactical: ["MLA", "Legion", "Bugs"],
     };
 
@@ -400,6 +400,7 @@ function penchantAI() {
       { faction: "MLA", prefixes: ["imperial_", "quad_", "raptor_", "tank_"] },
       { faction: "Legion", prefixes: ["l_"] },
       { faction: "Bugs", prefixes: ["bug_"] },
+      { faction: "Exiles", prefixes: ["exiles_"] },
     ];
 
     var slotFaction = function (slot) {
