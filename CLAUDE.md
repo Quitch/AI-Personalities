@@ -336,7 +336,7 @@ units with no MLA counterpart take their own factory and tier (the Puma, Cyclops
 the Brick, which the advanced naval factory builds); the Tarantula takes `PenchantAI`, as
 Legion's advanced anti-air bot does. The Shah stays ungated, so every personality builds
 it (user ruling, 2026-12-05): its own entry already has the Penchant AI anti-air test,
-for orbital. It adds three config fields:
+for orbital. It adds two config fields:
 
 - **`unsupported`** lists personalities that have no theme unit on the faction but whose
   suppressors still gate its entries: Boomer and Tactical (user ruling, 2026-12-04). They
@@ -351,12 +351,6 @@ for orbital. It adds three config fields:
 - **`stockNames`** lets the lint accept stock unit-map keys that the faction's own
   entries name: Exiles' "Basic Land Defense - Mex" tests the placement of MLA's single
   laser tower. The base game's map is always loaded, so the key resolves.
-- **`sourceFixes`** replaces fields of named entries in the faction's source files, for
-  a change the faction has taken but not yet released. Shadows and twins are generated
-  from the fixed source, so Exiles' own AI gets it too in a game with Penchant. The
-  Shah's (user ruling, 2026-12-05) is the Exiles PR that gives it the Advanced AA
-  Vehicle's priority, 199. The checks fail once the source has a fix: remove it at the
-  re-sync to that release.
 
 Artillery and Minelayer do not support Exiles either; they carry no suppressor, so a
 manual pick plays Exiles' own build lists with the same `PenchantAI` exceptions.

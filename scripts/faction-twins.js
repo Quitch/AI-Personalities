@@ -83,7 +83,7 @@ function context(faction, sourceDir, media) {
   return {
     faction: faction,
     sourceDir: sourceDir,
-    own: data.sourceEntries(faction, sourceDir),
+    own: data.buildEntries(sourceAi),
     stock: data.buildEntries(data.stockAiFiles(media)),
     paired: paired,
     names: names,
@@ -342,8 +342,9 @@ function suppressorTwins(ctx) {
 
 function suppressedCopies(ctx) {
   for (const spec of ctx.faction.suppressedCopies || []) {
+    const source = path.join(ctx.sourceDir, "pa", "ai", spec.file);
     const entry = data
-      .sourceJson(ctx.faction, ctx.sourceDir, spec.file)
+      .readJson(source)
       .build_list.find((e) => e.name === spec.entry);
     if (!entry) {
       throw new Error("suppressed copy " + spec.entry + " not found");
@@ -365,8 +366,8 @@ function suppressedCopies(ctx) {
 function gatedEntries(ctx) {
   const gated = [];
   for (const [file, gates] of Object.entries(ctx.faction.shadows)) {
-    const source = data.sourceJson(ctx.faction, ctx.sourceDir, file);
-    for (const entry of source.build_list) {
+    const source = path.join(ctx.sourceDir, "pa", "ai", file);
+    for (const entry of data.readJson(source).build_list) {
       if (Object.hasOwn(gates, entry.name)) {
         const tags = data.tagList(gates[entry.name]);
         gated.push({ file: file, entry: entry, tags: tags });

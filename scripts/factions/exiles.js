@@ -197,15 +197,6 @@ module.exports = {
     },
   ],
 
-  // Exiles' Shah entry as raised in an Exiles PR (user ruling, 2026-12-05): the Advanced
-  // AA Vehicle's priority. Remove it at the re-sync to the Exiles release that ships it,
-  // which fails until then.
-  sourceFixes: {
-    "factory_builds/exiles/factory_land_builds.json": {
-      "Exiles - Advanced Orbital Defence Vehicle": { priority: 199 },
-    },
-  },
-
   // The Penchant AI anti-air builds, twinned for Exiles.
   suppressorTwins: [
     {

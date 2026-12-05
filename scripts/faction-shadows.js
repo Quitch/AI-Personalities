@@ -4,6 +4,7 @@
 // to pa/ai/, with "HasPersonalityTag <suppressor> false" first in every condition group
 // of each mapped entry. --check regenerates in memory and reports any difference from
 // the files in pa/ai/, so a faction release is re-synced with --write and a diff.
+const path = require("node:path");
 const data = require("./lib/ai-data.js");
 
 function shadow(source, gates, file) {
@@ -38,8 +39,8 @@ async function main() {
   const faction = data.loadFaction(factionName);
   const outputs = {};
   for (const [file, gates] of Object.entries(faction.shadows)) {
-    const source = data.sourceJson(faction, sourceDir, file);
-    outputs[file] = shadow(source, gates, file);
+    const sourceFile = path.join(sourceDir, "pa", "ai", file);
+    outputs[file] = shadow(data.readJson(sourceFile), gates, file);
   }
   const problems = await data.syncFiles(outputs, args.write);
   problems.forEach((line) => console.log(line));

@@ -121,44 +121,6 @@ function tagList(value) {
   return Array.isArray(value) ? value : [value];
 }
 
-// A source fix replaces fields of a named entry in a faction source file: a change the
-// faction has taken but not yet released. A fix whose entry is missing, or that the
-// source already matches, fails the run, so the re-sync to that release drops it.
-function sourceJson(faction, sourceDir, file) {
-  const json = readJson(path.join(sourceDir, "pa", "ai", file));
-  const fixes = (faction.sourceFixes || {})[file] || {};
-  for (const [name, fields] of Object.entries(fixes)) {
-    const entry = json.build_list.find((e) => e.name === name);
-    if (!entry) {
-      throw new Error(file + ": source fix for missing entry " + name);
-    }
-    const keys = Object.keys(fields);
-    if (keys.every((k) => util.isDeepStrictEqual(entry[k], fields[k]))) {
-      throw new Error(file + ": the source already has the fix for " + name);
-    }
-    Object.assign(entry, clone(fields));
-  }
-  return json;
-}
-
-function sourceEntries(faction, sourceDir) {
-  const files = Object.keys(aiFiles(path.join(sourceDir, "pa", "ai")));
-  for (const file of Object.keys(faction.sourceFixes || {})) {
-    if (!files.includes(file)) {
-      throw new Error("source fix for missing file " + file);
-    }
-  }
-  const out = [];
-  for (const file of files.filter((f) =>
-    BUILD_DIRS.includes(f.split("/")[0])
-  )) {
-    for (const entry of sourceJson(faction, sourceDir, file).build_list || []) {
-      out.push({ file: file, entry: entry });
-    }
-  }
-  return out;
-}
-
 function clone(value) {
   return JSON.parse(JSON.stringify(value));
 }
@@ -308,8 +270,6 @@ module.exports = {
   readText: readText,
   resolveSpec: resolveSpec,
   rel: rel,
-  sourceEntries: sourceEntries,
-  sourceJson: sourceJson,
   specRoots: specRoots,
   stockAiFiles: stockAiFiles,
   tagList: tagList,
