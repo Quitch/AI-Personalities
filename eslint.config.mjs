@@ -175,7 +175,7 @@ export default defineConfig([
   },
   {
     // Dev-only Node tooling (export-ignore): never loaded by PA, so modern syntax is fine.
-    files: ["scripts/**/*.js"],
+    files: ["scripts/**/*.js", "test/**/*.js"],
     languageOptions: {
       ecmaVersion: "latest",
       sourceType: "commonjs",
