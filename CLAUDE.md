@@ -8,7 +8,8 @@ AI-Personalities (shipped as "Penchant AI", mod identifier
 `com.pa.quitch.qaipersonalities`) is a **server** mod for Planetary Annihilation:
 TITANS. It adds ~35 new AI personalities to Skirmish and Multiplayer, each a
 variation on the base game's `Absurd` personality. It ships as plain JS and JSON
-loaded by the game - there is no build step, only lint/format.
+loaded by the game - there is no build step, only lint/format. A release minifies
+`pa/**/*.json` on `master` (see "Release flow").
 
 It deliberately does **not** affect Galactic War (`GW-AI-Overhaul` covers that), and
 does not interfere with the Queller AI, which selects a different AI tree via its
@@ -29,13 +30,14 @@ Two external trees matter when working here, neither part of this repo:
 
 ## Commands
 
-There are no npm scripts and no tests. Run the tools directly:
+There are no npm scripts. Run the tools directly:
 
 ```bash
 npm ci                  # install pinned tooling (once / after deps change)
 npx eslint .            # ES5/Chrome 40 + correctness lint
 npx prettier --check .  # formatting
 npx prettier --write .  # apply formatting
+node --test             # unit tests for the release tooling (test/)
 ```
 
 The faction tooling under `scripts/` (dev-only, `export-ignore`) needs the faction's
@@ -70,7 +72,7 @@ defaults:
   `prettier --check .` flags every file in the repo on Windows.
 
 `.prettierignore` covers only `node_modules` and `package-lock.json`, so `pa/**` **is**
-formatted here - see Conventions.
+formatted here - see Conventions. Only `master`'s copy adds `pa/**`.
 
 ## Architecture
 
@@ -448,9 +450,10 @@ identical; leave it in place.
   `lodash` (`_`) and jQuery are available as globals in shipped code and are the
   idiomatic tools here.
 - The `eslint-plugin-lodash` `v3` rules apply to shipped code only, because `_` is a PA runtime global the Node tooling does not have. Every non-`prefer-*` rule is on. Of the `prefer-*` rules only `prefer-get`, `prefer-includes`, and `prefer-startswith` are kept, since there the lodash method stands in for a post-ES5 feature Chrome 40 lacks; the other fourteen are off as style preferences over ES5 equivalents. ESLint is held at **9.x**: `eslint-plugin-lodash` calls `context.getSourceCode`, which ESLint 10 removed. `eslint-plugin-es-x` is held at 9.x for the same reason (its 10.x needs ESLint >= 10.6).
-- `pa/**` JSON in this repo **is** Prettier-formatted (2-space), unlike
+- `pa/**` JSON on `develop` **is** Prettier-formatted (2-space), unlike
   `GW-AI-Overhaul` where the equivalent tree is intentionally minified and
   Prettier-ignored. Keep it that way; do not import GWO's minification convention.
+  Only `master` holds minified data, and only `scripts/release-master.js` writes it.
 - Changes should touch only what the request needs - no drive-by reformatting.
 - `.gitattributes` `export-ignore` entries keep development files (including this one)
   out of the release ZIP, which is produced by `git archive`. Add new dev-only files
@@ -458,12 +461,39 @@ identical; leave it in place.
 
 ## Release flow
 
-Work happens on `develop`; `master` carries releases, tagged `vX.Y.Z`. `develop`'s
-`modinfo.json` deliberately differs from `master`'s - it uses the identifier
-`com.pa.quitch.qaipersonalities-dev` and display name `Penchant AI DEV` so a dev build
-can be installed alongside the released one. Do not "fix" that difference or let it
-reach `master`.
+Work happens on `develop`; `master` carries releases, tagged `vX.Y.Z`. Community Mods
+publishes `master` (`archive/master.zip`, so `export-ignore` paths stay out) after its
+daily check finds `modinfo.json` changed.
 
-A "Prep for release" commit bumps `version` (and usually `build`, the PA build number)
-in `modinfo.json`, `sonar.projectVersion` in `sonar-project.properties`, and adds a
-dated CHANGELOG.md section listing the behaviour changes in user-facing terms.
+`master` is `develop`'s tree with these differences, and no others:
+
+- `pa/**/*.json` is minified. Only the whitespace between tokens is removed, so number
+  literals (`1.0`), key order, and duplicate keys stay as written.
+- `modinfo.json` has the identifier `com.pa.quitch.qaipersonalities`, the display name
+  `Penchant AI`, and an icon URL on `master`. `develop`'s `-dev` identifier and
+  `Penchant AI DEV` name let a dev build install alongside the released one. Do not
+  "fix" that difference.
+- `.prettierignore` lists `pa/**`.
+
+`scripts/release-master.js` builds every `master` commit from `develop`. Never merge
+between the two branches by hand: merging `develop` into `master` conflicts on every data
+file `develop` changed, and merging `master` into `develop` brings the minified data and
+the release identity with it.
+
+To release:
+
+1. On `develop`, a "Prep for release" commit bumps `version`, `date` (and usually
+   `build`, the PA build number) in `modinfo.json` and `sonar.projectVersion` in
+   `sonar-project.properties`, and retitles `## Unreleased` as
+   `## vX.Y.Z - YYYY-MM-DD`, listing the behaviour changes in user-facing terms. Push it.
+2. Run `node scripts/release-master.js`. It reads `develop` and `master` from git, not
+   the working tree. It stops unless local `develop` is `origin/develop`, local
+   `master` (if any) is `origin/master`, the CHANGELOG heading matches `modinfo.json`'s
+   version, and the tag is unused. It also stops if `master` has commits since its last
+   tag whose patch `develop` lacks: cherry-pick each to `develop`, or once its change is
+   there another way, name it with `--drop-master-commits=<sha>[,<sha>]`. It then
+   commits the new tree with `origin/master` and `develop` as parents, runs Prettier and
+   `node --test` on it in a temporary worktree, and moves local `master`. It pushes
+   nothing.
+3. Run `git push origin master`, then the `gh release create` command it prints (notes
+   from the CHANGELOG section, with an Announcements discussion).
