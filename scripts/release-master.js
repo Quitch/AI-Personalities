@@ -147,14 +147,25 @@ function preflight(argv) {
   const changelog = show(develop, "CHANGELOG.md");
   const heading = releaseHeading(changelog);
   const tag = "v" + heading.version;
-  const developVersion = JSON.parse(show(develop, "modinfo.json")).version;
-  if (developVersion !== heading.version) {
+  const developModinfo = JSON.parse(show(develop, "modinfo.json"));
+  if (developModinfo.version !== heading.version) {
     throw new Error(
       "develop's modinfo.json is version " +
-        developVersion +
+        developModinfo.version +
         " but CHANGELOG.md's first heading is " +
         tag +
         "; commit the release prep to develop first"
+    );
+  }
+  if (developModinfo.date !== heading.date) {
+    throw new Error(
+      "develop's modinfo.json is dated " +
+        developModinfo.date +
+        " but CHANGELOG.md's " +
+        tag +
+        " heading is dated " +
+        heading.date +
+        "; make them agree in the release prep"
     );
   }
   const masterModinfo = show(originMaster, "modinfo.json");

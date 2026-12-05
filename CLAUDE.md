@@ -489,7 +489,7 @@ To release:
 2. Run `node scripts/release-master.js`. It reads `develop` and `master` from git, not
    the working tree. It stops unless local `develop` is `origin/develop`, local
    `master` (if any) is `origin/master`, the CHANGELOG heading matches `modinfo.json`'s
-   version, and the tag is unused. It also stops if `master` has commits since its last
+   version and date, and the tag is unused. It also stops if `master` has commits since its last
    tag whose patch `develop` lacks: cherry-pick each to `develop`, or once its change is
    there another way, name it with `--drop-master-commits=<sha>[,<sha>]`. It then
    commits the new tree with `origin/master` and `develop` as parents, runs Prettier and
