@@ -3,7 +3,11 @@
 // everything that decides what master ships.
 const { isDeepStrictEqual } = require("node:util");
 
-const VERSION_HEADING = /^## v(\d+\.\d+\.\d+) - (\d{4}-\d{2}-\d{2})\s*$/;
+// A version part has no leading zero, so `3.7.00` cannot pass as `3.7.0`.
+const PART = "(0|[1-9]\\d*)";
+const VERSION = new RegExp("^" + PART + "\\." + PART + "\\." + PART + "$");
+const VERSION_RULE = "<major>.<minor>.<patch> with no leading zeros";
+const VERSION_HEADING = /^## v(\S+) - (\d{4}-\d{2}-\d{2})\s*$/;
 
 function releaseHeading(changelog) {
   const heading = changelog
@@ -20,7 +24,34 @@ function releaseHeading(changelog) {
         ", not ## v<version> - <date>; retitle it before releasing"
     );
   }
+  if (!VERSION.test(match[1])) {
+    throw new Error(
+      "CHANGELOG.md's first heading has version " +
+        JSON.stringify(match[1]) +
+        ", not " +
+        VERSION_RULE
+    );
+  }
   return { version: match[1], date: match[2] };
+}
+
+function versionParts(version, label) {
+  const match = VERSION.exec(version);
+  if (!match) {
+    throw new Error(
+      label + " version " + JSON.stringify(version) + " is not " + VERSION_RULE
+    );
+  }
+  return match.slice(1).map(Number);
+}
+
+// Negative, zero, or positive as the release version is lower than, equal to, or
+// higher than master's.
+function compareVersions(release, master) {
+  const a = versionParts(release, "the release");
+  const b = versionParts(master, "master's");
+  const at = a.findIndex((part, i) => part !== b[i]);
+  return at === -1 ? 0 : a[at] - b[at];
 }
 
 function changelogSection(changelog, version) {
@@ -119,6 +150,7 @@ function releasePrettierIgnore(developText) {
 
 module.exports = {
   changelogSection: changelogSection,
+  compareVersions: compareVersions,
   isMinifiedOnMaster: isMinifiedOnMaster,
   masterIcon: masterIcon,
   minifyJson: minifyJson,
