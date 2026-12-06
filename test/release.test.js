@@ -6,6 +6,7 @@ const path = require("node:path");
 const { REPO, listJson } = require("../scripts/lib/ai-data.js");
 const {
   changelogSection,
+  compareVersions,
   isMinifiedOnMaster,
   masterIcon,
   minifyJson,
@@ -39,8 +40,44 @@ describe("releaseHeading", () => {
     );
   });
 
+  it("refuses a version part with a leading zero", () => {
+    assert.throws(
+      () => releaseHeading("# Changelog\n\n## v3.6.06 - 2026-12-06\n"),
+      /version "3\.6\.06", not <major>\.<minor>\.<patch> with no leading zeros/
+    );
+  });
+
+  it("refuses a version that is not three parts", () => {
+    assert.throws(
+      () => releaseHeading("# Changelog\n\n## v3.7 - 2026-12-06\n"),
+      /version "3\.7", not <major>\.<minor>\.<patch>/
+    );
+  });
+
   it("refuses a changelog with no heading", () => {
     assert.throws(() => releaseHeading("# Changelog\n"), /no ## heading/);
+  });
+});
+
+describe("compareVersions", () => {
+  it("orders by major, then minor, then patch, as numbers", () => {
+    assert.equal(compareVersions("3.6.5", "3.6.5"), 0);
+    assert.ok(compareVersions("3.7.0", "3.6.5") > 0);
+    assert.ok(compareVersions("3.6.6", "3.6.5") > 0);
+    assert.ok(compareVersions("3.5.6", "3.6.5") < 0);
+    assert.ok(compareVersions("3.10.0", "3.9.0") > 0);
+    assert.ok(compareVersions("4.0.0", "3.99.99") > 0);
+  });
+
+  it("refuses a master version that is not <major>.<minor>.<patch>", () => {
+    assert.throws(
+      () => compareVersions("3.7.0", "3.6"),
+      /master's version "3\.6" is not <major>\.<minor>\.<patch>/
+    );
+    assert.throws(
+      () => compareVersions("3.7.0", "3.6.05"),
+      /master's version "3\.6\.05" is not <major>\.<minor>\.<patch> with no leading zeros/
+    );
   });
 });
 
