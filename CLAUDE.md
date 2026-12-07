@@ -377,8 +377,9 @@ Exiles' own entries are. Its suppressors empty Exiles' basic bot and advanced na
 factories, so the fallback gives those back Exiles' own basic bots and advanced ships.
 Minelayer does not support Bugs: it has no mines.
 
-These files exist only here. GWO's `pa/ai_penchant/` has none, and its `races.js`
-keeps Penchant MLA-only.
+GWO carries a copy of these files, with the `PenchantAI` gates taken out, so its
+Penchant AIs play Legion, Bugs, and Exiles too. See "Relationship to
+GW-AI-Overhaul".
 
 ### `factionSupport` and `aipRandom`
 
@@ -433,6 +434,24 @@ Do not port the `PenchantAI` gates. GWO's tree is read only by Penchant brains, 
 tags come from GWO's own `shared/ai.js` and do not include `PenchantAI`, so a copied
 `PenchantAI false` entry would turn the stock behaviour on and every
 `penchant_ai.json` entry off. There, the Penchant versions replace the base entries.
+
+The faction files reach GWO by script, not by hand (GWO #823, #824, and #826).
+GWO's `scripts/sync-penchant-factions.js <this checkout> <faction>` copies the
+faction's files from `pa/ai/` here to the same paths under GWO's `pa/ai_penchant/`.
+The faction's files are the paths that its GWO race descriptor's `ai.penchant` sources
+name, such as `legion_` and `penchants/legion/`. The script takes the gates out:
+
+- It replaces each entry gated off by `PenchantAI` in place with the gated-on twin
+  that builds the same unit with the same builders.
+- It drops an entry gated off with no twin.
+- It drops a file of twins alone, such as `penchant_ai.json`.
+
+`--check` changes nothing and fails on a file that is missing, differs, or is extra.
+After you change a faction file here, run the sync with `--check` in GWO. If the change
+must reach Galactic War, run the sync without `--check`. GWO's `shared/ai.js` keeps
+its own copy of `factionSupport`: `UNSUPPORTED` lists the flavours that each faction
+does not play. A change to a personality's faction support needs the same change
+there.
 
 GWO-specific content that lives here but is inert in this mod (the `GWAlly` tag in
 `factory_builds/penchants/subcommander.json`) exists so the two copies can stay
