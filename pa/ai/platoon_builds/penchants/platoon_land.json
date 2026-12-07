@@ -32,7 +32,8 @@
           }
         ]
       ],
-      "task_type": "LandAttack"
+      "task_type": "LandAttack",
+      "target_layers": ["WL_AnySurface"]
     },
     {
       "name": "Platoon - Land Raid Platoon Medium",
@@ -71,7 +72,8 @@
           }
         ]
       ],
-      "task_type": "LandAttack"
+      "task_type": "LandAttack",
+      "target_layers": ["WL_AnySurface"]
     },
     {
       "name": "Platoon - Land Raid Platoon Large",
@@ -110,7 +112,8 @@
           }
         ]
       ],
-      "task_type": "LandAttack"
+      "task_type": "LandAttack",
+      "target_layers": ["WL_AnySurface"]
     },
     {
       "name": "Platoon - Land Raid Platoon XLarge",
@@ -149,7 +152,8 @@
           }
         ]
       ],
-      "task_type": "LandAttack"
+      "task_type": "LandAttack",
+      "target_layers": ["WL_AnySurface"]
     },
     {
       "name": "Platoon - Swarm Raid Platoon Small",
@@ -495,7 +499,8 @@
           }
         ]
       ],
-      "task_type": "LandAttack"
+      "task_type": "LandAttack",
+      "target_layers": ["WL_AnySurface"]
     },
     {
       "name": "Platoon - Land Attack Platoon Medium",
@@ -534,7 +539,8 @@
           }
         ]
       ],
-      "task_type": "LandAttack"
+      "task_type": "LandAttack",
+      "target_layers": ["WL_AnySurface"]
     },
     {
       "name": "Platoon - Land Attack Platoon Large",
@@ -573,7 +579,8 @@
           }
         ]
       ],
-      "task_type": "LandAttack"
+      "task_type": "LandAttack",
+      "target_layers": ["WL_AnySurface"]
     },
     {
       "name": "Platoon - Land Attack Platoon XLarge",
@@ -612,7 +619,8 @@
           }
         ]
       ],
-      "task_type": "LandAttack"
+      "task_type": "LandAttack",
+      "target_layers": ["WL_AnySurface"]
     }
   ]
 }
