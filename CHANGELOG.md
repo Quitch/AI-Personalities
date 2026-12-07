@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- Once a Planetary Annihilation update supports it, land raid and land attack platoons stop heading for targets on the seabed just because one of their units can hit them; amphibious raid platoons still go after those targets
+- Once a Planetary Annihilation update supports it, land raid and land attack platoons stop heading for targets on the seabed just because one of their units can hit them
 - AIP All-terrain, Assault, Fortress, Heavy, Infernodier, Nuker, Raider, and Sniper support Exiles: they build Exiles' equivalents of their units, and Random can give them to Exiles commanders
 - AIP All-terrain, Artillery, Assault, Boomer, Fortress, Heavy, Infernodier, Nuker, Raider, Sniper, and Tactical support Bugs: they build the Bug Faction's equivalents of their units, and Random can give them to Bugs commanders
 - AIP All-terrain, Artillery, Assault, Boomer, Fortress, Heavy, Infernodier, Minelayer, Nuker, Raider, Sniper, and Tactical support Legion: they build Legion's equivalents of their units, and Random can give them to Legion commanders
