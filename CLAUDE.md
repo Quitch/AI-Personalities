@@ -418,14 +418,15 @@ AI tree (all base files copied, not just the gated ones), selected per-personali
 
 The two copies differ in formatting by design (minified single-line there, 2-space
 Prettier here), so compare them as **parsed JSON**, never as text. They are meant to
-stay in sync, but they **do** drift, and the drift is silent because nothing checks it.
+stay in sync, but they **do** drift. Outside the faction files the drift is silent,
+because nothing checks it (for the faction files, see below).
 On 2026-11-27, 25 of the 39 files both trees share were identical (the three
 `penchant_ai.json` files exist only here, by design). The drift has run both ways. This
 repo's resync of the shadowed base files to build 124683 (#30) has not reached GWO.
 GWO's Penchant fixes #542-#544 came back here as #37, #33 and #35, and its fixes #771-#773
 as #63. GWO tracks the fixes
 made here as #705 (#36), #706 (#33), #707 (#38), #708 (#42), #711 (#39), #724 (#52), #725 (#53), #726 (#56), #790 (#64) and #817 (#77). When
-changing a penchant file, diff the GWO counterpart and port the change deliberately in
+changing a penchant file that is not a faction file, diff the GWO counterpart and port the change deliberately in
 whichever direction is correct, and before filing a Penchant bug, check whether GWO
 already fixed it. Expect to find pre-existing
 differences unrelated to your change, which are not automatically yours to fix.
@@ -441,14 +442,18 @@ faction's files from `pa/ai/` here to the same paths under GWO's `pa/ai_penchant
 The faction's files are the paths that its GWO race descriptor's `ai.penchant` sources
 name, such as `legion_` and `penchants/legion/`. The script takes the gates out:
 
-- It replaces each entry gated off by `PenchantAI` in place with the gated-on twin
-  that builds the same unit with the same builders.
+- It replaces each entry gated off by `PenchantAI` in place, under that entry's name,
+  with the gated-on twin that builds the same unit with the same builders.
 - It drops an entry gated off with no twin.
 - It drops a file of twins alone, such as `penchant_ai.json`.
+- It stops on a gate it does not know: one that not every condition group carries,
+  one that differs between groups, or one that a group tests twice. It also stops on a
+  twin that no entry gated off uses.
 
 `--check` changes nothing and fails on a file that is missing, differs, or is extra.
 After you change a faction file here, run the sync with `--check` in GWO. If the change
-must reach Galactic War, run the sync without `--check`. GWO's `shared/ai.js` keeps
+must reach Galactic War, run the sync without `--check`, then
+`npm run validate:race-trees` in GWO. GWO's `shared/ai.js` keeps
 its own copy of `factionSupport`: `UNSUPPORTED` lists the flavours that each faction
 does not play. A change to a personality's faction support needs the same change
 there.
