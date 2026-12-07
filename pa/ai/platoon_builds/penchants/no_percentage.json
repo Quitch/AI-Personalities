@@ -84,7 +84,8 @@
           }
         ]
       ],
-      "task_type": "LandAttack"
+      "task_type": "LandAttack",
+      "target_layers": ["WL_AnySurface"]
     },
     {
       "name": "No Percentage - Land Attack Platoon Medium",
@@ -112,7 +113,8 @@
           }
         ]
       ],
-      "task_type": "LandAttack"
+      "task_type": "LandAttack",
+      "target_layers": ["WL_AnySurface"]
     },
     {
       "name": "No Percentage - Land Attack Platoon Large",
@@ -140,7 +142,8 @@
           }
         ]
       ],
-      "task_type": "LandAttack"
+      "task_type": "LandAttack",
+      "target_layers": ["WL_AnySurface"]
     },
     {
       "name": "No Percentage - Land Attack Platoon XLarge",
@@ -168,7 +171,8 @@
           }
         ]
       ],
-      "task_type": "LandAttack"
+      "task_type": "LandAttack",
+      "target_layers": ["WL_AnySurface"]
     },
     {
       "name": "No Percentage - Land Attack Platoon Max",
@@ -196,7 +200,8 @@
           }
         ]
       ],
-      "task_type": "LandAttack"
+      "task_type": "LandAttack",
+      "target_layers": ["WL_AnySurface"]
     }
   ]
 }

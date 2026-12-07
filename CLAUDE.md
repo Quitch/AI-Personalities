@@ -215,9 +215,13 @@ did not touch is silently lost until someone re-syncs by hand. When PA updates, 
 every file under `pa/ai/` against the install and re-apply the mod's gates (`Penchant*`,
 `PenchantAI` and `Raider`) on top of the new base content. Two entries have no base
 counterpart and must be carried over by hand: "Frigate - AA" and "MissleShip - AA" in
-`factory_naval_builds.json`. The three `penchants/penchant_ai.json` files are base
-copies too (base entry or template plus the Penchant change), so re-sync them from the
-same base entries. Most other `penchants/` entries are also copies of a base entry with
+`factory_naval_builds.json`. Until the base game ships the PA dev team's change #1952,
+which adds `target_layers`, the Land Raid and Land Attack entries of
+`platoon_land_builds.json` and their `penchants/` copies carry
+`"target_layers": ["WL_AnySurface"]` ahead of base (#77): keep it on a re-sync. The three
+`penchants/penchant_ai.json` files are base copies too (base entry or template plus the
+Penchant change), so re-sync them from the same base entries. Most other `penchants/`
+entries are also copies of a base entry with
 the penchant's changes - `Fortress - X` mirrors stock `X`, the NoPercentage templates
 mirror `Land_Attack_*`, and each NoPercentage `_Transfer` template is its own XLarge or
 Max template plus the stock transfer `Hover` and the Penchant AI Boom and Locust rows - and they go
@@ -419,7 +423,7 @@ On 2026-11-27, 25 of the 39 files both trees share were identical (the three
 repo's resync of the shadowed base files to build 124683 (#30) has not reached GWO.
 GWO's Penchant fixes #542-#544 came back here as #37, #33 and #35, and its fixes #771-#773
 as #63. GWO tracks the fixes
-made here as #705 (#36), #706 (#33), #707 (#38), #708 (#42), #711 (#39), #724 (#52), #725 (#53), #726 (#56) and #790 (#64). When
+made here as #705 (#36), #706 (#33), #707 (#38), #708 (#42), #711 (#39), #724 (#52), #725 (#53), #726 (#56), #790 (#64) and #817 (#77). When
 changing a penchant file, diff the GWO counterpart and port the change deliberately in
 whichever direction is correct, and before filing a Penchant bug, check whether GWO
 already fixed it. Expect to find pre-existing

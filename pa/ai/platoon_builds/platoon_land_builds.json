@@ -143,7 +143,8 @@
           }
         ]
       ],
-      "task_type": "LandAttack"
+      "task_type": "LandAttack",
+      "target_layers": ["WL_AnySurface"]
     },
     {
       "name": "Land Raid Platoon Medium",
@@ -177,7 +178,8 @@
           }
         ]
       ],
-      "task_type": "LandAttack"
+      "task_type": "LandAttack",
+      "target_layers": ["WL_AnySurface"]
     },
     {
       "name": "Land Raid Platoon Large",
@@ -211,7 +213,8 @@
           }
         ]
       ],
-      "task_type": "LandAttack"
+      "task_type": "LandAttack",
+      "target_layers": ["WL_AnySurface"]
     },
     {
       "name": "Land Raid Platoon XLarge",
@@ -245,7 +248,8 @@
           }
         ]
       ],
-      "task_type": "LandAttack"
+      "task_type": "LandAttack",
+      "target_layers": ["WL_AnySurface"]
     },
     {
       "name": "Land Raid Platoon Max",
@@ -274,7 +278,8 @@
           }
         ]
       ],
-      "task_type": "LandAttack"
+      "task_type": "LandAttack",
+      "target_layers": ["WL_AnySurface"]
     },
     {
       "name": "Swarm Raid Platoon Small",
@@ -633,7 +638,8 @@
           }
         ]
       ],
-      "task_type": "LandAttack"
+      "task_type": "LandAttack",
+      "target_layers": ["WL_AnySurface"]
     },
     {
       "name": "Land Attack Platoon Medium",
@@ -667,7 +673,8 @@
           }
         ]
       ],
-      "task_type": "LandAttack"
+      "task_type": "LandAttack",
+      "target_layers": ["WL_AnySurface"]
     },
     {
       "name": "Land Attack Platoon Large",
@@ -701,7 +708,8 @@
           }
         ]
       ],
-      "task_type": "LandAttack"
+      "task_type": "LandAttack",
+      "target_layers": ["WL_AnySurface"]
     },
     {
       "name": "Land Attack Platoon XLarge",
@@ -735,7 +743,8 @@
           }
         ]
       ],
-      "task_type": "LandAttack"
+      "task_type": "LandAttack",
+      "target_layers": ["WL_AnySurface"]
     },
     {
       "name": "Land Attack Platoon Max",
@@ -764,7 +773,8 @@
           }
         ]
       ],
-      "task_type": "LandAttack"
+      "task_type": "LandAttack",
+      "target_layers": ["WL_AnySurface"]
     },
     {
       "name": "Land Attack Titan",
@@ -793,7 +803,8 @@
           }
         ]
       ],
-      "task_type": "LandAttack"
+      "task_type": "LandAttack",
+      "target_layers": ["WL_AnySurface"]
     }
   ]
 }
