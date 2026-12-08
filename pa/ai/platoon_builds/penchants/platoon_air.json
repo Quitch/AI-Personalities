@@ -238,7 +238,7 @@
     },
     {
       "name": "Platoon - Heavy Bomber Attack Platoon Small",
-      "to_build": "BomberGunship_Attack_Small",
+      "to_build": "HeavyBomber_Attack_Small",
       "instance_count": -1,
       "priority": 104,
       "build_conditions": [
@@ -297,7 +297,7 @@
     },
     {
       "name": "Platoon - Heavy Bomber Attack Platoon Medium",
-      "to_build": "BomberGunship_Attack_Medium",
+      "to_build": "HeavyBomber_Attack_Medium",
       "instance_count": -1,
       "priority": 103,
       "build_conditions": [
@@ -356,7 +356,7 @@
     },
     {
       "name": "Platoon - Heavy Bomber Attack Platoon Large",
-      "to_build": "BomberGunship_Attack_Large",
+      "to_build": "HeavyBomber_Attack_Large",
       "instance_count": -1,
       "priority": 102,
       "build_conditions": [
@@ -415,7 +415,7 @@
     },
     {
       "name": "Platoon - Heavy Bomber Attack Platoon XLarge",
-      "to_build": "BomberGunship_Attack_XLarge",
+      "to_build": "HeavyBomber_Attack_XLarge",
       "instance_count": -1,
       "priority": 101,
       "build_conditions": [
