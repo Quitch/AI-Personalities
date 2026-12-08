@@ -239,13 +239,15 @@ template (NoPercentage, and the Penchant AI Transfer templates) also subtracts
 `NukeDefense`, unlike base, so a platoon takes at most the one Ward its Defense row
 allows (#52). The NoPercentage and Platoon land attack builds subtract `SelfDestruct`
 from their pool count, unlike base, because their templates take no Booms (#56). The
-Penchant AI Transfer templates' anti-nuke row requires `Mobile`, unlike base, as the
-NoPercentage and GWO rows do, so no structure can join the platoon (#58). The four
-"Platoon - Heavy Bomber Attack Platoon" builds in `penchants/platoon_air.json` form
+four "Platoon - Heavy Bomber Attack Platoon" builds in `penchants/platoon_air.json` form
 `HeavyBomber_Attack_*`, unlike the base entries they mirror, which form
 `BomberGunship_Attack_*`, whose `platoon_templates.json` definition takes no Hornet or
-Wyrm (#61). The base game's `tutorial/platoon_tutorial_templates.json` defines those
-names again to take every bomber, and in a skirmish that definition was in effect. The Boom and
+Wyrm (#61). The base game's `tutorial/platoon_tutorial_templates.json` defines
+`BomberGunship_Attack_*` again as `Air & (Bomber | Gunship | Titan)`. In the #61 test
+skirmishes that definition was in effect, so the change showed only with the tutorial
+file shadowed; which definition wins, and why, is not known. The Penchant AI Transfer
+templates' anti-nuke row requires `Mobile`, unlike base, as the NoPercentage and GWO
+rows do, so no structure can join the platoon (#58). The Boom and
 Locust rows that the four Penchant-owned `_Transfer` templates add require it too
 (`Bot & Mobile & SelfDestruct`, `Bot & Mobile & Deconstruction`), as GWO's do: by the PA
 dev team's reading, a teleport platoon drops a unit that cannot teleport, and that unit
