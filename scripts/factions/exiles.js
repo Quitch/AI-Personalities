@@ -1,11 +1,14 @@
 "use strict";
 
 // Source: the published server mod (the Community Mods zip), not a development branch.
+// Exception: NikolaMX/Exiles-Faction#39 (35d8539) is unreleased, so the source is the
+// 0.8.5.4 zip with the three files #39 changes as it leaves them. Settle it at the next
+// Exiles re-sync (see CLAUDE.md).
 // Unit roles follow Queller-AI's docs/factions.md (Exiles section).
 module.exports = {
   name: "Exiles",
   mod: "com.pa.nik.exiles",
-  version: "0.8.5.4-124730",
+  version: "0.8.5.4-124730 + NikolaMX/Exiles-Faction#39",
   entryPrefix: "Exiles - ",
   pairing: "name",
   dir: "exiles",

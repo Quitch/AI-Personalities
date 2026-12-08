@@ -1,9 +1,10 @@
 "use strict";
 
 // Source: the published server mod (the Community Mods zip), not a development branch.
-// Exception: factory_land_builds.json also has Ferret-Master/Bug-Faction#86 (f7bc3ee)
-// and #88 (0fa26dd), both unreleased, so the source is the 1.40 zip with that file as
-// the two PRs leave it. Settle it at the next Bugs re-sync (see CLAUDE.md).
+// Exception: factory_land_builds.json also has Ferret-Master/Bug-Faction#86 (f7bc3ee),
+// #88 (0fa26dd), and #93 (2aa720e), all unreleased, so the source is the 1.40 zip with
+// that file as the three PRs leave it. Settle it at the next Bugs re-sync (see
+// CLAUDE.md).
 // Unit roles follow Queller-AI's docs/factions.md (Bug Faction section).
 const T1_BOT = "PenchantT1Bot";
 const T1_VEHICLE = "PenchantT1Vehicle";
@@ -12,7 +13,7 @@ const T2_LAND = ["PenchantT2Bot", "PenchantT2Vehicle"];
 module.exports = {
   name: "Bugs",
   mod: "com.pa.ferretmaster.bugs",
-  version: "1.40-124667 + Ferret-Master/Bug-Faction#86, #88",
+  version: "1.40-124667 + Ferret-Master/Bug-Faction#86, #88, #93",
   entryPrefix: "Bugs - ",
   pairing: "name",
   dir: "bugs",
