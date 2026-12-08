@@ -1,7 +1,7 @@
 "use strict";
 
 // Source: the published server mod (the Community Mods zip), not a development branch.
-// Exception: NikolaMX/Exiles-Faction#39 (35d8539) is unreleased, so the source is the
+// Exception: NikolaMX/Exiles-Faction#39 (ed612cf) is unreleased, so the source is the
 // 0.8.5.4 zip with the three files #39 changes as it leaves them. Settle it at the next
 // Exiles re-sync (see CLAUDE.md).
 // Unit roles follow Queller-AI's docs/factions.md (Exiles section).

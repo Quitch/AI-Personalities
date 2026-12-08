@@ -326,7 +326,7 @@ Three facts the design rests on (tested 2026-12-04, labs 124743, local server):
     `penchants/bugs/penchant_ai.json`, and the All-terrain, Assault, Heavy, Infernodier,
     Raider, and Sniper twins.
   - Exiles' source is the 0.8.5.4 zip with the three files NikolaMX/Exiles-Faction#39
-    (`35d8539`) changes as it leaves them: `factory_land_builds.json`, where its entries
+    (`ed612cf`) changes as it leaves them: `factory_land_builds.json`, where its entries
     test for a land route by how their unit moves, and the Lice and Meerkat specs, which
     gain `UNITTYPE_Amphibious` but change no file here. Against the zip alone, `--check`
     reports that file and the All-terrain, Assault, Boomer, Heavy, Raider, and Tactical
