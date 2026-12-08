@@ -49,6 +49,7 @@
             "boolean": true
           },
           { "test_type": "AloneOnPlanet", "boolean": false },
+          { "test_type": "CanDeployLandFromBase", "boolean": true },
           { "test_type": "CanAffordBuildDemand" }
         ],
         [
@@ -77,6 +78,7 @@
             "boolean": true
           },
           { "test_type": "BaseThreatened", "boolean": false },
+          { "test_type": "CanDeployLandFromBase", "boolean": true },
           {
             "test_type": "UnitCountOnPlanet",
             "unit_type_string0": "(Tank | Air) & Factory",
@@ -98,6 +100,7 @@
             "boolean": true
           },
           { "test_type": "BaseThreatened", "boolean": false },
+          { "test_type": "CanDeployLandFromBase", "boolean": true },
           {
             "test_type": "UnitCountOnPlanet",
             "unit_type_string0": "(Tank | Air) & Factory",
@@ -168,6 +171,7 @@
             "boolean": true
           },
           { "test_type": "AloneOnPlanet", "boolean": false },
+          { "test_type": "CanDeployLandFromBase", "boolean": true },
           { "test_type": "CanAffordBuildDemand" }
         ],
         [
@@ -206,7 +210,6 @@
             "boolean": true
           },
           { "test_type": "AloneOnPlanet", "boolean": false },
-          { "test_type": "CanDeployLandFromBase", "boolean": true },
           { "test_type": "CanAffordBuildDemand" }
         ],
         [
