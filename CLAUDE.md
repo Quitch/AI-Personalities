@@ -215,10 +215,11 @@ did not touch is silently lost until someone re-syncs by hand. When PA updates, 
 every file under `pa/ai/` against the install and re-apply the mod's gates (`Penchant*`,
 `PenchantAI` and `Raider`) on top of the new base content. Two entries have no base
 counterpart and must be carried over by hand: "Frigate - AA" and "MissleShip - AA" in
-`factory_naval_builds.json`. Until the base game ships the PA dev team's change #1952,
-which adds `target_layers`, the Land Raid and Land Attack entries of
+`factory_naval_builds.json`. The Land Raid and Land Attack entries of
 `platoon_land_builds.json` and their `penchants/` copies carry
-`"target_layers": ["WL_AnySurface"]` ahead of base (#77): keep it on a re-sync. The three
+`"target_layers": ["WL_AnySurface"]`, the PA dev team's change #1952 (#77), and "Land
+Attack Titan" carries none (#83). Base's own data has the same lists from labs build
+124750; on a re-sync against an older base, keep them. The three
 `penchants/penchant_ai.json` files are base copies too (base entry or template plus the
 Penchant change), so re-sync them from the same base entries. Most other `penchants/`
 entries are also copies of a base entry with

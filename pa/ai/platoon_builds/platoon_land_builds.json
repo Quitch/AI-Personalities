@@ -803,8 +803,7 @@
           }
         ]
       ],
-      "task_type": "LandAttack",
-      "target_layers": ["WL_AnySurface"]
+      "task_type": "LandAttack"
     }
   ]
 }
