@@ -209,7 +209,7 @@
           },
           {
             "test_type": "UnitCountInBase",
-            "unit_type_string0": "Structure & Artillery & Advanced & Important",
+            "unit_type_string0": "Structure & Artillery & Advanced - Factory - AirDefense",
             "compare0": "<",
             "value0": 1
           },

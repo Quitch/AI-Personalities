@@ -179,7 +179,7 @@ module.exports = {
 
   // Where a delta cannot carry MLA's limit. The Pike is typed Basic, so MLA's count of
   // advanced surface defence never sees it; Queller counts it as Structure & Tactical.
-  // Bugs' own Holkins entry has no cap; "& Important" leaves out the Lilu Nest.
+  // Bugs' own Holkins entry has no cap; it takes MLA's, which leaves out the Lilu Nest.
   conditionFixes: {
     "Tactical - Bugs - Pike": {
       types: {
@@ -190,7 +190,8 @@ module.exports = {
       add: [
         {
           test_type: "UnitCountInBase",
-          unit_type_string0: "Structure & Artillery & Advanced & Important",
+          unit_type_string0:
+            "Structure & Artillery & Advanced - Factory - AirDefense",
           compare0: "<",
           value0: 1,
         },
