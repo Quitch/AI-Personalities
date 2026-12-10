@@ -3,11 +3,8 @@
 ## Unreleased
 
 - Once a Planetary Annihilation update supports it, land raid and land attack platoons stop heading for targets on the seabed just because one of their units can hit them
-- AIP All-terrain, Assault, Fortress, Heavy, Infernodier, Nuker, Raider, and Sniper support Exiles: they build Exiles' equivalents of their units, and Random can give them to Exiles commanders
-- AIP All-terrain, Artillery, Assault, Boomer, Fortress, Heavy, Infernodier, Nuker, Raider, Sniper, and Tactical support Bugs: they build the Bug Faction's equivalents of their units, and Random can give them to Bugs commanders
-- AIP All-terrain, Artillery, Assault, Boomer, Fortress, Heavy, Infernodier, Minelayer, Nuker, Raider, Sniper, and Tactical support Legion: they build Legion's equivalents of their units, and Random can give them to Legion commanders
-- Personality names in the lobby list the factions they support, such as "AIP Boomer (MLA, Legion, Bugs)"
-- With Exiles enabled, every AI uses Penchant AI's land platoon builds and templates instead of Exiles' versions
+- AIP personalities support Legion, Bugs, and Exiles, and their lobby names list the factions each supports
+- With Exiles enabled, every AI uses Penchant AI's land platoon builds and templates
 - Bugs AIs build Zappers and Tempests for another planet only against aircraft
 - Bugs AIs build Belchers where their land units cannot reach the enemy
 - Exiles AIs build Lice, Meerkats, Cyclops, and Gremlins where their land units cannot reach the enemy, and build Cubs and Rhinos only where they can reach the enemy by land
