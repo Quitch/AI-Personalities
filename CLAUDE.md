@@ -507,14 +507,15 @@ identical; leave it in place.
 - `.gitattributes` `export-ignore` entries keep development files (including this one)
   out of the release ZIP, which is produced by `git archive`. Add new dev-only files
   there.
-- **The stock AI must not change.** An edit to a shadowed `pa/ai/**` file that is not
-  gated on a tag only Penchant personalities carry changes what stock and Queller
-  personalities build. That is a bug, not a design choice.
+- **The stock AI must not change.** An edit to a shadowed base file that is not expressed
+  through a gate retunes the vanilla AI (see "Why it shadows rather than forking a
+  tree"). That is a bug, not a design choice.
 - **This mod does not fix stock issues.** A defect in a stock entry goes in a base-game
   report, even when a Penchant personality also runs that entry and the defect blunts a
   Penchant fix. Do not ship a changed stock entry for it: the stock entries in shadowed
-  files stay as the base game has them. Fix only the files and entries this mod owns.
-  Ruled 2026-12-03 in PR #65.
+  files stay as the base game has them, apart from the base game's own later changes
+  that the re-sync steps above carry over (the `target_layers` lists, #77). Fix only the
+  files and entries this mod owns. Ruled 2026-12-03 in PR #65.
 - **Penchant personalities fill most of the stock `Random` pool, and that is intended.**
   The bug to look for is a `Random` or `aipRandom` slot that gets a personality without
   support for the slot's faction (see "`factionSupport` and `aipRandom`").
