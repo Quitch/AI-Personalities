@@ -324,15 +324,18 @@ Three facts the design rests on (tested 2026-12-04, labs 124743, local server):
   the config records the version (`version`). When the faction releases AI changes,
   re-run both `--check`s against the new release, then `--write` and review the diff.
   Until then the shadows hold the old release's AI for every personality, not only
-  Penchant ones. Two exceptions carry unreleased faction PRs (user rulings, 2026-12-05
-  and 2026-12-08):
+  Penchant ones. Two exceptions carry unreleased faction PRs (user rulings, 2026-12-05,
+  2026-12-08, and 2026-12-10):
   - Bugs' `factory_land_builds.json` also has Ferret-Master/Bug-Faction#86 (`f7bc3ee`),
     #88 (`0fa26dd`), and #93 (`2aa720e`), so the source is the 1.40 zip with that file as
     the three PRs leave it (they change different entries). #88 makes the Stealth Ripper
     token test stop counting the Boomer Mine token, and #93 builds Belchers where land
     units cannot reach the enemy. Against the zip alone, `--check` reports that file,
     `penchants/bugs/penchant_ai.json`, and the All-terrain, Assault, Heavy, Infernodier,
-    Raider, and Sniper twins.
+    Raider, and Sniper twins. Bugs' `fabber_defense_builds.json` also has #96
+    (`d2019e7`), so the `Bugs - Lilu Nest` cap no longer counts the Hydra research
+    structure. No twin copies that cap, so against the zip alone `--check` also reports
+    that shadow, and no twin.
   - Exiles' source is the 0.8.5.4 zip with the three files NikolaMX/Exiles-Faction#39
     (`ed612cf`) changes as it leaves them: `factory_land_builds.json`, where its entries
     test for a land route by how their unit moves, and the Lice and Meerkat specs, which
