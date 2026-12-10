@@ -662,7 +662,7 @@
           },
           {
             "test_type": "UnitCountInBase",
-            "unit_type_string0": "Structure & (Artillery | Tactical)",
+            "unit_type_string0": "Structure & (Artillery | Tactical) - Factory",
             "compare0": "<",
             "value0": 2
           },
@@ -688,7 +688,7 @@
         "placement_type": "FromMainBasePerimeter",
         "unit_count_rules": [
           {
-            "unit_type_string": "Structure & (Artillery | Tactical)",
+            "unit_type_string": "Structure & (Artillery | Tactical) - Factory",
             "alliance": "Ally",
             "compare_type": "<",
             "range": 75,
@@ -721,7 +721,7 @@
           { "test_type": "CanAffordBuildDemand" },
           {
             "test_type": "UnitCountInBase",
-            "unit_type_string0": "Structure & (Artillery | Tactical)",
+            "unit_type_string0": "Structure & (Artillery | Tactical) - Factory",
             "compare0": "<",
             "value0": 1
           },
@@ -753,7 +753,7 @@
             "count": 1
           },
           {
-            "unit_type_string": "Structure & (Artillery | Tactical)",
+            "unit_type_string": "Structure & (Artillery | Tactical) - Factory",
             "alliance": "Ally",
             "compare_type": "<",
             "range": 75,
@@ -785,7 +785,7 @@
           },
           {
             "test_type": "UnitCountInBase",
-            "unit_type_string0": "Structure & (Artillery | Tactical)",
+            "unit_type_string0": "Structure & (Artillery | Tactical) - Factory",
             "compare0": "<",
             "value0": 2
           },
@@ -816,7 +816,7 @@
         "placement_type": "FromMainBasePerimeter",
         "unit_count_rules": [
           {
-            "unit_type_string": "Structure & (Artillery | Tactical)",
+            "unit_type_string": "Structure & (Artillery | Tactical) - Factory",
             "alliance": "Ally",
             "compare_type": "<",
             "range": 75,
@@ -849,7 +849,7 @@
           { "test_type": "CanAffordBuildDemand" },
           {
             "test_type": "UnitCountInBase",
-            "unit_type_string0": "Structure & (Artillery | Tactical)",
+            "unit_type_string0": "Structure & (Artillery | Tactical) - Factory",
             "compare0": "<",
             "value0": 1
           },
@@ -886,7 +886,7 @@
             "count": 1
           },
           {
-            "unit_type_string": "Structure & (Artillery | Tactical)",
+            "unit_type_string": "Structure & (Artillery | Tactical) - Factory",
             "alliance": "Ally",
             "compare_type": "<",
             "range": 75,
@@ -1515,7 +1515,7 @@
           { "test_type": "CanAffordBuildDemand" },
           {
             "test_type": "UnitCountInBase",
-            "unit_type_string0": "Structure & (Artillery | Tactical)",
+            "unit_type_string0": "Structure & (Artillery | Tactical) - Factory",
             "compare0": "<",
             "value0": 1
           },
@@ -1552,7 +1552,7 @@
             "count": 1
           },
           {
-            "unit_type_string": "Structure & (Artillery | Tactical)",
+            "unit_type_string": "Structure & (Artillery | Tactical) - Factory",
             "alliance": "Ally",
             "compare_type": "<",
             "range": 75,
