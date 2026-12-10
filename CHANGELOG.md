@@ -8,7 +8,7 @@
 - Bugs AIs build Zappers and Tempests for another planet only against aircraft
 - Bugs AIs build Belchers where their land units cannot reach the enemy
 - Bugs AIs no longer count the Hydra research structure as artillery when they limit their Lilu Nests
-- AIP Artillery, Fortress, and Tactical no longer count the Unit Cannon, Hydra research structure, Orbital Dropper, or Lamya as artillery when they limit their artillery and tactical missile launchers
+- AIP Artillery, Fortress, and Tactical no longer count the Unit Cannon, Hydra research structure, or Orbital Dropper as artillery when they limit their artillery and tactical missile launchers
 - Exiles AIs build Lice, Meerkats, Cyclops, and Gremlins where their land units cannot reach the enemy, and build Cubs and Rhinos only where they can reach the enemy by land
 
 ## v3.6.5 - 2026-12-03

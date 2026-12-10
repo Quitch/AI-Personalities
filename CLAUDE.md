@@ -447,7 +447,7 @@ On 2026-11-27, 25 of the 39 files both trees share were identical (the three
 repo's resync of the shadowed base files to build 124683 (#30) has not reached GWO.
 GWO's Penchant fixes #542-#544 came back here as #37, #33 and #35, its fixes #771-#773
 as #63, and its #758 as #61. GWO tracks the fixes
-made here as #705 (#36), #706 (#33), #707 (#38), #708 (#42), #711 (#39), #724 (#52), #725 (#53), #726 (#56), #790 (#64) and #817 (#77). When
+made here as #705 (#36), #706 (#33), #707 (#38), #708 (#42), #711 (#39), #724 (#52), #725 (#53), #726 (#56), #790 (#64), #817 (#77) and #844 (#89). When
 changing a penchant file that is not a faction file, diff the GWO counterpart and port the change deliberately in
 whichever direction is correct, and before filing a Penchant bug, check whether GWO
 already fixed it. Expect to find pre-existing
