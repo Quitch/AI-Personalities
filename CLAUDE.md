@@ -514,7 +514,7 @@ identical; leave it in place.
   report, even when a Penchant personality also runs that entry and the defect blunts a
   Penchant fix. Do not ship a changed stock entry for it: the stock entries in shadowed
   files stay as the base game has them. Fix only the files and entries this mod owns.
-  Ruled 2026-12-03 (#64).
+  Ruled 2026-12-03 in PR #65.
 - **Penchant personalities fill most of the stock `Random` pool, and that is intended.**
   The bug to look for is a `Random` or `aipRandom` slot that gets a personality without
   support for the slot's faction (see "`factionSupport` and `aipRandom`").
