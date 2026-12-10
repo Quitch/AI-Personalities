@@ -235,7 +235,11 @@ their `UnitCountAroundBase` enemy structure count, unlike the stock artillery en
 `Structure` matches the Kessler, which moves in orbit, so the search is a column up to
 orbit and counts enemy structures in orbit, which artillery cannot hit (#64). The stock
 `Basic Artillery` (which Artillery still runs), `TML` and `Long Range Artillery` keep
-`Structure`. The Close row of every Penchant-owned land
+`Structure`. Their caps also leave out factories, unlike the stock entries they copy: the
+Artillery, Fortress and Tactical artillery and tactical missile caps count
+`Structure & (Artillery | Tactical) - Factory` (#89), and the long-range artillery caps
+count `Structure & Artillery & Advanced - Factory - AirDefense` (#86). The Close row of
+every Penchant-owned land
 template (NoPercentage, and the Penchant AI Transfer templates) also subtracts
 `NukeDefense`, unlike base, so a platoon takes at most the one Ward its Defense row
 allows (#52). The NoPercentage and Platoon land attack builds subtract `SelfDestruct`
