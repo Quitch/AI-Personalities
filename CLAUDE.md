@@ -235,7 +235,11 @@ their `UnitCountAroundBase` enemy structure count, unlike the stock artillery en
 `Structure` matches the Kessler, which moves in orbit, so the search is a column up to
 orbit and counts enemy structures in orbit, which artillery cannot hit (#64). The stock
 `Basic Artillery` (which Artillery still runs), `TML` and `Long Range Artillery` keep
-`Structure`. The Close row of every Penchant-owned land
+`Structure`. Their caps also leave out factories, unlike the stock entries they copy: the
+Artillery, Fortress and Tactical artillery and tactical missile caps count
+`Structure & (Artillery | Tactical) - Factory` (#89), and the long-range artillery caps
+count `Structure & Artillery & Advanced - Factory - AirDefense` (#86). The Close row of
+every Penchant-owned land
 template (NoPercentage, and the Penchant AI Transfer templates) also subtracts
 `NukeDefense`, unlike base, so a platoon takes at most the one Ward its Defense row
 allows (#52). The NoPercentage and Platoon land attack builds subtract `SelfDestruct`
@@ -446,7 +450,7 @@ On 2026-11-27, 25 of the 39 files both trees share were identical (the three
 `penchant_ai.json` files exist only here, by design). The drift has run both ways. This
 repo's resync of the shadowed base files to build 124683 (#30) has not reached GWO.
 GWO's Penchant fixes #542-#544 came back here as #37, #33 and #35, its fixes #771-#773
-as #63, and its #758 as #61. GWO tracks the fixes
+as #63, its #758 as #61, and its #835 as #86. GWO tracks the fixes
 made here as #705 (#36), #706 (#33), #707 (#38), #708 (#42), #711 (#39), #724 (#52), #725 (#53), #726 (#56), #790 (#64), #817 (#77) and #844 (#89). When
 changing a penchant file that is not a faction file, diff the GWO counterpart and port the change deliberately in
 whichever direction is correct, and before filing a Penchant bug, check whether GWO
