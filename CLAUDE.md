@@ -8,7 +8,8 @@ AI-Personalities (shipped as "Penchant AI", mod identifier
 `com.pa.quitch.qaipersonalities`) is a **server** mod for Planetary Annihilation:
 TITANS. It adds ~35 new AI personalities to Skirmish and Multiplayer, each a
 variation on the base game's `Absurd` personality. It ships as plain JS and JSON
-loaded by the game - there is no build step, only lint/format.
+loaded by the game - there is no build step, only lint/format. A release minifies
+`pa/**/*.json` on `master` (see "Release flow").
 
 It deliberately does **not** affect Galactic War (`GW-AI-Overhaul` covers that), and
 does not interfere with the Queller AI, which selects a different AI tree via its
@@ -29,17 +30,30 @@ Two external trees matter when working here, neither part of this repo:
 
 ## Commands
 
-There are no npm scripts and no tests. Run the tools directly:
+There are no npm scripts. Run the tools directly:
 
 ```bash
 npm ci                  # install pinned tooling (once / after deps change)
 npx eslint .            # ES5/Chrome 40 + correctness lint
 npx prettier --check .  # formatting
 npx prettier --write .  # apply formatting
+node --test             # unit tests for the release tooling (test/)
 ```
 
-Both are clean as of the current `develop`; treat any failure as something your change
-introduced. There is no CI in this repo (no `.github/`), so these are the only gates
+The faction tooling under `scripts/` (dev-only, `export-ignore`) needs the faction's
+published server mod unpacked to a folder (`<source>`, holding its `pa/ai/` and
+`pa/units/`) and the base install's `media` folder (`--media`, or `PA_MEDIA`):
+
+```bash
+node scripts/faction-shadows.js --check legion <source>
+node scripts/faction-twins.js --check legion <source> --media <media>
+node scripts/lint-faction-builds.js legion <source> --media <media>
+node scripts/faction-coverage.js legion
+node scripts/pair-stock-entries.js legion <source> --media <media>  # report only
+```
+
+`--write` in place of `--check` regenerates the files. All of these are clean as of the
+current `develop`; treat any failure as something your change introduced. There is no CI in this repo (no `.github/`), so these are the only gates
 and they are manual. `sonar-project.properties` is read by SonarCloud automatic
 analysis; `sonar.projectVersion` is bumped at release along with `modinfo.json`.
 
@@ -58,7 +72,7 @@ defaults:
   `prettier --check .` flags every file in the repo on Windows.
 
 `.prettierignore` covers only `node_modules` and `package-lock.json`, so `pa/**` **is**
-formatted here - see Conventions.
+formatted here - see Conventions. Only `master`'s copy adds `pa/**`.
 
 ## Architecture
 
@@ -147,7 +161,9 @@ telling them apart is the key to reading this tree:
   `PenchantAI false` too, but its only replacement is
   `factory_builds/penchants/minelayer.json` (gated `Minelayer true`), so Minelayer and
   Fortress (which also carries `Minelayer`) are the only Penchant personalities that
-  build basic combat fabber bots. Templates cannot be gated, so the Penchant Transfer
+  build basic combat fabber bots. That entry's conditions differ from the stock entry's on
+  purpose (ruled 2026-12-11): it serves minelaying, which the stock AI does not do, so do
+  not re-sync it against the stock entry. Templates cannot be gated, so the Penchant Transfer
   templates have their own names (`PenchantAI_Land_Attack_*_Transfer`) and gated
   platoon builds point at them. The Penchant AI and NoPercentage Transfer builds also
   subtract `Titan` from their pool count, because no Transfer row takes Titans (#53).
@@ -188,9 +204,10 @@ is not expressed through such a gate silently retunes the vanilla AI.** That is 
 single most important invariant in this repo.
 
 Consequently, only the files that actually needed a gate are shipped here - unlike
-`GW-AI-Overhaul`'s `pa/ai_penchant/`, this is not a complete AI tree, and `unit_maps/`,
-`neural_networks/`, `ai_config.json` and the untouched build files are left to the base
-game. Note also that TITANS' versions of most of these files live under `pa_ex1/ai/` on
+`GW-AI-Overhaul`'s `pa/ai_penchant/`, this is not a complete AI tree, and the stock
+unit maps, `neural_networks/`, `ai_config.json` and the untouched build files are left
+to the base game. The faction shadows (see "Faction support" below) are the only other
+files under `pa/ai/` outside `penchants/`. Note also that TITANS' versions of most of these files live under `pa_ex1/ai/` on
 disk but are addressed as `/pa/ai/...` at runtime, which is why the mod's copies sit at
 `pa/ai/` - when diffing against the base install, check `pa_ex1/ai/` first and fall back
 to `pa/ai/`.
@@ -200,9 +217,14 @@ did not touch is silently lost until someone re-syncs by hand. When PA updates, 
 every file under `pa/ai/` against the install and re-apply the mod's gates (`Penchant*`,
 `PenchantAI` and `Raider`) on top of the new base content. Two entries have no base
 counterpart and must be carried over by hand: "Frigate - AA" and "MissleShip - AA" in
-`factory_naval_builds.json`. The three `penchants/penchant_ai.json` files are base
-copies too (base entry or template plus the Penchant change), so re-sync them from the
-same base entries. Most other `penchants/` entries are also copies of a base entry with
+`factory_naval_builds.json`. The Land Raid and Land Attack entries of
+`platoon_land_builds.json` and their `penchants/` copies carry
+`"target_layers": ["WL_AnySurface"]`, the PA dev team's change #1952 (#77), and "Land
+Attack Titan" carries none (#83). Base's own data has the same lists from labs build
+124750; on a re-sync against an older base, keep them. The three
+`penchants/penchant_ai.json` files are base copies too (base entry or template plus the
+Penchant change), so re-sync them from the same base entries. Most other `penchants/`
+entries are also copies of a base entry with
 the penchant's changes - `Fortress - X` mirrors stock `X`, the NoPercentage templates
 mirror `Land_Attack_*`, and each NoPercentage `_Transfer` template is its own XLarge or
 Max template plus the stock transfer `Hover` and the Penchant AI Boom and Locust rows - and they go
@@ -215,13 +237,24 @@ their `UnitCountAroundBase` enemy structure count, unlike the stock artillery en
 `Structure` matches the Kessler, which moves in orbit, so the search is a column up to
 orbit and counts enemy structures in orbit, which artillery cannot hit (#64). The stock
 `Basic Artillery` (which Artillery still runs), `TML` and `Long Range Artillery` keep
-`Structure`. The Close row of every Penchant-owned land
+`Structure`. Their caps also leave out factories, unlike the stock entries they copy: the
+Artillery, Fortress and Tactical artillery and tactical missile caps count
+`Structure & (Artillery | Tactical) - Factory` (#89), and the long-range artillery caps
+count `Structure & Artillery & Advanced - Factory - AirDefense` (#86). The Close row of
+every Penchant-owned land
 template (NoPercentage, and the Penchant AI Transfer templates) also subtracts
 `NukeDefense`, unlike base, so a platoon takes at most the one Ward its Defense row
 allows (#52). The NoPercentage and Platoon land attack builds subtract `SelfDestruct`
 from their pool count, unlike base, because their templates take no Booms (#56). The
-Penchant AI Transfer templates' anti-nuke row requires `Mobile`, unlike base, as the
-NoPercentage and GWO rows do, so no structure can join the platoon (#58). The Boom and
+four "Platoon - Heavy Bomber Attack Platoon" builds in `penchants/platoon_air.json` form
+`HeavyBomber_Attack_*`, unlike the base entries they mirror, which form
+`BomberGunship_Attack_*`, whose `platoon_templates.json` definition takes no Hornet or
+Wyrm (#61). The base game's `tutorial/platoon_tutorial_templates.json` defines
+`BomberGunship_Attack_*` again as `Air & (Bomber | Gunship | Titan)`. In the #61 test
+skirmishes that definition was in effect, so the change showed only with the tutorial
+file shadowed; which definition wins, and why, is not known. The Penchant AI Transfer
+templates' anti-nuke row requires `Mobile`, unlike base, as the NoPercentage and GWO
+rows do, so no structure can join the platoon (#58). The Boom and
 Locust rows that the four Penchant-owned `_Transfer` templates add require it too
 (`Bot & Mobile & SelfDestruct`, `Bot & Mobile & Deconstruction`), as GWO's do: by the PA
 dev team's reading, a teleport platoon drops a unit that cannot teleport, and that unit
@@ -232,50 +265,177 @@ has no wall build: `Fortress - Wall` had priority 0, which the engine never sele
 was deleted (#63).
 `modinfo.json`'s `build` field records the PA build the mod was last verified against.
 
-### MLA-only personalities and `aipRandom`
+### Faction support (`pa/ai/**/legion*`, `pa/ai/*/bugs/`, `pa/ai/*/exiles/`, `penchants/<faction>/`)
 
-Many penchant build lists name MLA units directly, so they do nothing under a faction
-mod such as Legion. Those personalities are marked two ways:
+Twelve personalities (All-terrain, Artillery, Assault, Boomer, Fortress, Heavy,
+Infernodier, Minelayer, Nuker, Raider, Sniper, Tactical) build named units, so each
+faction needs its own data. A faction's AI lives in its own build files (Legion's
+`legion_factory_land_builds.json` etc.), which carry no Penchant gates, so this repo
+**shadows them**: `scripts/faction-shadows.js` copies the files named in the faction's
+gate map (`scripts/factions/<faction>.js`) to the same paths here, with
+`HasPersonalityTag <suppressor> false` first in every group of each mapped entry. The
+gate map works by factory and tier, as the stock shadows do, so faction-only units are
+covered too. **A faction entry is gated wherever the stock shadows gate its MLA
+counterpart** (user ruling, 2026-12-04): the suppressors by factory and tier,
+`PenchantAI` on the AA bots and the combat fabber vehicle (stock gates its AA builds and
+Basic Combat Fabber Bot that way), and the T1 naval suppressor on the Frigate and the
+Corvette Intel entry. The Starcannon's Advanced AA Bot stays ungated, as stock's unit
+cannon has no advanced anti-air entry. The rule applies to entries that name a unit: Legion's land
+transfer platoon builds stay ungated (user ruling, 2026-12-04), because the stock and
+Penchant AI transfer pools select by unit type with no faction filter, so a Legion army
+already gets Penchant's transfer swap as a Legion Absurd army gets stock's, and runs
+Legion's own transfers beside it in both cases. **A shadowed faction file may differ from
+its source only by those gates**; `faction-shadows.js --check` enforces it. (Some Bugs and
+Exiles build files' sources include unreleased PRs; see "Sources are the published
+release".)
 
-- their **key** ends in `Mla` (`aipRaiderMla`, `aipSniperMla`, ...), and
-- their **display name** carries a `" (MLA)"` suffix.
+The Penchant side is `pa/ai/*_builds/penchants/legion/<tag>.json`, generated by
+`scripts/faction-twins.js`. Each twin starts from the faction's own entry for the unit
+("delta" mode: the penchant's changes to the stock entry it copied, applied to the
+faction's entry) or, where the faction has no entry that mirrors the stock one, is the
+penchant entry with its unit names translated ("translated" mode). `--write` prints the
+mode and any change it could not apply for every twin; read that output after a
+re-sync. A condition the penchant adds that the faction's group already has is not added
+again, and a group left holding every test of another group is dropped. Unit mapping comes from the faction's own entry names (`Legion - <stock
+name>`) and the user's rulings in the faction config (`units`, `personalityUnits`,
+`extraTwins`, `overrides`). `stockUnits: true` adds the base game's unit map to the
+faction's for the generator and the lint, for a faction whose factories build stock
+units under stock keys. `suppressorTwins` twins MLA entries that test a Penchant tag
+`true`: the Penchant AI anti-air builds go to `penchants/legion/penchant_ai.json`, and
+"MissleShip - AA" to `penchants/legion/suppressors.json`. `suppressedCopies` adds
+one-at-a-time copies of `Legion - Frigate` and `Legion - Corvette - Intel` there, under
+the T1 naval suppressor, as stock "Frigate - AA" and "Gunboat - Intel" build one at a
+time while Legion's own entries have no limit. Where a personality's suppressors empty a
+factory and no
+twin refills it, the generator re-adds the faction's own combat entries for that
+factory under the behaviour tag, so a manually picked personality never idles a
+factory. The Spoiler twins in `penchants/legion/minelayer.json` use Legion's own
+`LegionDefenseBasicMine` key, which Legion's unit map has from 1.34.4. A faction
+config's `unitMap` can name units a faction's map lacks, under Penchant's own keys;
+Legion needs none. `faction-coverage.js` prints the personality x factory matrix and
+fails on an empty factory or a `factionSupport` row that the twins do not back.
 
-Only the key suffix is functional, and the display suffix is cosmetic - but the two
-must be kept in step, because the display suffix is the only visible signal that a
-personality needs the key suffix. `filterValidPersonalities` partitions
-`model.aiPersonalityNames()` on `_.endsWith(name, "Mla")` and, for a slot whose
-commander is not one of the four MLA commanders (`isMLA` prefix-matches
-`/pa/units/commanders/{imperial,quad,raptor,tank}_`), restricts the `aipRandom` draw to
-the non-MLA set. `aipRandom` itself is always excluded from the draw. For such a slot
-set to the stock `Random`, the mod draws from the stock pool (no `Idle*`, no `*Random*`)
-minus every `*Mla` name, and leaves the rest to the stock function.
+Three facts the design rests on (tested 2026-12-04, labs 124743, local server):
 
-README.md is the third place this set is recorded, as a "Does not support factions"
-bullet per personality. All three agree as of the current `develop`, so an MLA-only
-personality needs the key suffix, the display suffix **and** the README bullet.
+- **Precedence.** Of two server mods shipping one path, the one first in CMM's
+  `mount_order` wins: lower `priority` first, and equal priorities in each player's
+  install order. Legion and Bugs default to 100 and Exiles is 99, so `modinfo.json`'s
+  `priority` is **90**. Raising it to 99 or above makes the faction shadows lose on some
+  machines. A side effect, accepted by the user: Penchant's copies of
+  `platoon_land_builds.json` and `platoon_templates.json` beat Exiles' copies.
+- **Absent faction.** Without Legion, its keys resolve to nothing and the engine never
+  evaluates those entries, so the shadows and twins are inert and leave nothing in the
+  logs.
+- **Sources are the published release**, not a faction repo's development branch, and
+  the config records the version (`version`). When the faction releases AI changes,
+  re-run both `--check`s against the new release, then `--write` and review the diff.
+  Until then the shadows hold the old release's AI for every personality, not only
+  Penchant ones. Two exceptions carry unreleased faction PRs (user rulings, 2026-12-05,
+  2026-12-08, and 2026-12-10):
+  - Bugs' `factory_land_builds.json` also has Ferret-Master/Bug-Faction#86 (`f7bc3ee`),
+    #88 (`0fa26dd`), and #93 (`2aa720e`), so the source is the 1.40 zip with that file as
+    the three PRs leave it (they change different entries). #88 makes the Stealth Ripper
+    token test stop counting the Boomer Mine token, and #93 builds Belchers where land
+    units cannot reach the enemy. Against the zip alone, `--check` reports that file,
+    `penchants/bugs/penchant_ai.json`, and the All-terrain, Assault, Heavy, Infernodier,
+    Raider, and Sniper twins. Bugs' `fabber_defense_builds.json` also has #96
+    (`d2019e7`), so the `Bugs - Lilu Nest` cap no longer counts the Hydra research
+    structure. No twin copies that cap, so against the zip alone `--check` also reports
+    that shadow, and no twin.
+  - Exiles' source is the 0.8.5.4 zip with the five files NikolaMX/Exiles-Faction#37
+    (`f0f3e72`) and #39 (`ed612cf`) change as the two leave them. #39 changes
+    `factory_land_builds.json`, where its entries test for a land route by how their unit
+    moves, and the Lice and Meerkat specs, which gain `UNITTYPE_Amphibious` but change no
+    file here. #37 changes `factory_land_builds.json`, `factory_air_builds.json`, and
+    `fabber_defense_builds_air.json`: mobile anti-air built for another planet tests for
+    an air threat in the system, and, under `GalacticWar`, fighters and the basic
+    anti-air tower wait for enemy aircraft. Against the zip alone, `--check` reports
+    those three files, `penchants/exiles/penchant_ai.json`, and the All-terrain, Assault,
+    Boomer, Heavy, Raider, and Tactical twins.
 
-**Decide the marking from the data, not from a neighbouring entry.** Both directions
-have already gone wrong once: `aipMinelayer` displayed `" (MLA)"` without the key
-suffix, so Random offered it to faction commanders (fixed by renaming to
-`aipMinelayerMla`); `aipPlatoon` was marked MLA-only by copy-paste from `aipRaiderMla`
-despite working fine under factions (marking removed). The test is what the
-personality's penchant files ultimately reference:
+  Before the next re-sync of either faction, check its PRs: a `--write` from a release
+  without one removes its change, and a changed PR needs the released version. Then drop
+  the exception here, in the faction's config, and in its `version`.
 
-- **Concrete unit specs** - a factory/fabber build whose `to_build` is a spec name such
-  as `AdvancedGunship` or `BasicArtillery` (see `factory_builds/penchants/raider.json`).
-  Those names are MLA-only, so the personality is too.
-- **Unit-type expressions** - a platoon build whose `to_build` is a _template_ name,
-  resolving to `platoon_templates.json` entries composed of `unit_types` strings like
-  `"((Tank | Bot) & Mobile) - Fabber - Titan"` (see
-  `platoon_builds/penchants/platoon_land.json`). Faction units carry the same type tags,
-  so these work everywhere - which is why Platoon is not MLA-only.
+**Bugs** (`scripts/factions/bugs.js`, source the Community Mods zip) differs from Legion
+in four ways:
+
+- **Unit pairings come from Queller-AI's `docs/factions.md`** (Bug Faction section),
+  because Bugs' own entries are named after Bugs units and its basic land entries all
+  copy one generic stock entry, so neither names nor conditions pair them.
+- **Hives are split by type only at T1** (user ruling, 2026-12-04): the Swarm Hive's
+  combat entries take `PenchantT1Bot` and the Basic Hive's `PenchantT1Vehicle`, as the
+  hives are typed, whatever the unit's own type. The Advanced Hive is typed both, so
+  either T2 land suppressor gates it (a gate map value can be a list of tags).
+- **Every twin with a stock source starts from Bugs' own entry** (`alwaysDelta`): Bugs
+  locks units behind research, and only its own entries carry the `UnitCount` tests on
+  the unlock tokens. A penchant entry with no stock source is still translated, without
+  Bugs' tests; none of those targets a locked unit. `stockUnits` lets the checks accept
+  the MLA ships that Bugs' naval hives build.
+- **A delta carries only what the penchant changed**, so where Bugs' own entry lacks a
+  cap that stock has, or types its unit unlike the stock unit, `conditionFixes` adds the
+  cap or renames the count's types for that twin.
+
+**Exiles** (`scripts/factions/exiles.js`, source the Community Mods zip) pairs by
+Exiles' own entry names (`Exiles - <stock name>`), with Queller-AI's `docs/factions.md`
+(Exiles section) for the units it rules out: the Folga fires only forward and the Lamya
+only on an order, so neither stands in for artillery, and the Hyena lays no mines. Exiles
+units with no MLA counterpart take their own factory and tier (the Puma, Cyclops, and
+the Brick, which the advanced naval factory builds); the Tarantula takes `PenchantAI`, as
+Legion's advanced anti-air bot does. The Shah stays ungated, so every personality builds
+it (user ruling, 2026-12-05): its own entry already has the Penchant AI anti-air test,
+for orbital. It adds two config fields:
+
+- **`unsupported`** lists personalities that have no theme unit on the faction but whose
+  suppressors still gate its entries: Boomer and Tactical (user ruling, 2026-12-04). They
+  get no twins; every faction entry their suppressors gate, factory- and fabber-built,
+  comes back unchanged under their behaviour tag, so a manual pick plays Exiles' own
+  build lists. It is not exactly Exiles' own AI: the `PenchantAI` gates still apply (the
+  anti-air swap, and no Hyena: stock gates its basic combat fabber bot the same way, and
+  only Minelayer builds one), and entries that test other personality tags follow the
+  personality's tags.
+  `faction-coverage.js` fails if a copy differs from its entry in more than the gate and
+  name, if any other twin applies to them, or if `factionSupport` lists them.
+- **`stockNames`** lets the lint accept stock unit-map keys that the faction's own
+  entries name: Exiles' "Basic Land Defense - Mex" tests the placement of MLA's single
+  laser tower. The base game's map is always loaded, so the key resolves.
+
+Artillery and Minelayer do not support Exiles either; they carry no suppressor, so a
+manual pick plays Exiles' own build lists with the same `PenchantAI` exceptions.
+
+All-terrain builds only `Hover` and `Amphibious` units where the faction has them
+(user ruling, 2026-12-04): on Exiles, the Crocodile, Puma, and Cyclops, unlimited as
+Exiles' own entries are. Its suppressors empty Exiles' basic bot and advanced naval
+factories, so the fallback gives those back Exiles' own basic bots and advanced ships.
+Minelayer does not support Bugs: it has no mines.
+
+GWO carries a copy of these files, with the `PenchantAI` gates taken out, so its
+Penchant AIs play Legion, Bugs, and Exiles too. See "Relationship to
+GW-AI-Overhaul".
+
+### `factionSupport` and `aipRandom`
+
+`new_game.js`'s `factionSupport` table lists, for each of the twelve, the factions it
+supports; the other personalities work with any faction and are absent from it. The
+lobby name takes a suffix built from the table (`AIP Boomer (MLA, Legion, Bugs)`), dropped
+only when a personality lists all four of MLA, Legion, Bugs, and Exiles. `slotFaction`
+reads the faction from the commander path (`/pa/units/commanders/` then
+`imperial_|quad_|raptor_|tank_` for MLA, `l_` for Legion, `bug_` for Bugs, `exiles_`
+for Exiles); an unknown
+commander gets only personalities absent from the table. `aipRandom`, and the stock `Random` on a
+non-MLA slot, draw only personalities that support the slot's faction. The keys lost
+their old `Mla` suffix; a stored `previousAIPersonality` with that suffix is mapped to
+the new key.
+
+README.md records the same support as a "Supports ..." bullet per personality. Add a
+faction to a personality only when its twins exist and `faction-coverage.js` is clean.
 
 ### Localisation
 
-Display names use PA's `!LOC:` prefix. Most MLA-only entries are written as a
-concatenation (`"!LOC:AIP All-terrain" + " (MLA)"`), but that is cosmetic: JS joins the
-string before PA sees it, and `loc()` (`ui/main/shared/js/localization.js`) uses
-everything after `!LOC:` as the key, so the runtime key is `AIP All-terrain (MLA)`.
+Display names use PA's `!LOC:` prefix. The faction suffix is appended in JS before PA
+sees the string, and `loc()` (`ui/main/shared/js/localization.js`) uses everything
+after `!LOC:` as the key, so the runtime key is `AIP Boomer (MLA, Legion, Bugs)`, and it
+changes whenever a personality's support changes.
 Stock `new_game.js` binds and `loc()`s `display_name` itself, so the suffix cannot be
 kept out of the key. The mod ships no locale file; a translation must use the full key.
 PA merges every locale file into one flat bundle, so a key added in a locale collides
@@ -290,14 +450,16 @@ AI tree (all base files copied, not just the gated ones), selected per-personali
 
 The two copies differ in formatting by design (minified single-line there, 2-space
 Prettier here), so compare them as **parsed JSON**, never as text. They are meant to
-stay in sync, but they **do** drift, and the drift is silent because nothing checks it.
-On 2026-11-27, 25 of the 39 files both trees share were identical (the three
-`penchant_ai.json` files exist only here, by design). The drift has run both ways. This
-repo's resync of the shadowed base files to build 124683 (#30) has not reached GWO.
-GWO's Penchant fixes #542-#544 came back here as #37, #33 and #35, and its fixes #771-#773
-as #63. GWO tracks the fixes
-made here as #705 (#36), #706 (#33), #707 (#38), #708 (#42), #711 (#39), #724 (#52), #725 (#53), #726 (#56) and #790 (#64). When
-changing a penchant file, diff the GWO counterpart and port the change deliberately in
+stay in sync, but they **do** drift. Outside the faction files the drift is silent,
+because nothing checks it (for the faction files, see below).
+On 2026-12-11 the 21 `penchants/` files both trees share were identical (the three
+`penchant_ai.json` files exist only here, by design), and the base files both share
+differed only by this mod's gates and by GWO's own AI fixes, which GWO applies to its
+base copies and this mod does not take. The drift has run both ways.
+GWO's Penchant fixes #542-#544 came back here as #37, #33 and #35, its fixes #771-#773
+as #63, its #758 as #61, and its #835 as #86. GWO tracks the fixes
+made here as #705 (#36), #706 (#33), #707 (#38), #708 (#42), #711 (#39), #724 (#52), #725 (#53), #726 (#56), #790 (#64), #817 (#77) and #844 (#89). When
+changing a penchant file that is not a faction file, diff the GWO counterpart and port the change deliberately in
 whichever direction is correct, and before filing a Penchant bug, check whether GWO
 already fixed it. Expect to find pre-existing
 differences unrelated to your change, which are not automatically yours to fix.
@@ -306,6 +468,28 @@ Do not port the `PenchantAI` gates. GWO's tree is read only by Penchant brains, 
 tags come from GWO's own `shared/ai.js` and do not include `PenchantAI`, so a copied
 `PenchantAI false` entry would turn the stock behaviour on and every
 `penchant_ai.json` entry off. There, the Penchant versions replace the base entries.
+
+The faction files reach GWO by script, not by hand (GWO #823, #824, and #826).
+GWO's `scripts/sync-penchant-factions.js <this checkout> <faction>` copies the
+faction's files from `pa/ai/` here to the same paths under GWO's `pa/ai_penchant/`.
+The faction's files are the paths that its GWO race descriptor's `ai.penchant` sources
+name, such as `legion_` and `penchants/legion/`. The script takes the gates out:
+
+- It replaces each entry gated off by `PenchantAI` in place, under that entry's name,
+  with the gated-on twin that builds the same unit with the same builders.
+- It drops an entry gated off with no twin.
+- It drops a file of twins alone, such as `penchant_ai.json`.
+- It stops on a gate it does not know: one that not every condition group carries,
+  one that differs between groups, or one that a group tests twice. It also stops on a
+  twin that no entry gated off uses.
+
+`--check` changes nothing and fails on a file that is missing, differs, or is extra.
+After you change a faction file here, run the sync with `--check` in GWO. If the change
+must reach Galactic War, run the sync without `--check`, then
+`npm run validate:race-trees` in GWO. GWO's `shared/ai.js` keeps
+its own copy of `factionSupport`: `UNSUPPORTED` lists the flavours that each faction
+does not play. A change to a personality's faction support needs the same change
+there.
 
 GWO-specific content that lives here but is inert in this mod (the `GWAlly` tag in
 `factory_builds/penchants/subcommander.json`) exists so the two copies can stay
@@ -329,22 +513,62 @@ identical; leave it in place.
   `lodash` (`_`) and jQuery are available as globals in shipped code and are the
   idiomatic tools here.
 - The `eslint-plugin-lodash` `v3` rules apply to shipped code only, because `_` is a PA runtime global the Node tooling does not have. Every non-`prefer-*` rule is on. Of the `prefer-*` rules only `prefer-get`, `prefer-includes`, and `prefer-startswith` are kept, since there the lodash method stands in for a post-ES5 feature Chrome 40 lacks; the other fourteen are off as style preferences over ES5 equivalents. ESLint is held at **9.x**: `eslint-plugin-lodash` calls `context.getSourceCode`, which ESLint 10 removed. `eslint-plugin-es-x` is held at 9.x for the same reason (its 10.x needs ESLint >= 10.6).
-- `pa/**` JSON in this repo **is** Prettier-formatted (2-space), unlike
+- `pa/**` JSON on `develop` **is** Prettier-formatted (2-space), unlike
   `GW-AI-Overhaul` where the equivalent tree is intentionally minified and
   Prettier-ignored. Keep it that way; do not import GWO's minification convention.
+  Only `master` holds minified data, and only `scripts/release-master.js` writes it.
 - Changes should touch only what the request needs - no drive-by reformatting.
 - `.gitattributes` `export-ignore` entries keep development files (including this one)
   out of the release ZIP, which is produced by `git archive`. Add new dev-only files
   there.
+- **The stock AI must not change.** An edit to a shadowed base file that is not expressed
+  through a gate retunes the vanilla AI (see "Why it shadows rather than forking a
+  tree"). That is a bug, not a design choice.
+- **This mod does not fix stock issues.** A defect in a stock entry goes in a base-game
+  report, even when a Penchant personality also runs that entry and the defect blunts a
+  Penchant fix. Do not ship a changed stock entry for it: the stock entries in shadowed
+  files stay as the base game has them, apart from the base game's own later changes
+  that the re-sync steps above carry over (the `target_layers` lists, #77). Fix only the
+  files and entries this mod owns. Ruled 2026-12-03 in PR #65.
+- **Penchant personalities fill most of the stock `Random` pool, and that is intended.**
+  The bug to look for is a `Random` or `aipRandom` slot that gets a personality without
+  support for the slot's faction (see "`factionSupport` and `aipRandom`").
 
 ## Release flow
 
-Work happens on `develop`; `master` carries releases, tagged `vX.Y.Z`. `develop`'s
-`modinfo.json` deliberately differs from `master`'s - it uses the identifier
-`com.pa.quitch.qaipersonalities-dev` and display name `Penchant AI DEV` so a dev build
-can be installed alongside the released one. Do not "fix" that difference or let it
-reach `master`.
+Work happens on `develop`; `master` carries releases, tagged `vX.Y.Z`. Community Mods
+publishes `master` (`archive/master.zip`, so `export-ignore` paths stay out) after its
+daily check finds `modinfo.json` changed.
 
-A "Prep for release" commit bumps `version` (and usually `build`, the PA build number)
-in `modinfo.json`, `sonar.projectVersion` in `sonar-project.properties`, and adds a
-dated CHANGELOG.md section listing the behaviour changes in user-facing terms.
+`master` is `develop`'s tree with these differences, and no others:
+
+- `pa/**/*.json` is minified. Only the whitespace between tokens is removed, so number
+  literals (`1.0`), key order, and duplicate keys stay as written.
+- `modinfo.json` has the identifier `com.pa.quitch.qaipersonalities`, the display name
+  `Penchant AI`, and an icon URL on `master`. `develop`'s `-dev` identifier and
+  `Penchant AI DEV` name let a dev build install alongside the released one. Do not
+  "fix" that difference.
+- `.prettierignore` lists `pa/**`.
+
+`scripts/release-master.js` builds every `master` commit from `develop`. Never merge
+between the two branches by hand: merging `develop` into `master` conflicts on every data
+file `develop` changed, and merging `master` into `develop` brings the minified data and
+the release identity with it.
+
+To release:
+
+1. On `develop`, a "Prep for release" commit bumps `version`, `date` (and usually
+   `build`, the PA build number) in `modinfo.json` and `sonar.projectVersion` in
+   `sonar-project.properties`, and retitles `## Unreleased` as
+   `## vX.Y.Z - YYYY-MM-DD`, listing the behaviour changes in user-facing terms. Push it.
+2. Run `node scripts/release-master.js`. It reads `develop` and `master` from git, not
+   the working tree. It stops unless local `develop` is `origin/develop`, local
+   `master` (if any) is `origin/master`, the CHANGELOG heading matches `modinfo.json`'s
+   version and date, the version is higher than `master`'s, and the tag is unused. It
+   also stops if `master` has commits since its last tag whose patch `develop` lacks:
+   cherry-pick each to `develop`, or once its change is there another way, name it with
+   `--drop-master-commits=<sha>[,<sha>]`. It then commits the new tree with
+   `origin/master` and `develop` as parents, runs Prettier and `node --test` on it in a
+   temporary worktree, and moves local `master`. It pushes nothing.
+3. Run `git push origin master`, then the `gh release create` command it prints (notes
+   from the CHANGELOG section, with an Announcements discussion).

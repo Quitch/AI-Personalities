@@ -1,6 +1,6 @@
 # Penchant AI Readme
 
-This mod works with Planetary Annihilation: TITANS. It introduces a number of new personalities for the vanilla AI, based off the Absurd difficulty level. Many of the personalities will work with faction mods such as Legion. Installing the Queller AI will not interfere with this mod.
+This mod works with Planetary Annihilation: TITANS. It introduces a number of new personalities for the vanilla AI, based off the Absurd difficulty level. Most personalities work with any faction. Those built around particular units list the factions they support, here and in the lobby. Installing the Queller AI will not interfere with this mod.
 
 ## Installation
 
@@ -23,7 +23,7 @@ All personalities are based on Absurd difficulty.
 
 - Prefers to use amphibious units.
 - Prefers to use hover units.
-- Does not support factions.
+- Supports MLA, Legion, Bugs, and Exiles.
 
 ### Amphibious
 
@@ -32,18 +32,18 @@ All personalities are based on Absurd difficulty.
 ### Artillery
 
 - Likes to use static artillery.
-- Likes to use Catapults.
-- Does not support factions.
+- Likes to use Catapults (MLA) and Pikes (Bugs).
+- Supports MLA, Legion, and Bugs.
 
 ### Assault
 
 - Prefers to use assault units.
-- Does not support factions.
+- Supports MLA, Legion, Bugs, and Exiles.
 
 ### Boomer
 
 - Likes to use a lot of Booms.
-- Does not support factions.
+- Supports MLA, Legion, and Bugs.
 
 ### Bot
 
@@ -77,7 +77,7 @@ All personalities are based on Absurd difficulty.
 ### Fortress
 
 - Likes to build defences.
-- Does not support factions.
+- Supports MLA, Legion, Bugs, and Exiles.
 
 ### Foundation
 
@@ -86,13 +86,13 @@ All personalities are based on Absurd difficulty.
 ### Heavy
 
 - Prefers to use armoured units.
-- Does not support factions.
+- Supports MLA, Legion, Bugs, and Exiles.
 
 ### Infernodier
 
 - Prefers to use armoured units on land.
 - Prefers to use long-range units on land.
-- Does not support factions.
+- Supports MLA, Legion, Bugs, and Exiles.
 
 ### Land
 
@@ -109,7 +109,7 @@ All personalities are based on Absurd difficulty.
 ### Minelayer
 
 - Builds landmines.
-- Does not support factions.
+- Supports MLA and Legion.
 
 ### Naval
 
@@ -118,7 +118,7 @@ All personalities are based on Absurd difficulty.
 ### Nuker
 
 - Likes to build nukes.
-- Does not support factions.
+- Supports MLA, Legion, Bugs, and Exiles.
 
 ### Orbital
 
@@ -132,11 +132,11 @@ All personalities are based on Absurd difficulty.
 ### Raider
 
 - Prefers to use fast units.
-- Does not support factions.
+- Supports MLA, Legion, Bugs, and Exiles.
 
 ### Random
 
-- Picks a random personality. Faction commanders only get personalities that support factions.
+- Picks a random personality. A commander only gets personalities that support its faction.
 
 ### Revenants
 
@@ -151,7 +151,7 @@ All personalities are based on Absurd difficulty.
 ### Sniper
 
 - Prefers to use long-range units.
-- Does not support factions.
+- Supports MLA, Legion, Bugs, and Exiles.
 
 ### Swarm
 
@@ -165,7 +165,7 @@ All personalities are based on Absurd difficulty.
 
 - Prefers bots.
 - Prefers to use tactical missile units.
-- Does not support factions.
+- Supports MLA, Legion, and Bugs.
 
 ### Tank
 

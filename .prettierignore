@@ -1,2 +1,5 @@
 node_modules
 package-lock.json
+
+# master only, added by scripts/release-master.js: pa/** is minified there.
+pa/**

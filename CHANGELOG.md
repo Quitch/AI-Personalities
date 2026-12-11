@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## v3.7.0 - 2026-12-11
+
+- AIP personalities support Legion, Bugs, and Exiles, and their lobby names list the factions each supports
+- Once a Planetary Annihilation update supports it, land raid and land attack platoons stop heading for targets on the seabed just because one of their units can hit them
+- With Exiles enabled, every AI uses Penchant AI's land platoon builds and templates
+- AIP Artillery, Fortress, and Tactical no longer count the Unit Cannon as artillery when they limit their artillery and tactical missile launchers
+- AIP Artillery no longer counts the Unit Cannon as long-range artillery
+
 ## v3.6.5 - 2026-12-03
 
 - AIP Artillery and Fortress's own artillery builds no longer count enemy orbital structures as targets
