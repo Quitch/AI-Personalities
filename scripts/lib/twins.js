@@ -211,6 +211,25 @@ function pairGroups(stock, penchant) {
   return align(stock, penchant, 0.3);
 }
 
+// A group that holds every test of another group passes only when that group does, so it
+// adds nothing. One is left when the faction's entry has more groups than the stock entry
+// and the penchant drops the test that told them apart.
+function dropRedundantGroups(groups, report) {
+  const keys = groups.map((group) => new Set(group.map(key)));
+  return groups.filter(function (group, i) {
+    const redundant = keys.some(function (other, j) {
+      if (j === i || [...other].some((k) => !keys[i].has(k))) {
+        return false;
+      }
+      return other.size < keys[i].size || j < i;
+    });
+    if (redundant) {
+      report.push("dropped a group that another group covers");
+    }
+    return !redundant;
+  });
+}
+
 function applyConditions(twin, stock, penchant, translate, report) {
   const groups = twin.build_conditions;
   const pairs = pairGroups(stock, penchant);
@@ -246,6 +265,7 @@ function applyConditions(twin, stock, penchant, translate, report) {
       report.push("added penchant group " + j);
     }
   });
+  twin.build_conditions = dropRedundantGroups(twin.build_conditions, report);
 }
 
 function applyPlacement(twin, stock, penchant, report) {

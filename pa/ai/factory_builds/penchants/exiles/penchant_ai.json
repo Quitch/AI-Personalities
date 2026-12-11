@@ -92,6 +92,12 @@
           { "test_type": "AloneOnPlanet", "boolean": true },
           { "test_type": "CanAffordBuildDemand" },
           {
+            "test_type": "SystemThreat",
+            "string0": "Air",
+            "compare0": ">",
+            "value0": 0
+          },
+          {
             "test_type": "UnitRatioOnPlanet",
             "unit_type_string0": "(Tank | Bot) & AirDefense",
             "unit_type_string1": "((Tank | Bot) & Offense) - Fabber",
@@ -112,12 +118,6 @@
             "test_type": "HasPersonalityTag",
             "string0": "Raider",
             "boolean": false
-          },
-          {
-            "test_type": "SystemThreat",
-            "string0": "Air",
-            "compare0": ">",
-            "value0": 0
           }
         ]
       ]
@@ -200,6 +200,12 @@
           { "test_type": "AloneOnPlanet", "boolean": true },
           { "test_type": "CanAffordBuildDemand" },
           {
+            "test_type": "SystemThreat",
+            "string0": "Air",
+            "compare0": ">",
+            "value0": 0
+          },
+          {
             "test_type": "UnitRatioOnPlanet",
             "unit_type_string0": "(Tank | Bot) & AirDefense",
             "unit_type_string1": "((Tank | Bot) & Offense) - Fabber",
@@ -213,12 +219,6 @@
           {
             "test_type": "UnitCountOnPlanet",
             "unit_type_string0": "Structure & Teleporter",
-            "compare0": ">",
-            "value0": 0
-          },
-          {
-            "test_type": "SystemThreat",
-            "string0": "Air",
             "compare0": ">",
             "value0": 0
           }
@@ -303,6 +303,12 @@
           { "test_type": "AloneOnPlanet", "boolean": true },
           { "test_type": "CanAffordBuildDemand" },
           {
+            "test_type": "SystemThreat",
+            "string0": "Air",
+            "compare0": ">",
+            "value0": 0
+          },
+          {
             "test_type": "UnitRatioOnPlanet",
             "unit_type_string0": "(Tank | Bot) & AirDefense",
             "unit_type_string1": "((Tank | Bot) & Offense) - Fabber",
@@ -316,12 +322,6 @@
           {
             "test_type": "UnitCountOnPlanet",
             "unit_type_string0": "Structure & Teleporter",
-            "compare0": ">",
-            "value0": 0
-          },
-          {
-            "test_type": "SystemThreat",
-            "string0": "Air",
             "compare0": ">",
             "value0": 0
           }
