@@ -5,12 +5,8 @@
 - Once a Planetary Annihilation update supports it, land raid and land attack platoons stop heading for targets on the seabed just because one of their units can hit them
 - AIP personalities support Legion, Bugs, and Exiles, and their lobby names list the factions each supports
 - With Exiles enabled, every AI uses Penchant AI's land platoon builds and templates
-- Bugs AIs build Zappers and Tempests for another planet only against aircraft
-- Bugs AIs build Belchers where their land units cannot reach the enemy
-- Bugs AIs no longer count the Hydra research structure as artillery when they limit their Lilu Nests
-- AIP Artillery, Fortress, and Tactical no longer count the Unit Cannon, Hydra research structure, or Legion Starcannon as artillery when they limit their artillery and tactical missile launchers
-- AIP Artillery no longer counts the Unit Cannon, Hydra research structure, or Legion Starcannon as long-range artillery
-- Exiles AIs build Lice, Meerkats, Cyclops, and Gremlins where their land units cannot reach the enemy, and build Cubs and Rhinos only where they can reach the enemy by land
+- AIP Artillery, Fortress, and Tactical no longer count the Unit Cannon as artillery when they limit their artillery and tactical missile launchers
+- AIP Artillery no longer counts the Unit Cannon as long-range artillery
 
 ## v3.6.5 - 2026-12-03
 
