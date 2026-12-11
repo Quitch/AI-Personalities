@@ -452,7 +452,7 @@ The two copies differ in formatting by design (minified single-line there, 2-spa
 Prettier here), so compare them as **parsed JSON**, never as text. They are meant to
 stay in sync, but they **do** drift. Outside the faction files the drift is silent,
 because nothing checks it (for the faction files, see below).
-On 2026-12-11 the 24 `penchants/` files both trees share were identical (the three
+On 2026-12-11 the 21 `penchants/` files both trees share were identical (the three
 `penchant_ai.json` files exist only here, by design), and the base files both share
 differed only by this mod's gates and by GWO's own AI fixes, which GWO applies to its
 base copies and this mod does not take. The drift has run both ways.
