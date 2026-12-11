@@ -161,7 +161,9 @@ telling them apart is the key to reading this tree:
   `PenchantAI false` too, but its only replacement is
   `factory_builds/penchants/minelayer.json` (gated `Minelayer true`), so Minelayer and
   Fortress (which also carries `Minelayer`) are the only Penchant personalities that
-  build basic combat fabber bots. Templates cannot be gated, so the Penchant Transfer
+  build basic combat fabber bots. That entry's conditions differ from the stock entry's on
+  purpose (ruled 2026-12-11): it serves minelaying, which the stock AI does not do, so do
+  not re-sync it against the stock entry. Templates cannot be gated, so the Penchant Transfer
   templates have their own names (`PenchantAI_Land_Attack_*_Transfer`) and gated
   platoon builds point at them. The Penchant AI and NoPercentage Transfer builds also
   subtract `Titan` from their pool count, because no Transfer row takes Titans (#53).
@@ -450,9 +452,10 @@ The two copies differ in formatting by design (minified single-line there, 2-spa
 Prettier here), so compare them as **parsed JSON**, never as text. They are meant to
 stay in sync, but they **do** drift. Outside the faction files the drift is silent,
 because nothing checks it (for the faction files, see below).
-On 2026-11-27, 25 of the 39 files both trees share were identical (the three
-`penchant_ai.json` files exist only here, by design). The drift has run both ways. This
-repo's resync of the shadowed base files to build 124683 (#30) has not reached GWO.
+On 2026-12-11 the 24 `penchants/` files both trees share were identical (the three
+`penchant_ai.json` files exist only here, by design), and the base files both share
+differed only by this mod's gates and by GWO's own AI fixes, which GWO applies to its
+base copies and this mod does not take. The drift has run both ways.
 GWO's Penchant fixes #542-#544 came back here as #37, #33 and #35, its fixes #771-#773
 as #63, its #758 as #61, and its #835 as #86. GWO tracks the fixes
 made here as #705 (#36), #706 (#33), #707 (#38), #708 (#42), #711 (#39), #724 (#52), #725 (#53), #726 (#56), #790 (#64), #817 (#77) and #844 (#89). When
