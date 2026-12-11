@@ -3,13 +3,13 @@
     "NoPercentage_Land_Attack_Small": {
       "units": [
         {
-          "unit_types": "(Bot & Mobile) - Fabber - AirDefense - Construction - Artillery - Tactical - Heavy - SelfDestruct - Deconstruction - Titan",
+          "unit_types": "(Bot & Mobile) - Fabber - AirDefense - OrbitalDefense - Construction - Artillery - Tactical - Heavy - SelfDestruct - Deconstruction - Titan",
           "min_count": 0,
           "max_count": 3,
           "squad": "Fast"
         },
         {
-          "unit_types": "((Tank | Bot) & Mobile) - Fabber - AirDefense - Construction - Artillery - Tactical - Heavy - Scout - SelfDestruct - Deconstruction - Titan",
+          "unit_types": "((Tank | Bot) & Mobile) - Fabber - AirDefense - OrbitalDefense - Construction - Artillery - Tactical - Heavy - Scout - SelfDestruct - Deconstruction - Titan",
           "min_count": 0,
           "max_count": 3,
           "squad": "General"
@@ -30,6 +30,12 @@
           "unit_types": "((Tank | Bot) & Mobile & AirDefense) - Titan",
           "min_count": 0,
           "percent": 0.25,
+          "squad": "Defense"
+        },
+        {
+          "unit_types": "((Tank | Bot) & Mobile & OrbitalDefense) - Titan",
+          "min_count": 0,
+          "percent": 0.1,
           "squad": "Defense"
         },
         {
@@ -55,13 +61,13 @@
     "NoPercentage_Land_Attack_Medium": {
       "units": [
         {
-          "unit_types": "(Bot & Mobile) - Fabber - AirDefense - Construction - Artillery - Tactical - Heavy - SelfDestruct - Deconstruction - Titan",
+          "unit_types": "(Bot & Mobile) - Fabber - AirDefense - OrbitalDefense - Construction - Artillery - Tactical - Heavy - SelfDestruct - Deconstruction - Titan",
           "min_count": 0,
           "max_count": 10,
           "squad": "Fast"
         },
         {
-          "unit_types": "((Tank | Bot) & Mobile) - Fabber - AirDefense - Construction - Artillery - Tactical - Heavy - Scout - SelfDestruct - Deconstruction - Titan",
+          "unit_types": "((Tank | Bot) & Mobile) - Fabber - AirDefense - OrbitalDefense - Construction - Artillery - Tactical - Heavy - Scout - SelfDestruct - Deconstruction - Titan",
           "min_count": 0,
           "max_count": 10,
           "squad": "General"
@@ -82,6 +88,12 @@
           "unit_types": "((Tank | Bot) & Mobile & AirDefense) - Titan",
           "min_count": 0,
           "percent": 0.25,
+          "squad": "Defense"
+        },
+        {
+          "unit_types": "((Tank | Bot) & Mobile & OrbitalDefense) - Titan",
+          "min_count": 0,
+          "percent": 0.1,
           "squad": "Defense"
         },
         {
@@ -107,13 +119,13 @@
     "NoPercentage_Land_Attack_Large": {
       "units": [
         {
-          "unit_types": "(Bot & Mobile) - Fabber - AirDefense - Construction - Artillery - Tactical - Heavy - SelfDestruct - Deconstruction - Titan",
+          "unit_types": "(Bot & Mobile) - Fabber - AirDefense - OrbitalDefense - Construction - Artillery - Tactical - Heavy - SelfDestruct - Deconstruction - Titan",
           "min_count": 0,
           "max_count": 20,
           "squad": "Fast"
         },
         {
-          "unit_types": "((Tank | Bot) & Mobile) - Fabber - AirDefense - Construction - Artillery - Tactical - Heavy - Scout - SelfDestruct - Deconstruction - Titan",
+          "unit_types": "((Tank | Bot) & Mobile) - Fabber - AirDefense - OrbitalDefense - Construction - Artillery - Tactical - Heavy - Scout - SelfDestruct - Deconstruction - Titan",
           "min_count": 0,
           "max_count": 20,
           "squad": "General"
@@ -134,6 +146,12 @@
           "unit_types": "((Tank | Bot) & Mobile & AirDefense) - Titan",
           "min_count": 0,
           "percent": 0.25,
+          "squad": "Defense"
+        },
+        {
+          "unit_types": "((Tank | Bot) & Mobile & OrbitalDefense) - Titan",
+          "min_count": 0,
+          "percent": 0.1,
           "squad": "Defense"
         },
         {
@@ -159,13 +177,13 @@
     "NoPercentage_Land_Attack_XLarge": {
       "units": [
         {
-          "unit_types": "(Bot & Mobile) - Fabber - AirDefense - Construction - Artillery - Tactical - Heavy - SelfDestruct - Deconstruction - Titan",
+          "unit_types": "(Bot & Mobile) - Fabber - AirDefense - OrbitalDefense - Construction - Artillery - Tactical - Heavy - SelfDestruct - Deconstruction - Titan",
           "min_count": 0,
           "max_count": 40,
           "squad": "Fast"
         },
         {
-          "unit_types": "((Tank | Bot) & Mobile) - Fabber - AirDefense - Construction - Artillery - Tactical - Heavy - Scout - SelfDestruct - Deconstruction - Titan",
+          "unit_types": "((Tank | Bot) & Mobile) - Fabber - AirDefense - OrbitalDefense - Construction - Artillery - Tactical - Heavy - Scout - SelfDestruct - Deconstruction - Titan",
           "min_count": 0,
           "max_count": 40,
           "squad": "General"
@@ -186,6 +204,12 @@
           "unit_types": "((Tank | Bot) & Mobile & AirDefense) - Titan",
           "min_count": 0,
           "percent": 0.25,
+          "squad": "Defense"
+        },
+        {
+          "unit_types": "((Tank | Bot) & Mobile & OrbitalDefense) - Titan",
+          "min_count": 0,
+          "percent": 0.1,
           "squad": "Defense"
         },
         {
@@ -211,13 +235,13 @@
     "NoPercentage_Land_Attack_Max": {
       "units": [
         {
-          "unit_types": "(Bot & Mobile) - Fabber - AirDefense - Construction - Artillery - Tactical - Heavy - SelfDestruct - Deconstruction - Titan",
+          "unit_types": "(Bot & Mobile) - Fabber - AirDefense - OrbitalDefense - Construction - Artillery - Tactical - Heavy - SelfDestruct - Deconstruction - Titan",
           "min_count": 0,
           "max_count": -1,
           "squad": "Fast"
         },
         {
-          "unit_types": "((Tank | Bot) & Mobile) - Fabber - AirDefense - Construction - Artillery - Tactical - Heavy - Scout - SelfDestruct - Deconstruction - Titan",
+          "unit_types": "((Tank | Bot) & Mobile) - Fabber - AirDefense - OrbitalDefense - Construction - Artillery - Tactical - Heavy - Scout - SelfDestruct - Deconstruction - Titan",
           "min_count": 0,
           "max_count": -1,
           "squad": "General"
@@ -238,6 +262,12 @@
           "unit_types": "((Tank | Bot) & Mobile & AirDefense) - Titan",
           "min_count": 0,
           "percent": 0.25,
+          "squad": "Defense"
+        },
+        {
+          "unit_types": "((Tank | Bot) & Mobile & OrbitalDefense) - Titan",
+          "min_count": 0,
+          "percent": 0.1,
           "squad": "Defense"
         },
         {
@@ -263,7 +293,7 @@
     "NoPercentage_Land_Attack_XLarge_Transfer": {
       "units": [
         {
-          "unit_types": "(Bot & Mobile) - Fabber - AirDefense - Construction - Artillery - Tactical - Heavy - SelfDestruct - Deconstruction - Titan",
+          "unit_types": "(Bot & Mobile) - Fabber - AirDefense - OrbitalDefense - Construction - Artillery - Tactical - Heavy - SelfDestruct - Deconstruction - Titan",
           "min_count": 0,
           "max_count": 40,
           "squad": "Fast"
@@ -281,7 +311,7 @@
           "squad": "Fast"
         },
         {
-          "unit_types": "((Tank | Bot | Hover) & Mobile) - Fabber - AirDefense - Construction - Artillery - Tactical - Heavy - Scout - SelfDestruct - Deconstruction - Titan",
+          "unit_types": "((Tank | Bot | Hover) & Mobile) - Fabber - AirDefense - OrbitalDefense - Construction - Artillery - Tactical - Heavy - Scout - SelfDestruct - Deconstruction - Titan",
           "min_count": 0,
           "max_count": 40,
           "squad": "General"
@@ -302,6 +332,12 @@
           "unit_types": "((Tank | Bot) & Mobile & AirDefense) - Titan",
           "min_count": 0,
           "percent": 0.25,
+          "squad": "Defense"
+        },
+        {
+          "unit_types": "((Tank | Bot) & Mobile & OrbitalDefense) - Titan",
+          "min_count": 0,
+          "percent": 0.1,
           "squad": "Defense"
         },
         {
@@ -327,7 +363,7 @@
     "NoPercentage_Land_Attack_Max_Transfer": {
       "units": [
         {
-          "unit_types": "(Bot & Mobile) - Fabber - AirDefense - Construction - Artillery - Tactical - Heavy - SelfDestruct - Deconstruction - Titan",
+          "unit_types": "(Bot & Mobile) - Fabber - AirDefense - OrbitalDefense - Construction - Artillery - Tactical - Heavy - SelfDestruct - Deconstruction - Titan",
           "min_count": 0,
           "max_count": -1,
           "squad": "Fast"
@@ -345,7 +381,7 @@
           "squad": "Fast"
         },
         {
-          "unit_types": "((Tank | Bot | Hover) & Mobile) - Fabber - AirDefense - Construction - Artillery - Tactical - Heavy - Scout - SelfDestruct - Deconstruction - Titan",
+          "unit_types": "((Tank | Bot | Hover) & Mobile) - Fabber - AirDefense - OrbitalDefense - Construction - Artillery - Tactical - Heavy - Scout - SelfDestruct - Deconstruction - Titan",
           "min_count": 0,
           "max_count": -1,
           "squad": "General"
@@ -366,6 +402,12 @@
           "unit_types": "((Tank | Bot) & Mobile & AirDefense) - Titan",
           "min_count": 0,
           "percent": 0.25,
+          "squad": "Defense"
+        },
+        {
+          "unit_types": "((Tank | Bot) & Mobile & OrbitalDefense) - Titan",
+          "min_count": 0,
+          "percent": 0.1,
           "squad": "Defense"
         },
         {

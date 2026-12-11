@@ -161,7 +161,9 @@ telling them apart is the key to reading this tree:
   `PenchantAI false` too, but its only replacement is
   `factory_builds/penchants/minelayer.json` (gated `Minelayer true`), so Minelayer and
   Fortress (which also carries `Minelayer`) are the only Penchant personalities that
-  build basic combat fabber bots. Templates cannot be gated, so the Penchant Transfer
+  build basic combat fabber bots. That entry's conditions differ from the stock entry's on
+  purpose (ruled 2026-12-11): it serves minelaying, which the stock AI does not do, so do
+  not re-sync it against the stock entry. Templates cannot be gated, so the Penchant Transfer
   templates have their own names (`PenchantAI_Land_Attack_*_Transfer`) and gated
   platoon builds point at them. The Penchant AI and NoPercentage Transfer builds also
   subtract `Titan` from their pool count, because no Transfer row takes Titans (#53).
@@ -294,7 +296,7 @@ faction's entry) or, where the faction has no entry that mirrors the stock one, 
 penchant entry with its unit names translated ("translated" mode). `--write` prints the
 mode and any change it could not apply for every twin; read that output after a
 re-sync. A condition the penchant adds that the faction's group already has is not added
-again. Unit mapping comes from the faction's own entry names (`Legion - <stock
+again, and a group left holding every test of another group is dropped. Unit mapping comes from the faction's own entry names (`Legion - <stock
 name>`) and the user's rulings in the faction config (`units`, `personalityUnits`,
 `extraTwins`, `overrides`). `stockUnits: true` adds the base game's unit map to the
 faction's for the generator and the lint, for a faction whose factories build stock
@@ -340,12 +342,16 @@ Three facts the design rests on (tested 2026-12-04, labs 124743, local server):
     (`d2019e7`), so the `Bugs - Lilu Nest` cap no longer counts the Hydra research
     structure. No twin copies that cap, so against the zip alone `--check` also reports
     that shadow, and no twin.
-  - Exiles' source is the 0.8.5.4 zip with the three files NikolaMX/Exiles-Faction#39
-    (`ed612cf`) changes as it leaves them: `factory_land_builds.json`, where its entries
-    test for a land route by how their unit moves, and the Lice and Meerkat specs, which
-    gain `UNITTYPE_Amphibious` but change no file here. Against the zip alone, `--check`
-    reports that file and the All-terrain, Assault, Boomer, Heavy, Raider, and Tactical
-    twins.
+  - Exiles' source is the 0.8.5.4 zip with the five files NikolaMX/Exiles-Faction#37
+    (`f0f3e72`) and #39 (`ed612cf`) change as the two leave them. #39 changes
+    `factory_land_builds.json`, where its entries test for a land route by how their unit
+    moves, and the Lice and Meerkat specs, which gain `UNITTYPE_Amphibious` but change no
+    file here. #37 changes `factory_land_builds.json`, `factory_air_builds.json`, and
+    `fabber_defense_builds_air.json`: mobile anti-air built for another planet tests for
+    an air threat in the system, and, under `GalacticWar`, fighters and the basic
+    anti-air tower wait for enemy aircraft. Against the zip alone, `--check` reports
+    those three files, `penchants/exiles/penchant_ai.json`, and the All-terrain, Assault,
+    Boomer, Heavy, Raider, and Tactical twins.
 
   Before the next re-sync of either faction, check its PRs: a `--write` from a release
   without one removes its change, and a changed PR needs the released version. Then drop
@@ -446,9 +452,10 @@ The two copies differ in formatting by design (minified single-line there, 2-spa
 Prettier here), so compare them as **parsed JSON**, never as text. They are meant to
 stay in sync, but they **do** drift. Outside the faction files the drift is silent,
 because nothing checks it (for the faction files, see below).
-On 2026-11-27, 25 of the 39 files both trees share were identical (the three
-`penchant_ai.json` files exist only here, by design). The drift has run both ways. This
-repo's resync of the shadowed base files to build 124683 (#30) has not reached GWO.
+On 2026-12-11 the 21 `penchants/` files both trees share were identical (the three
+`penchant_ai.json` files exist only here, by design), and the base files both share
+differed only by this mod's gates and by GWO's own AI fixes, which GWO applies to its
+base copies and this mod does not take. The drift has run both ways.
 GWO's Penchant fixes #542-#544 came back here as #37, #33 and #35, its fixes #771-#773
 as #63, its #758 as #61, and its #835 as #86. GWO tracks the fixes
 made here as #705 (#36), #706 (#33), #707 (#38), #708 (#42), #711 (#39), #724 (#52), #725 (#53), #726 (#56), #790 (#64), #817 (#77) and #844 (#89). When
