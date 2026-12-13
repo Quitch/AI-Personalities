@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## Unreleased
+
+- With Bug Faction, other factions' AIs no longer form Bugs scout platoons from their own scouts
+- With Bug Faction's land attack templates (from AI Bugfixes, or a Bug Faction release that has them), Bugs AIs attack with Grunts, Warrior Grunts, and Crushers, and AIP Platoon keeps its enemy-strength limits on those attacks
+
 ## v3.7.0 - 2026-12-11
 
 - AIP personalities support Legion, Bugs, and Exiles, and their lobby names list the factions each supports
