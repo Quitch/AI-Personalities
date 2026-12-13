@@ -331,7 +331,7 @@ Three facts the design rests on (tested 2026-12-04, labs 124743, local server):
   re-run both `--check`s against the new release, then `--write` and review the diff.
   Until then the shadows hold the old release's AI for every personality, not only
   Penchant ones. Two exceptions carry unreleased faction PRs (user rulings, 2026-12-05,
-  2026-12-08, and 2026-12-10):
+  2026-12-08, 2026-12-10, and 2026-12-13):
   - Bugs' `factory_land_builds.json` also has Ferret-Master/Bug-Faction#86 (`f7bc3ee`),
     #88 (`0fa26dd`), and #93 (`2aa720e`), so the source is the 1.40 zip with that file as
     the three PRs leave it (they change different entries). #88 makes the Stealth Ripper
@@ -341,7 +341,18 @@ Three facts the design rests on (tested 2026-12-04, labs 124743, local server):
     Raider, and Sniper twins. Bugs' `fabber_defense_builds.json` also has #96
     (`d2019e7`), so the `Bugs - Lilu Nest` cap no longer counts the Hydra research
     structure. No twin copies that cap, so against the zip alone `--check` also reports
-    that shadow, and no twin.
+    that shadow, and no twin. Bugs' `platoon_land_builds.json` also has #89 (`6db03fc`)
+    and #105 (`2832251`), which change different entries: #89 makes the Bugs scout
+    platoons take only Bugs units, and #105 adds `Bugs - Land Attack Platoon Small` to
+    `Max`, whose `Bugs_Land_Attack_*` templates cap the Close squad, which takes the
+    `Heavy` units, by count. Against the zip alone, `faction-shadows.js` stops instead,
+    because the gate map names four entries the zip lacks: a re-sync from a release
+    without #105 must first take those keys out of `scripts/factions/bugs.js`. The
+    templates are in Bug Faction's `bugs.json`, which this mod does not ship, so with the
+    1.40 zip alone they do not exist. A build that names a missing template never passes
+    `CanAttackWithPoolUnitsLand` and logs no error (tested 2026-12-13), so #105's builds
+    and their Platoon twins stay inert until AI Bugfixes or a Bug Faction release
+    supplies the templates.
   - Exiles' source is the 0.8.5.4 zip with the five files NikolaMX/Exiles-Faction#37
     (`f0f3e72`) and #39 (`ed612cf`) change as the two leave them. #39 changes
     `factory_land_builds.json`, where its entries test for a land route by how their unit
@@ -375,6 +386,18 @@ in four ways:
 - **A delta carries only what the penchant changed**, so where Bugs' own entry lacks a
   cap that stock has, or types its unit unlike the stock unit, `conditionFixes` adds the
   cap or renames the count's types for that twin.
+
+Bugs is also the one faction with a platoon shadow. `platoon_builds/bugs/platoon_land_builds.json`
+gates `Bugs - Land Attack Platoon Small` to `XLarge` on `PenchantPlatoon`, as the stock
+shadow gates the stock Small to XLarge, and `platoon_builds/penchants/bugs/platoon_land.json`
+holds their Platoon twins (user ruling, 2026-12-13). `faction-twins.js` covers only
+factory and fabber builds, so these four twins are made by hand: each is Bugs' entry with
+the Platoon penchant's changes to the stock entry, the `Platoon` gate, the
+`PlanetHighestEnemyArmyThreat` cap (840, 2800, 5600, 11200), and `- SelfDestruct` in the
+pool test, and, like every Penchant-owned attack condition, no `unit_type_string0` on
+`CanAttackWithPoolUnitsLand`. No script checks them: `faction-twins.js --check` reads only
+factory and fabber files, and the lint skips platoon files. So after every Bugs re-sync,
+compare each twin with its shadow entry and rebuild it by hand if the entry changed.
 
 **Exiles** (`scripts/factions/exiles.js`, source the Community Mods zip) pairs by
 Exiles' own entry names (`Exiles - <stock name>`), with Queller-AI's `docs/factions.md`
@@ -473,7 +496,8 @@ The faction files reach GWO by script, not by hand (GWO #823, #824, and #826).
 GWO's `scripts/sync-penchant-factions.js <this checkout> <faction>` copies the
 faction's files from `pa/ai/` here to the same paths under GWO's `pa/ai_penchant/`.
 The faction's files are the paths that its GWO race descriptor's `ai.penchant` sources
-name, such as `legion_` and `penchants/legion/`. The script takes the gates out:
+name, such as `legion_` and `penchants/legion/`. Bugs' platoon shadow and Platoon twins reach GWO only once its Bugs
+descriptor names `platoon_builds/bugs/` and `platoon_builds/penchants/bugs/` too. The script takes the gates out:
 
 - It replaces each entry gated off by `PenchantAI` in place, under that entry's name,
   with the gated-on twin that builds the same unit with the same builders.
