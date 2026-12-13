@@ -1,15 +1,18 @@
 # Third-party notices
 
-This mod's own work is licensed under the MIT License in [`LICENSE`](LICENSE). The files listed below hold content from Planetary Annihilation, Legion Expansion, Bug Faction, and Exiles. The MIT License does not apply to them: each stays under its source's terms. The Bug Faction and Exiles licence texts are reproduced in full below.
+This mod's own work is licensed under the MIT License in [`LICENSE`](LICENSE). The files listed below hold content from Planetary Annihilation, Legion Expansion, Bug Faction, and Exiles, which the MIT License does not cover. Each source's section gives the terms that apply. The Bug Faction and Exiles licence texts are reproduced in full below.
 
-Each file is one of two kinds:
+Each file is one of three kinds:
 
 - A **shadow** is a copy of a source's file at the same path, so that the game loads it in place of the source's file. The mod adds a `HasPersonalityTag` test with `"boolean": false` at the start of each condition group of the entries it gates, so that personalities with that tag do not use the entry. A shadow has no other changes, except where its section says so.
-- A **twin** holds the mod's build entries for one personality, made from the source's entries. Each entry is the source's entry for a unit with the personality's changes applied, or a Penchant AI entry with its units changed to the source's units. `scripts/faction-twins.js` generates the factory and fabber twins. The Bug Faction platoon twins in `platoon_land.json` are made by hand from Bug Faction's entries.
+- A **twin** holds the mod's build entries for one personality, made from the source's entries. Each entry is the source's entry for a unit with the personality's changes applied, the source's entry with only its gate, name, or instance limit changed, or a Penchant AI entry with its units changed to the source's units. `scripts/faction-twins.js` generates the factory and fabber twins. The Bug Faction platoon twins in `platoon_land.json` are made by hand from Bug Faction's entries.
+- A **penchant file** (`penchants/*.json`) holds one personality's build entries or platoon templates. Most of its entries are copies of a base-game entry with the personality's changes.
 
 ## Planetary Annihilation
 
-These shadows of the base game's AI files are derived from Planetary Annihilation code, created by Uber Entertainment and owned by Planetary Annihilation Inc. since 2018. They remain under their owner's terms. `factory_naval_builds.json` also holds two entries that are this mod's own work, `Frigate - AA` and `MissleShip - AA`. `platoon_templates.json` is the base game's file unchanged.
+These files are derived from Planetary Annihilation code, created by Uber Entertainment and owned by Planetary Annihilation Inc. since 2018. The base-game content in them remains under its owner's terms, and the MIT License covers only this mod's changes to it. The twins listed under the factions below can also hold base-game content, through the Penchant AI entries they translate.
+
+Shadows of the base game's AI files. `factory_naval_builds.json` also holds two entries that are this mod's own work, `Frigate - AA` and `MissleShip - AA`. `platoon_templates.json` is the base game's file unchanged.
 
 - `pa/ai/fabber_builds/fabber_defense_builds.json`
 - `pa/ai/fabber_builds/fabber_defense_builds_additional.json`
@@ -30,9 +33,36 @@ These shadows of the base game's AI files are derived from Planetary Annihilatio
 - `pa/ai/platoon_builds/platoon_land_builds.json`
 - `pa/ai/platoon_templates/platoon_templates.json`
 
+Penchant files:
+
+- `pa/ai/fabber_builds/penchants/artillery.json`
+- `pa/ai/fabber_builds/penchants/fortress.json`
+- `pa/ai/fabber_builds/penchants/minelayer.json`
+- `pa/ai/fabber_builds/penchants/nuker.json`
+- `pa/ai/fabber_builds/penchants/tactical.json`
+- `pa/ai/factory_builds/penchants/allterrain.json`
+- `pa/ai/factory_builds/penchants/assault.json`
+- `pa/ai/factory_builds/penchants/boomer.json`
+- `pa/ai/factory_builds/penchants/heavy.json`
+- `pa/ai/factory_builds/penchants/infernodier.json`
+- `pa/ai/factory_builds/penchants/minelayer.json`
+- `pa/ai/factory_builds/penchants/penchant_ai.json`
+- `pa/ai/factory_builds/penchants/raider.json`
+- `pa/ai/factory_builds/penchants/sniper.json`
+- `pa/ai/factory_builds/penchants/subcommander.json`
+- `pa/ai/factory_builds/penchants/tactical.json`
+- `pa/ai/platoon_builds/penchants/no_percentage.json`
+- `pa/ai/platoon_builds/penchants/penchant_ai.json`
+- `pa/ai/platoon_builds/penchants/platoon_air.json`
+- `pa/ai/platoon_builds/penchants/platoon_amphibious.json`
+- `pa/ai/platoon_builds/penchants/platoon_hover.json`
+- `pa/ai/platoon_builds/penchants/platoon_land.json`
+- `pa/ai/platoon_templates/penchants/no_percentage.json`
+- `pa/ai/platoon_templates/penchants/penchant_ai.json`
+
 ## Legion Expansion
 
-These files are derivatives of [Legion Expansion](https://github.com/Legion-Expansion/Legion-Expansion/) 1.34.4 by nicb1, Crembels, KillerKiwiJuice, Anonemous2, mgmetal13, zx0, Luther, Alpha2546, PRoeleert, wondible, mikeyh, Quitch, Stuart98, dom314, CptConundrum, Elodea, AndreasG, Clopse, Graushwein, N30N, Qzipco, WPMarshall, xankar, used under the [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-nc-sa/4.0/). They are licensed under the same licence.
+These files of [Penchant AI](https://github.com/Quitch/AI-Personalities) are derivatives of [Legion Expansion](https://github.com/Legion-Expansion/Legion-Expansion/) 1.34.4 by nicb1, Crembels, KillerKiwiJuice, Anonemous2, mgmetal13, zx0, Luther, Alpha2546, PRoeleert, wondible, mikeyh, Quitch, Stuart98, dom314, CptConundrum, Elodea, AndreasG, Clopse, Graushwein, N30N, Qzipco, WPMarshall, xankar, used under the [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-nc-sa/4.0/). They are licensed under the same licence by Quitch.
 
 Shadows:
 
@@ -63,7 +93,7 @@ Twins:
 
 ## Bug Faction
 
-[Bug Faction](https://github.com/Ferret-Master/Bug-Faction) by Ferret-Master. Copyright (c) 2021 Ferret-Master. Licensed under the MIT License.
+[Bug Faction](https://github.com/Ferret-Master/Bug-Faction) by Ferret-Master. Copyright (c) 2021 Ferret-Master. Licensed under the MIT License, which these files keep.
 
 The source is Bug Faction 1.40. Three shadows also hold changes from Bug Faction pull requests that are not yet released: `pa/ai/factory_builds/bugs/factory_land_builds.json` (#86, #88, and #93), `pa/ai/fabber_builds/bugs/fabber_defense_builds.json` (#96), and `pa/ai/platoon_builds/bugs/platoon_land_builds.json` (#89 and #105).
 
@@ -98,9 +128,9 @@ Twins:
 
 ## Exiles
 
-[Exiles](https://github.com/NikolaMX/Exiles-Faction) by Nikola "NikolaMX" Michaylov. Copyright (c) 2026 Nikola "NikolaMX" Michaylov. Licensed under the Exiles Custom Mod Licence, which does not allow commercial use without the copyright holder's prior written permission.
+[Exiles](https://github.com/NikolaMX/Exiles-Faction) by Nikola "NikolaMX" Michaylov. The source is Exiles 0.8.5.4, released under the MIT License, Copyright (c) 2025 NikolaMX. On 2026-11-30 Exiles replaced that licence with the Exiles Custom Mod Licence, Copyright (c) 2026 Nikola "NikolaMX" Michaylov, which does not allow commercial use without the copyright holder's prior written permission. This mod gives both notices, and follows the Exiles Custom Mod Licence for these files.
 
-The source is Exiles 0.8.5.4. Three shadows also hold changes from Exiles pull requests that are not yet released: `pa/ai/factory_builds/exiles/factory_land_builds.json` (#37 and #39), `pa/ai/factory_builds/exiles/factory_air_builds.json` (#37), and `pa/ai/fabber_builds/exiles/fabber_defense_builds_air.json` (#37).
+Three shadows also hold changes from Exiles pull requests that are not yet released: `pa/ai/factory_builds/exiles/factory_land_builds.json` (#37 and #39), `pa/ai/factory_builds/exiles/factory_air_builds.json` (#37), and `pa/ai/fabber_builds/exiles/fabber_defense_builds_air.json` (#37).
 
 Shadows:
 
@@ -137,6 +167,32 @@ Twins:
 MIT License
 
 Copyright (c) 2021 Ferret-Master
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+### Exiles 0.8.5.4: MIT License
+
+```text
+MIT License
+
+Copyright (c) 2025 NikolaMX
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal

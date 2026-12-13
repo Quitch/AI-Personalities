@@ -546,8 +546,8 @@ identical; leave it in place.
 - The mod's own work is MIT. `THIRD-PARTY-NOTICES.md`, which ships, lists every file
   that holds base-game, Legion, Bug Faction, or Exiles content, with the source's
   version, unreleased PRs, copyright line, and licence. Change it in the same commit as
-  a shadow or twin is added, removed, or renamed, a faction is re-synced, or a source
-  changes its licence.
+  a shadow, twin, or penchant file is added, removed, or renamed, a faction is re-synced,
+  or a source changes its licence.
 - `.gitattributes` `export-ignore` entries keep development files (including this one)
   out of the release ZIP, which is produced by `git archive`. Add new dev-only files
   there.
