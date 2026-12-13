@@ -366,7 +366,8 @@ Three facts the design rests on (tested 2026-12-04, labs 124743, local server):
 
   Before the next re-sync of either faction, check its PRs: a `--write` from a release
   without one removes its change, and a changed PR needs the released version. Then drop
-  the exception here, in the faction's config, and in its `version`.
+  the exception here, in the faction's config, in its `version`, and in
+  `THIRD-PARTY-NOTICES.md`.
 
 **Bugs** (`scripts/factions/bugs.js`, source the Community Mods zip) differs from Legion
 in four ways:
@@ -542,6 +543,11 @@ identical; leave it in place.
   Prettier-ignored. Keep it that way; do not import GWO's minification convention.
   Only `master` holds minified data, and only `scripts/release-master.js` writes it.
 - Changes should touch only what the request needs - no drive-by reformatting.
+- The mod's own work is MIT. `THIRD-PARTY-NOTICES.md`, which ships, lists every file
+  that holds base-game, Legion, Bug Faction, or Exiles content, with the source's
+  version, unreleased PRs, copyright line, and licence. Change it in the same commit as
+  a shadow, twin, or penchant file is added, removed, or renamed, a faction is re-synced,
+  or a source changes its licence.
 - `.gitattributes` `export-ignore` entries keep development files (including this one)
   out of the release ZIP, which is produced by `git archive`. Add new dev-only files
   there.
