@@ -202,3 +202,7 @@ No. Use the Galactic War AI Overhaul mod for that.
 ## Incompatible mods
 
 I'm not aware of any.
+
+## Licence
+
+This mod's own work is licensed under the [MIT License](LICENSE). The files it carries from Planetary Annihilation, Legion Expansion, Bug Faction, and Exiles keep their own terms, and the Legion Expansion and Exiles licences do not allow commercial use. [Third-party notices](THIRD-PARTY-NOTICES.md) lists those files, with their changes, copyright notices, and licences.
