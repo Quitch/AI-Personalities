@@ -2,9 +2,10 @@
 
 // Source: the published server mod (the Community Mods zip), not a development branch.
 // Exceptions: factory_land_builds.json also has Ferret-Master/Bug-Faction#86 (f7bc3ee),
-// #88 (0fa26dd), and #93 (2aa720e), and fabber_defense_builds.json has #96 (d2019e7),
-// all unreleased, so the source is the 1.40 zip with those two files as the PRs leave
-// them. Settle them at the next Bugs re-sync (see CLAUDE.md).
+// #88 (0fa26dd), and #93 (2aa720e), fabber_defense_builds.json has #96 (d2019e7), and
+// platoon_land_builds.json has #89 (6db03fc) and #105 (2832251), all unreleased, so the
+// source is the 1.40 zip with those three files as the PRs leave them. Settle them at
+// the next Bugs re-sync (see CLAUDE.md).
 // Unit roles follow Queller-AI's docs/factions.md (Bug Faction section).
 const T1_BOT = "PenchantT1Bot";
 const T1_VEHICLE = "PenchantT1Vehicle";
@@ -13,7 +14,8 @@ const T2_LAND = ["PenchantT2Bot", "PenchantT2Vehicle"];
 module.exports = {
   name: "Bugs",
   mod: "com.pa.ferretmaster.bugs",
-  version: "1.40-124667 + Ferret-Master/Bug-Faction#86, #88, #93, #96",
+  version:
+    "1.40-124667 + Ferret-Master/Bug-Faction#86, #88, #89, #93, #96, #105",
   entryPrefix: "Bugs - ",
   pairing: "name",
   dir: "bugs",
@@ -99,6 +101,15 @@ module.exports = {
       "Bugs - Basic Naval Defense - Threat": "PenchantT1Defence",
       "Bugs - Advanced Naval Defense": "PenchantT2Defence",
       "Bugs - Advanced Naval Defense - Threat": "PenchantT2Defence",
+    },
+    // #105's land attack builds: Platoon swaps them for the threat-capped twins in
+    // platoon_builds/penchants/bugs/platoon_land.json, as it swaps the stock Small to
+    // XLarge. Max stays ungated, as stock's does.
+    "platoon_builds/bugs/platoon_land_builds.json": {
+      "Bugs - Land Attack Platoon Small": "PenchantPlatoon",
+      "Bugs - Land Attack Platoon Medium": "PenchantPlatoon",
+      "Bugs - Land Attack Platoon Large": "PenchantPlatoon",
+      "Bugs - Land Attack Platoon XLarge": "PenchantPlatoon",
     },
   },
 

@@ -1,11 +1,12 @@
 "use strict";
 // node scripts/lint-faction-builds.js <faction> <source dir> --media <PA media dir>
-// Checks the faction files this repo ships (shadows and penchants/<faction>/): every
-// unit-map name they use exists in the faction's map or this repo's, and every builder
-// can build what it is given, either because the faction's own AI data pairs them or
-// because the builder's buildable_types accept the unit. A pair that fails the second
-// test makes the engine log "not able to do" for every attempt. A faction with stockUnits
-// builds base-game units too (Bugs' naval hives build MLA ships), so the stock map counts.
+// Checks the factory and fabber files this repo ships for a faction (shadows and
+// penchants/<faction>/): every unit-map name they use exists in the faction's map or
+// this repo's, and every builder can build what it is given, either because the
+// faction's own AI data pairs them or because the builder's buildable_types accept the
+// unit. A pair that fails the second test makes the engine log "not able to do" for
+// every attempt. A faction with stockUnits builds base-game units too (Bugs' naval
+// hives build MLA ships), so the stock map counts.
 // A faction config's stockNames lists the stock keys its own entries name; the base
 // game's map is always loaded, so they resolve.
 const path = require("node:path");
@@ -30,13 +31,17 @@ function namesIn(entry) {
 }
 
 function shippedFiles(faction) {
-  return Object.keys(faction.shadows).concat(
-    ["factory_builds", "fabber_builds"].flatMap((dir) =>
-      data
-        .listJson(path.join(data.REPO_AI, dir, "penchants", faction.dir))
-        .map((file) => data.rel(data.REPO_AI, file))
-    )
-  );
+  // A platoon build's to_build names a template, not a unit, so platoon shadows are
+  // left out.
+  return Object.keys(faction.shadows)
+    .filter((file) => !file.startsWith("platoon_builds/"))
+    .concat(
+      ["factory_builds", "fabber_builds"].flatMap((dir) =>
+        data
+          .listJson(path.join(data.REPO_AI, dir, "penchants", faction.dir))
+          .map((file) => data.rel(data.REPO_AI, file))
+      )
+    );
 }
 
 function stockNames(faction, media) {
