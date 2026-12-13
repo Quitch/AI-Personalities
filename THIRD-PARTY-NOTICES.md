@@ -1,6 +1,6 @@
 # Third-party notices
 
-This mod's own work is licensed under the MIT License in [`LICENSE`](LICENSE). The files listed below hold content from Planetary Annihilation, Legion Expansion, Bug Faction, and Exiles, which the MIT License does not cover. Each source's section gives the terms that apply. The Bug Faction and Exiles licence texts are reproduced in full below.
+This mod's own work is licensed under the MIT License in [`LICENSE`](LICENSE). The files listed below hold content from Planetary Annihilation, Legion Expansion, Bug Faction, and Exiles, which the MIT License does not cover. Each source's section gives the terms that apply. Where a file holds content from more than one source, each part keeps its own source's terms. The Bug Faction and Exiles licence texts are reproduced in full below.
 
 Each file is one of three kinds:
 
