@@ -1,6 +1,6 @@
 # CHANGELOG
 
-## Unreleased
+## v3.7.1 - 2026-12-13
 
 - With Bug Faction, other factions' AIs no longer form Bugs scout platoons from their own scouts
 - With Bug Faction's land attack templates (from AI Bugfixes, or a Bug Faction release that has them), Bugs AIs attack with Grunts, Warrior Grunts, and Crushers, and AIP Platoon keeps its enemy-strength limits on those attacks
