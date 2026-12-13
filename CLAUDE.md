@@ -344,10 +344,12 @@ Three facts the design rests on (tested 2026-12-04, labs 124743, local server):
     that shadow, and no twin. Bugs' `platoon_land_builds.json` also has #89 (`6db03fc`)
     and #105 (`2832251`), which change different entries: #89 makes the Bugs scout
     platoons take only Bugs units, and #105 adds `Bugs - Land Attack Platoon Small` to
-    `Max`, whose `Bugs_Land_Attack_*` templates cap the `Heavy` squad by count. Against
-    the zip alone, `--check` also reports that shadow. The templates are in Bug Faction's
-    `bugs.json`, which this mod does not ship, so with the 1.40 zip alone they do not
-    exist. A build that names a missing template never passes
+    `Max`, whose `Bugs_Land_Attack_*` templates cap the Close squad, which takes the
+    `Heavy` units, by count. Against the zip alone, `faction-shadows.js` stops instead,
+    because the gate map names four entries the zip lacks: a re-sync from a release
+    without #105 must first take those keys out of `scripts/factions/bugs.js`. The
+    templates are in Bug Faction's `bugs.json`, which this mod does not ship, so with the
+    1.40 zip alone they do not exist. A build that names a missing template never passes
     `CanAttackWithPoolUnitsLand` and logs no error (tested 2026-12-13), so #105's builds
     and their Platoon twins stay inert until AI Bugfixes or a Bug Faction release
     supplies the templates.
@@ -393,7 +395,9 @@ factory and fabber builds, so these four twins are made by hand: each is Bugs' e
 the Platoon penchant's changes to the stock entry, the `Platoon` gate, the
 `PlanetHighestEnemyArmyThreat` cap (840, 2800, 5600, 11200), and `- SelfDestruct` in the
 pool test, and, like every Penchant-owned attack condition, no `unit_type_string0` on
-`CanAttackWithPoolUnitsLand`. Rebuild them by hand when Bugs' entries change.
+`CanAttackWithPoolUnitsLand`. No script checks them: `faction-twins.js --check` reads only
+factory and fabber files, and the lint skips platoon files. So after every Bugs re-sync,
+compare each twin with its shadow entry and rebuild it by hand if the entry changed.
 
 **Exiles** (`scripts/factions/exiles.js`, source the Community Mods zip) pairs by
 Exiles' own entry names (`Exiles - <stock name>`), with Queller-AI's `docs/factions.md`
