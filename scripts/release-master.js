@@ -301,7 +301,11 @@ function verifyMaster(commit, tmp) {
       ],
       { cwd: dir }
     );
-    runNode(["--test"], { cwd: dir });
+    // The worktree has no node_modules; the scene tests load lodash and knockout.
+    runNode(["--test"], {
+      cwd: dir,
+      env: { NODE_PATH: path.join(REPO, "node_modules") },
+    });
   } finally {
     // Can fail with "Permission denied" while another process holds the folder; the
     // temporary directory is deleted anyway and `git worktree prune` in main() tidies up.
