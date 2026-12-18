@@ -6,7 +6,7 @@
     "format:check": "prettier --check .",
     "format:write": "prettier --write .",
     "test": "node --test",
-    "test:coverage": "node --test --experimental-test-coverage --test-coverage-include=\"ui/**/*.js\" --test-coverage-lines=80",
+    "test:coverage": "node --test --experimental-test-coverage --test-coverage-include=\"ui/**/*.js\" --test-coverage-lines=80 --test-coverage-functions=80",
     "verify": "npm run lint:js && npm run format:check && npm run test:coverage"
   },
   "dependencies": {

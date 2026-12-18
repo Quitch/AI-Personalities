@@ -32,7 +32,7 @@ Two external trees matter when working here, neither part of this repo:
 
 ```bash
 npm ci                  # install pinned tooling (once / after deps change)
-npm run verify          # ESLint, Prettier check, and tests with an 80% line floor
+npm run verify          # ESLint, Prettier check, and tests with 80% line and function floors
 npm test                # tests only (test/)
 npm run format:write    # apply formatting
 ```
@@ -89,7 +89,9 @@ through `plain()` before `assert.deepEqual`. The test file holds a copy of stock
 `Absurd` and a cut-down stock personality table from the base game's
 `ui/main/game/new_game/js/ai.js`, so the tests cannot see a game update that changes
 them: re-copy `Absurd` when the base game changes it. `test/release.test.js` covers
-`scripts/lib/release.js`. The 80% line floor counts `ui/**/*.js` only.
+`scripts/lib/release.js`. The 80% line and function floors count `ui/**/*.js` only.
+Loading the script alone covers most lines, so the function floor is the one that
+fails when a test is dropped.
 
 Check in game as well when a change touches the lobby or the random picks: enable the
 mod, add AI players with `AIP Random` and `Random` on MLA, Legion, Bugs, and Exiles
