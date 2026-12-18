@@ -8,7 +8,7 @@ AI-Personalities (shipped as "Penchant AI", mod identifier
 `com.pa.quitch.qaipersonalities`) is a **server** mod for Planetary Annihilation:
 TITANS. It adds ~35 new AI personalities to Skirmish and Multiplayer, each a
 variation on the base game's `Absurd` personality. It ships as plain JS and JSON
-loaded by the game - there is no build step, only lint/format. A release minifies
+loaded by the game - there is no build step, only lint, format, and tests. A release minifies
 `pa/**/*.json` on `master` (see "Release flow").
 
 It deliberately does **not** affect Galactic War (`GW-AI-Overhaul` covers that), and
@@ -30,15 +30,15 @@ Two external trees matter when working here, neither part of this repo:
 
 ## Commands
 
-There are no npm scripts. Run the tools directly:
-
 ```bash
 npm ci                  # install pinned tooling (once / after deps change)
-npx eslint .            # ES5/Chrome 40 + correctness lint
-npx prettier --check .  # formatting
-npx prettier --write .  # apply formatting
-node --test             # unit tests for the release tooling (test/)
+npm run verify          # ESLint, Prettier check, and tests with 80% line and function floors
+npm test                # tests only (test/)
+npm run format:write    # apply formatting
 ```
+
+`verify` runs `lint:js` (ES5/Chrome 40 + correctness lint), `format:check`, and
+`test:coverage` (see Testing).
 
 The faction tooling under `scripts/` (dev-only, `export-ignore`) needs the faction's
 published server mod unpacked to a folder (`<source>`, holding its `pa/ai/` and
@@ -53,9 +53,11 @@ node scripts/pair-stock-entries.js legion <source> --media <media>  # report onl
 ```
 
 `--write` in place of `--check` regenerates the files. All of these are clean as of the
-current `develop`; treat any failure as something your change introduced. There is no CI in this repo (no `.github/`), so these are the only gates
-and they are manual. `sonar-project.properties` is read by SonarCloud automatic
-analysis; `sonar.projectVersion` is bumped at release along with `modinfo.json`.
+current `develop`; treat any failure as something your change introduced. CI does not
+run them; they are manual. `.github/workflows/ci.yml` runs `npm run verify` on pushes
+to `develop` and on pull requests.
+`sonar-project.properties` is read by SonarCloud automatic analysis, so it shows no
+coverage; `sonar.projectVersion` is bumped at release along with `modinfo.json`.
 
 ### Why `.prettierrc` says what it says
 
@@ -73,6 +75,27 @@ defaults:
 
 `.prettierignore` covers only `node_modules` and `package-lock.json`, so `pa/**` **is**
 formatted here - see Conventions. Only `master`'s copy adds `pa/**`.
+
+## Testing
+
+[scripts/lib/scene-loader.js](scripts/lib/scene-loader.js) runs `new_game.js`
+unchanged as the `new_game` scene does: each test gets its own global scope, so the
+`penchantAILoaded` guard behaves as in game, with lodash 3.9.3 and knockout 3.5.1 (the
+versions PA ships). `test/new_game.test.js` builds the lobby model from knockout
+observables as stock `new_game.js` does, so `aiPersonalityNames` is a computed that
+sees `valueHasMutated()`, and replaces `_.sample` with a spy that records each pool and
+picks its last entry. Objects the script builds belong to that scope's realm: pass them
+through `plain()` before `assert.deepEqual`. The test file holds a copy of stock
+`Absurd` and a cut-down stock personality table from the base game's
+`ui/main/game/new_game/js/ai.js`, so the tests cannot see a game update that changes
+them: re-copy `Absurd` when the base game changes it. `test/release.test.js` covers
+`scripts/lib/release.js`. The 80% line and function floors count `ui/**/*.js` only.
+Loading the script alone covers most lines, so the function floor is the one that
+fails when a test is dropped.
+
+Check in game as well when a change touches the lobby or the random picks: enable the
+mod, add AI players with `AIP Random` and `Random` on MLA, Legion, Bugs, and Exiles
+commanders, and start a skirmish.
 
 ## Architecture
 
@@ -599,6 +622,7 @@ To release:
    cherry-pick each to `develop`, or once its change is there another way, name it with
    `--drop-master-commits=<sha>[,<sha>]`. It then commits the new tree with
    `origin/master` and `develop` as parents, runs Prettier and `node --test` on it in a
-   temporary worktree, and moves local `master`. It pushes nothing.
+   temporary worktree (with this checkout's `node_modules` on `NODE_PATH`, as the tests
+   load lodash and knockout), and moves local `master`. It pushes nothing.
 3. Run `git push origin master`, then the `gh release create` command it prints (notes
    from the CHANGELOG section, with an Announcements discussion).
