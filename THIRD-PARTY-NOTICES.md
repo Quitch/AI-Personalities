@@ -97,7 +97,7 @@ Twins:
 
 [Bug Faction](https://github.com/Ferret-Master/Bug-Faction) by Ferret-Master. Copyright (c) 2021 Ferret-Master. Licensed under the MIT License, which these files keep.
 
-The source is Bug Faction 1.40. Three shadows also hold changes from Bug Faction pull requests that are not yet released: `pa/ai/factory_builds/bugs/factory_land_builds.json` (#86, #88, and #93), `pa/ai/fabber_builds/bugs/fabber_defense_builds.json` (#96), and `pa/ai/platoon_builds/bugs/platoon_land_builds.json` (#89 and #105).
+The source is Bug Faction 1.41.
 
 Shadows:
 
