@@ -353,29 +353,9 @@ Three facts the design rests on (tested 2026-12-04, labs 124743, local server):
   the config records the version (`version`). When the faction releases AI changes,
   re-run both `--check`s against the new release, then `--write` and review the diff.
   Until then the shadows hold the old release's AI for every personality, not only
-  Penchant ones. Two exceptions carry unreleased faction PRs (user rulings, 2026-12-05,
-  2026-12-08, 2026-12-10, and 2026-12-13):
-  - Bugs' `factory_land_builds.json` also has Ferret-Master/Bug-Faction#86 (`f7bc3ee`),
-    #88 (`0fa26dd`), and #93 (`2aa720e`), so the source is the 1.40 zip with that file as
-    the three PRs leave it (they change different entries). #88 makes the Stealth Ripper
-    token test stop counting the Boomer Mine token, and #93 builds Belchers where land
-    units cannot reach the enemy. Against the zip alone, `--check` reports that file,
-    `penchants/bugs/penchant_ai.json`, and the All-terrain, Assault, Heavy, Infernodier,
-    Raider, and Sniper twins. Bugs' `fabber_defense_builds.json` also has #96
-    (`d2019e7`), so the `Bugs - Lilu Nest` cap no longer counts the Hydra research
-    structure. No twin copies that cap, so against the zip alone `--check` also reports
-    that shadow, and no twin. Bugs' `platoon_land_builds.json` also has #89 (`6db03fc`)
-    and #105 (`2832251`), which change different entries: #89 makes the Bugs scout
-    platoons take only Bugs units, and #105 adds `Bugs - Land Attack Platoon Small` to
-    `Max`, whose `Bugs_Land_Attack_*` templates cap the Close squad, which takes the
-    `Heavy` units, by count. Against the zip alone, `faction-shadows.js` stops instead,
-    because the gate map names four entries the zip lacks: a re-sync from a release
-    without #105 must first take those keys out of `scripts/factions/bugs.js`. The
-    templates are in Bug Faction's `bugs.json`, which this mod does not ship, so with the
-    1.40 zip alone they do not exist. A build that names a missing template never passes
-    `CanAttackWithPoolUnitsLand` and logs no error (tested 2026-12-13), so #105's builds
-    and their Platoon twins stay inert until AI Bugfixes or a Bug Faction release
-    supplies the templates.
+  Penchant ones. One exception carries unreleased faction PRs. The user rulings that
+  allow it (2026-12-05, 2026-12-08, 2026-12-10, and 2026-12-13) also covered six Bug
+  Faction PRs, which Bug Faction 1.41 shipped:
   - Exiles' source is the 0.8.5.4 zip with the five files NikolaMX/Exiles-Faction#37
     (`f0f3e72`) and #39 (`ed612cf`) change as the two leave them. #39 changes
     `factory_land_builds.json`, where its entries test for a land route by how their unit
@@ -387,7 +367,7 @@ Three facts the design rests on (tested 2026-12-04, labs 124743, local server):
     those three files, `penchants/exiles/penchant_ai.json`, and the All-terrain, Assault,
     Boomer, Heavy, Raider, and Tactical twins.
 
-  Before the next re-sync of either faction, check its PRs: a `--write` from a release
+  Before the next Exiles re-sync, check its PRs: a `--write` from a release
   without one removes its change, and a changed PR needs the released version. Then drop
   the exception here, in the faction's config, in its `version`, and in
   `THIRD-PARTY-NOTICES.md`.
