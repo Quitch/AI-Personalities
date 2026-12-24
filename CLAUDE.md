@@ -8,7 +8,7 @@ AI-Personalities (shipped as "Penchant AI", mod identifier
 `com.pa.quitch.qaipersonalities`) is a **server** mod for Planetary Annihilation:
 TITANS. It adds ~35 new AI personalities to Skirmish and Multiplayer, each a
 variation on the base game's `Absurd` personality. It ships as plain JS and JSON
-loaded by the game - there is no build step, only lint/format. A release minifies
+loaded by the game - there is no build step, only lint, format, and tests. A release minifies
 `pa/**/*.json` on `master` (see "Release flow").
 
 It deliberately does **not** affect Galactic War (`GW-AI-Overhaul` covers that), and
@@ -30,15 +30,15 @@ Two external trees matter when working here, neither part of this repo:
 
 ## Commands
 
-There are no npm scripts. Run the tools directly:
-
 ```bash
 npm ci                  # install pinned tooling (once / after deps change)
-npx eslint .            # ES5/Chrome 40 + correctness lint
-npx prettier --check .  # formatting
-npx prettier --write .  # apply formatting
-node --test             # unit tests for the release tooling (test/)
+npm run verify          # ESLint, Prettier check, and tests with 80% line and function floors
+npm test                # tests only (test/)
+npm run format:write    # apply formatting
 ```
+
+`verify` runs `lint:js` (ES5/Chrome 40 + correctness lint), `format:check`, and
+`test:coverage` (see Testing).
 
 The faction tooling under `scripts/` (dev-only, `export-ignore`) needs the faction's
 published server mod unpacked to a folder (`<source>`, holding its `pa/ai/` and
@@ -53,9 +53,11 @@ node scripts/pair-stock-entries.js legion <source> --media <media>  # report onl
 ```
 
 `--write` in place of `--check` regenerates the files. All of these are clean as of the
-current `develop`; treat any failure as something your change introduced. There is no CI in this repo (no `.github/`), so these are the only gates
-and they are manual. `sonar-project.properties` is read by SonarCloud automatic
-analysis; `sonar.projectVersion` is bumped at release along with `modinfo.json`.
+current `develop`; treat any failure as something your change introduced. CI does not
+run them; they are manual. `.github/workflows/ci.yml` runs `npm run verify` on pushes
+to `develop` and on pull requests.
+`sonar-project.properties` is read by SonarCloud automatic analysis, so it shows no
+coverage; `sonar.projectVersion` is bumped at release along with `modinfo.json`.
 
 ### Why `.prettierrc` says what it says
 
@@ -73,6 +75,27 @@ defaults:
 
 `.prettierignore` covers only `node_modules` and `package-lock.json`, so `pa/**` **is**
 formatted here - see Conventions. Only `master`'s copy adds `pa/**`.
+
+## Testing
+
+[scripts/lib/scene-loader.js](scripts/lib/scene-loader.js) runs `new_game.js`
+unchanged as the `new_game` scene does: each test gets its own global scope, so the
+`penchantAILoaded` guard behaves as in game, with lodash 3.9.3 and knockout 3.5.1 (the
+versions PA ships). `test/new_game.test.js` builds the lobby model from knockout
+observables as stock `new_game.js` does, so `aiPersonalityNames` is a computed that
+sees `valueHasMutated()`, and replaces `_.sample` with a spy that records each pool and
+picks its last entry. Objects the script builds belong to that scope's realm: pass them
+through `plain()` before `assert.deepEqual`. The test file holds a copy of stock
+`Absurd` and a cut-down stock personality table from the base game's
+`ui/main/game/new_game/js/ai.js`, so the tests cannot see a game update that changes
+them: re-copy `Absurd` when the base game changes it. `test/release.test.js` covers
+`scripts/lib/release.js`. The 80% line and function floors count `ui/**/*.js` only.
+Loading the script alone covers most lines, so the function floor is the one that
+fails when a test is dropped.
+
+Check in game as well when a change touches the lobby or the random picks: enable the
+mod, add AI players with `AIP Random` and `Random` on MLA, Legion, Bugs, and Exiles
+commanders, and start a skirmish.
 
 ## Architecture
 
@@ -260,7 +283,10 @@ Locust rows that the four Penchant-owned `_Transfer` templates add require it to
 dev team's reading, a teleport platoon drops a unit that cannot teleport, and that unit
 never returns to the pool (#63). The `CanAttackWithPoolUnits*` tests in the `penchants/`
 platoon builds carry no `unit_type_string0`, unlike the base entries they mirror: the
-engine takes the pool units from the template and does not read that key (#63). Fortress
+engine takes the pool units from the template and does not read that key (#63). The four
+Penchant-owned transfer builds also test `OtherPlanetCanReceiveLandUnitAssistance`, which
+the stock entries lack (PA issue #2401), so they wait until a planet that asks for land
+units has a teleporter (#106). Fortress
 has no wall build: `Fortress - Wall` had priority 0, which the engine never selects, and
 was deleted (#63).
 `modinfo.json`'s `build` field records the PA build the mod was last verified against.
@@ -330,29 +356,9 @@ Three facts the design rests on (tested 2026-12-04, labs 124743, local server):
   the config records the version (`version`). When the faction releases AI changes,
   re-run both `--check`s against the new release, then `--write` and review the diff.
   Until then the shadows hold the old release's AI for every personality, not only
-  Penchant ones. Two exceptions carry unreleased faction PRs (user rulings, 2026-12-05,
-  2026-12-08, 2026-12-10, and 2026-12-13):
-  - Bugs' `factory_land_builds.json` also has Ferret-Master/Bug-Faction#86 (`f7bc3ee`),
-    #88 (`0fa26dd`), and #93 (`2aa720e`), so the source is the 1.40 zip with that file as
-    the three PRs leave it (they change different entries). #88 makes the Stealth Ripper
-    token test stop counting the Boomer Mine token, and #93 builds Belchers where land
-    units cannot reach the enemy. Against the zip alone, `--check` reports that file,
-    `penchants/bugs/penchant_ai.json`, and the All-terrain, Assault, Heavy, Infernodier,
-    Raider, and Sniper twins. Bugs' `fabber_defense_builds.json` also has #96
-    (`d2019e7`), so the `Bugs - Lilu Nest` cap no longer counts the Hydra research
-    structure. No twin copies that cap, so against the zip alone `--check` also reports
-    that shadow, and no twin. Bugs' `platoon_land_builds.json` also has #89 (`6db03fc`)
-    and #105 (`2832251`), which change different entries: #89 makes the Bugs scout
-    platoons take only Bugs units, and #105 adds `Bugs - Land Attack Platoon Small` to
-    `Max`, whose `Bugs_Land_Attack_*` templates cap the Close squad, which takes the
-    `Heavy` units, by count. Against the zip alone, `faction-shadows.js` stops instead,
-    because the gate map names four entries the zip lacks: a re-sync from a release
-    without #105 must first take those keys out of `scripts/factions/bugs.js`. The
-    templates are in Bug Faction's `bugs.json`, which this mod does not ship, so with the
-    1.40 zip alone they do not exist. A build that names a missing template never passes
-    `CanAttackWithPoolUnitsLand` and logs no error (tested 2026-12-13), so #105's builds
-    and their Platoon twins stay inert until AI Bugfixes or a Bug Faction release
-    supplies the templates.
+  Penchant ones. One exception carries unreleased faction PRs. The user rulings that
+  allow it (2026-12-05, 2026-12-08, 2026-12-10, and 2026-12-13) also covered six Bug
+  Faction PRs, which Bug Faction 1.41 shipped:
   - Exiles' source is the 0.8.5.4 zip with the five files NikolaMX/Exiles-Faction#37
     (`f0f3e72`) and #39 (`ed612cf`) change as the two leave them. #39 changes
     `factory_land_builds.json`, where its entries test for a land route by how their unit
@@ -364,9 +370,10 @@ Three facts the design rests on (tested 2026-12-04, labs 124743, local server):
     those three files, `penchants/exiles/penchant_ai.json`, and the All-terrain, Assault,
     Boomer, Heavy, Raider, and Tactical twins.
 
-  Before the next re-sync of either faction, check its PRs: a `--write` from a release
+  Before the next Exiles re-sync, check its PRs: a `--write` from a release
   without one removes its change, and a changed PR needs the released version. Then drop
-  the exception here, in the faction's config, and in its `version`.
+  the exception here, in the faction's config, in its `version`, and in
+  `THIRD-PARTY-NOTICES.md`.
 
 **Bugs** (`scripts/factions/bugs.js`, source the Community Mods zip) differs from Legion
 in four ways:
@@ -481,7 +488,7 @@ differed only by this mod's gates and by GWO's own AI fixes, which GWO applies t
 base copies and this mod does not take. The drift has run both ways.
 GWO's Penchant fixes #542-#544 came back here as #37, #33 and #35, its fixes #771-#773
 as #63, its #758 as #61, and its #835 as #86. GWO tracks the fixes
-made here as #705 (#36), #706 (#33), #707 (#38), #708 (#42), #711 (#39), #724 (#52), #725 (#53), #726 (#56), #790 (#64), #817 (#77) and #844 (#89). When
+made here as #705 (#36), #706 (#33), #707 (#38), #708 (#42), #711 (#39), #724 (#52), #725 (#53), #726 (#56), #790 (#64), #817 (#77), #844 (#89), and #945 (#106). When
 changing a penchant file that is not a faction file, diff the GWO counterpart and port the change deliberately in
 whichever direction is correct, and before filing a Penchant bug, check whether GWO
 already fixed it. Expect to find pre-existing
@@ -542,6 +549,11 @@ identical; leave it in place.
   Prettier-ignored. Keep it that way; do not import GWO's minification convention.
   Only `master` holds minified data, and only `scripts/release-master.js` writes it.
 - Changes should touch only what the request needs - no drive-by reformatting.
+- The mod's own work is MIT. `THIRD-PARTY-NOTICES.md`, which ships, lists every file
+  that holds base-game, Legion, Bug Faction, or Exiles content, with the source's
+  version, unreleased PRs, copyright line, and licence. Change it in the same commit as
+  a shadow, twin, or penchant file is added, removed, or renamed, a faction is re-synced,
+  or a source changes its licence.
 - `.gitattributes` `export-ignore` entries keep development files (including this one)
   out of the release ZIP, which is produced by `git archive`. Add new dev-only files
   there.
@@ -593,6 +605,7 @@ To release:
    cherry-pick each to `develop`, or once its change is there another way, name it with
    `--drop-master-commits=<sha>[,<sha>]`. It then commits the new tree with
    `origin/master` and `develop` as parents, runs Prettier and `node --test` on it in a
-   temporary worktree, and moves local `master`. It pushes nothing.
+   temporary worktree (with this checkout's `node_modules` on `NODE_PATH`, as the tests
+   load lodash and knockout), and moves local `master`. It pushes nothing.
 3. Run `git push origin master`, then the `gh release create` command it prints (notes
    from the CHANGELOG section, with an Announcements discussion).
