@@ -283,7 +283,10 @@ Locust rows that the four Penchant-owned `_Transfer` templates add require it to
 dev team's reading, a teleport platoon drops a unit that cannot teleport, and that unit
 never returns to the pool (#63). The `CanAttackWithPoolUnits*` tests in the `penchants/`
 platoon builds carry no `unit_type_string0`, unlike the base entries they mirror: the
-engine takes the pool units from the template and does not read that key (#63). Fortress
+engine takes the pool units from the template and does not read that key (#63). The four
+Penchant-owned transfer builds also test `OtherPlanetCanReceiveLandUnitAssistance`, which
+the stock entries lack (PA issue #2401), so they wait until a planet that asks for land
+units has a teleporter (#106). Fortress
 has no wall build: `Fortress - Wall` had priority 0, which the engine never selects, and
 was deleted (#63).
 `modinfo.json`'s `build` field records the PA build the mod was last verified against.
@@ -485,7 +488,7 @@ differed only by this mod's gates and by GWO's own AI fixes, which GWO applies t
 base copies and this mod does not take. The drift has run both ways.
 GWO's Penchant fixes #542-#544 came back here as #37, #33 and #35, its fixes #771-#773
 as #63, its #758 as #61, and its #835 as #86. GWO tracks the fixes
-made here as #705 (#36), #706 (#33), #707 (#38), #708 (#42), #711 (#39), #724 (#52), #725 (#53), #726 (#56), #790 (#64), #817 (#77) and #844 (#89). When
+made here as #705 (#36), #706 (#33), #707 (#38), #708 (#42), #711 (#39), #724 (#52), #725 (#53), #726 (#56), #790 (#64), #817 (#77), #844 (#89), and #945 (#106). When
 changing a penchant file that is not a faction file, diff the GWO counterpart and port the change deliberately in
 whichever direction is correct, and before filing a Penchant bug, check whether GWO
 already fixed it. Expect to find pre-existing
