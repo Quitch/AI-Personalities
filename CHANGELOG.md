@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## Unreleased
+
+- Requires Mod Changelogs, which Community Mods installs with this mod
+
 ## v3.7.2 - 2026-12-24
 
 - AIP personalities send land units to another planet only once a planet that needs them has a teleporter

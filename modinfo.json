@@ -26,5 +26,6 @@
   },
   "priority": 90,
   "titansOnly": true,
-  "github": "https://github.com/Quitch/AI-Personalities"
+  "github": "https://github.com/Quitch/AI-Personalities",
+  "dependencies": ["com.pa.quitch.mod-changelogs"]
 }
