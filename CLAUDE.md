@@ -142,7 +142,8 @@ A personality diff has exactly two levers:
   equal its complete shares, except where its entry sets its own. By user ruling
   (2026-12-31), Amphibious has 0 for air and Tactical has 0 for air and naval, while
   Foundation, Legonis Machina, Revenants, and Synchronous keep `Absurd`'s opening mix
-  too, because they track the Galactic War bosses, whose opening follows the difficulty.
+  too, because they track the Galactic War bosses, which are meant to open by the war's
+  difficulty.
 - **`personality_tags`** - the bridge to the build data under `pa/ai/`. Overriding this
   field _replaces_ Absurd's `["Default", "PreventsWaste"]` outright, so a tag list must
   restate any it needs. Only `PreventsWaste` matters: the base fabber air, land and naval
