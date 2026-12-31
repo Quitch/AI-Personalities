@@ -374,14 +374,21 @@ function penchantAI() {
       return " (" + supported.join(", ") + ")";
     };
 
-    var firstFactoryMix = function (personality, complete) {
+    var galacticWarBosses = [
+      "aipFoundation",
+      "aipLegonisMachina",
+      "aipRevenants",
+      "aipSynchronous",
+    ];
+
+    var firstFactoryMix = function (name, personality, complete) {
       var ownShares = _.pick(personality, [
         "percent_vehicle",
         "percent_bot",
         "percent_air",
         "percent_naval",
       ]);
-      if (_.isEmpty(ownShares)) {
+      if (_.isEmpty(ownShares) || _.includes(galacticWarBosses, name)) {
         return {};
       }
       return {
@@ -399,7 +406,11 @@ function penchantAI() {
           _.clone(model.aiPersonalities().Absurd),
           personality
         );
-        _.assign(result, firstFactoryMix(personality, result), personality);
+        _.assign(
+          result,
+          firstFactoryMix(name, personality, result),
+          personality
+        );
         result.name = name;
         result.display_name = result.display_name + factionSuffix(name);
         result.personality_tags = result.personality_tags.concat("PenchantAI");

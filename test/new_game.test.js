@@ -242,13 +242,9 @@ describe("the first factory's mix", () => {
     aipAir: [0, 0, 1, 0],
     aipAmphibious: [0.2, 0.2, 0, 0.45],
     aipBot: [0, 1, 0, 0],
-    aipFoundation: [0.025, 0.025, 0.55, 0.35],
     aipLand: [0.5, 0.5, 0, 0],
-    aipLegonisMachina: [0.2, 0.2, 0.35, 0.2],
     aipNaval: [0, 0, 0.25, 0.75],
     aipOrbital: [0.025, 0.025, 0, 0],
-    aipRevenants: [0.075, 0.075, 0.15, 0.1],
-    aipSynchronous: [0.15, 0.15, 0.3, 0.05],
     aipTactical: [0.25, 0.45, 0, 0],
     aipTank: [1, 0, 0, 0],
   };
