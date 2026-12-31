@@ -42,6 +42,7 @@ function penchantAI() {
         percent_air: 0.1,
         percent_naval: 0.45,
         percent_orbital: 0.05,
+        percent_open_air: 0,
       },
       aipArtillery: {
         display_name: "!LOC:AIP Artillery",
@@ -315,6 +316,8 @@ function penchantAI() {
         display_name: "!LOC:AIP Tactical",
         percent_vehicle: 0.25,
         percent_bot: 0.45,
+        percent_open_air: 0,
+        percent_open_naval: 0,
         personality_tags: [
           "PreventsWaste",
           "Tactical",
@@ -371,11 +374,41 @@ function penchantAI() {
       return " (" + supported.join(", ") + ")";
     };
 
+    var galacticWarBosses = [
+      "aipFoundation",
+      "aipLegonisMachina",
+      "aipRevenants",
+      "aipSynchronous",
+    ];
+
+    var firstFactoryMix = function (name, personality, complete) {
+      var ownShares = _.pick(personality, [
+        "percent_vehicle",
+        "percent_bot",
+        "percent_air",
+        "percent_naval",
+      ]);
+      if (_.isEmpty(ownShares) || _.includes(galacticWarBosses, name)) {
+        return {};
+      }
+      return {
+        percent_open_vehicle: complete.percent_vehicle,
+        percent_open_bot: complete.percent_bot,
+        percent_open_air: complete.percent_air,
+        percent_open_naval: complete.percent_naval,
+      };
+    };
+
     var aipCompletePersonalities = _.mapValues(
       aipPersonalities,
       function (personality, name) {
         var result = _.assign(
           _.clone(model.aiPersonalities().Absurd),
+          personality
+        );
+        _.assign(
+          result,
+          firstFactoryMix(name, personality, result),
           personality
         );
         result.name = name;
