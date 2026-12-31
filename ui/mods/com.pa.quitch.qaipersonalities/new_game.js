@@ -22,7 +22,6 @@ function penchantAI() {
         percent_air: 1,
         percent_naval: 0,
         percent_orbital: 0,
-        percent_open_air: 1,
       },
       aipAllTerrain: {
         display_name: "!LOC:AIP All-terrain",
@@ -43,7 +42,7 @@ function penchantAI() {
         percent_air: 0.1,
         percent_naval: 0.45,
         percent_orbital: 0.05,
-        percent_open_naval: 0.45,
+        percent_open_air: 0,
       },
       aipArtillery: {
         display_name: "!LOC:AIP Artillery",
@@ -148,7 +147,6 @@ function penchantAI() {
         percent_orbital: 0.05,
         percent_air: 0.55,
         percent_naval: 0.35,
-        percent_open_naval: 0.35,
         metal_drain_check: 0.75,
         energy_drain_check: 0.85,
         metal_demand_check: 0.75,
@@ -221,8 +219,6 @@ function penchantAI() {
         percent_air: 0.25,
         percent_naval: 0.75,
         percent_orbital: 0,
-        percent_open_air: 0.25,
-        percent_open_naval: 0.75,
       },
       aipNuker: {
         display_name: "!LOC:AIP Nuker",
@@ -320,6 +316,8 @@ function penchantAI() {
         display_name: "!LOC:AIP Tactical",
         percent_vehicle: 0.25,
         percent_bot: 0.45,
+        percent_open_air: 0,
+        percent_open_naval: 0,
         personality_tags: [
           "PreventsWaste",
           "Tactical",
@@ -389,8 +387,8 @@ function penchantAI() {
       return {
         percent_open_vehicle: complete.percent_vehicle,
         percent_open_bot: complete.percent_bot,
-        percent_open_air: 0,
-        percent_open_naval: 0,
+        percent_open_air: complete.percent_air,
+        percent_open_naval: complete.percent_naval,
       };
     };
 
