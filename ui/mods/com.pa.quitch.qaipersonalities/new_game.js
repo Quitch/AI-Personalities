@@ -22,6 +22,7 @@ function penchantAI() {
         percent_air: 1,
         percent_naval: 0,
         percent_orbital: 0,
+        percent_open_air: 1,
       },
       aipAllTerrain: {
         display_name: "!LOC:AIP All-terrain",
@@ -218,6 +219,7 @@ function penchantAI() {
         percent_air: 0.25,
         percent_naval: 0.75,
         percent_orbital: 0,
+        percent_open_air: 0.25,
       },
       aipNuker: {
         display_name: "!LOC:AIP Nuker",
@@ -371,20 +373,22 @@ function penchantAI() {
       return " (" + supported.join(", ") + ")";
     };
 
-    var firstFactoryTypes = ["vehicle", "bot", "air", "naval"];
-
     var firstFactoryMix = function (personality, complete) {
-      var hasOwnMix = _.some(firstFactoryTypes, function (type) {
-        return _.has(personality, "percent_" + type);
-      });
-      if (!hasOwnMix) {
+      var ownShares = _.pick(personality, [
+        "percent_vehicle",
+        "percent_bot",
+        "percent_air",
+        "percent_naval",
+      ]);
+      if (_.isEmpty(ownShares)) {
         return {};
       }
-      return _.zipObject(
-        _.map(firstFactoryTypes, function (type) {
-          return ["percent_open_" + type, complete["percent_" + type]];
-        })
-      );
+      return {
+        percent_open_vehicle: complete.percent_vehicle,
+        percent_open_bot: complete.percent_bot,
+        percent_open_air: 0,
+        percent_open_naval: complete.percent_naval,
+      };
     };
 
     var aipCompletePersonalities = _.mapValues(
@@ -394,7 +398,7 @@ function penchantAI() {
           _.clone(model.aiPersonalities().Absurd),
           personality
         );
-        _.assign(result, firstFactoryMix(personality, result));
+        _.assign(result, firstFactoryMix(personality, result), personality);
         result.name = name;
         result.display_name = result.display_name + factionSuffix(name);
         result.personality_tags = result.personality_tags.concat("PenchantAI");

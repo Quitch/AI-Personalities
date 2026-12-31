@@ -240,16 +240,16 @@ describe("Penchant personalities", () => {
 describe("the first factory's mix", () => {
   const OWN_MIX = {
     aipAir: [0, 0, 1, 0],
-    aipAmphibious: [0.2, 0.2, 0.1, 0.45],
+    aipAmphibious: [0.2, 0.2, 0, 0.45],
     aipBot: [0, 1, 0, 0],
-    aipFoundation: [0.025, 0.025, 0.55, 0.35],
+    aipFoundation: [0.025, 0.025, 0, 0.35],
     aipLand: [0.5, 0.5, 0, 0],
-    aipLegonisMachina: [0.2, 0.2, 0.35, 0.2],
+    aipLegonisMachina: [0.2, 0.2, 0, 0.2],
     aipNaval: [0, 0, 0.25, 0.75],
     aipOrbital: [0.025, 0.025, 0, 0],
-    aipRevenants: [0.075, 0.075, 0.15, 0.1],
-    aipSynchronous: [0.15, 0.15, 0.3, 0.05],
-    aipTactical: [0.25, 0.45, 0.2, 0.05],
+    aipRevenants: [0.075, 0.075, 0, 0.1],
+    aipSynchronous: [0.15, 0.15, 0, 0.05],
+    aipTactical: [0.25, 0.45, 0, 0.05],
     aipTank: [1, 0, 0, 0],
   };
   const absurdMixes = [
@@ -274,7 +274,7 @@ describe("the first factory's mix", () => {
 
   for (const [description, absurdMix] of absurdMixes) {
     it(
-      "is a personality's own army mix, or else Absurd's, when Absurd has " +
+      "is a personality's own, or else Absurd's, when Absurd has " +
         description,
       () => {
         const table = stockPersonalities();
