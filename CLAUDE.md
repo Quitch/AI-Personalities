@@ -138,9 +138,10 @@ A personality diff has exactly two levers:
   A personality that sets any of its vehicle, bot, air, or naval shares also gets
   `percent_open_vehicle` / `_bot` / `_air` / `_naval`, the mix the game reads until the
   AI has its first factory (`firstFactoryMix`). Without them it would take any opening
-  mix the base game gives `Absurd`. The other personalities keep `Absurd`'s. The values
-  equal its complete shares, but air is 0: only Air and Naval open with air (user
-  ruling, 2026-12-31), so their entries set `percent_open_air` themselves.
+  mix the base game gives `Absurd`. The other personalities keep `Absurd`'s. Vehicle and
+  bot equal its complete shares, and air and naval are 0 unless its entry sets them. By
+  user ruling (2026-12-31), only Air and Naval open with air, and only Amphibious,
+  Foundation, and Naval open with naval.
 - **`personality_tags`** - the bridge to the build data under `pa/ai/`. Overriding this
   field _replaces_ Absurd's `["Default", "PreventsWaste"]` outright, so a tag list must
   restate any it needs. Only `PreventsWaste` matters: the base fabber air, land and naval
