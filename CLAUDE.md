@@ -135,6 +135,11 @@ A personality diff has exactly two levers:
   `basic_to_advanced_factory_ratio`, `factory_alone_on_planet_mod`,
   `fabber_alone_on_planet_mod`. The full field set is whatever `Absurd` defines in the
   base game's `ai.js` - look there, not here, for the authoritative list.
+  A personality that sets any of its vehicle, bot, air, or naval shares also gets
+  `percent_open_vehicle` / `_bot` / `_air` / `_naval`, the mix the game reads until the
+  AI has its first factory, equal to its complete shares (`firstFactoryMix`). Without
+  them it would take any opening mix the base game gives `Absurd`. The other
+  personalities keep `Absurd`'s.
 - **`personality_tags`** - the bridge to the build data under `pa/ai/`. Overriding this
   field _replaces_ Absurd's `["Default", "PreventsWaste"]` outright, so a tag list must
   restate any it needs. Only `PreventsWaste` matters: the base fabber air, land and naval

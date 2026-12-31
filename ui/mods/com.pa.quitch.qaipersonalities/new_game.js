@@ -371,6 +371,22 @@ function penchantAI() {
       return " (" + supported.join(", ") + ")";
     };
 
+    var firstFactoryTypes = ["vehicle", "bot", "air", "naval"];
+
+    var firstFactoryMix = function (personality, complete) {
+      var hasOwnMix = _.some(firstFactoryTypes, function (type) {
+        return _.has(personality, "percent_" + type);
+      });
+      if (!hasOwnMix) {
+        return {};
+      }
+      return _.zipObject(
+        _.map(firstFactoryTypes, function (type) {
+          return ["percent_open_" + type, complete["percent_" + type]];
+        })
+      );
+    };
+
     var aipCompletePersonalities = _.mapValues(
       aipPersonalities,
       function (personality, name) {
@@ -378,6 +394,7 @@ function penchantAI() {
           _.clone(model.aiPersonalities().Absurd),
           personality
         );
+        _.assign(result, firstFactoryMix(personality, result));
         result.name = name;
         result.display_name = result.display_name + factionSuffix(name);
         result.personality_tags = result.personality_tags.concat("PenchantAI");

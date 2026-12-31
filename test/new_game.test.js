@@ -237,6 +237,69 @@ describe("Penchant personalities", () => {
   });
 });
 
+describe("the first factory's mix", () => {
+  const OWN_MIX = {
+    aipAir: [0, 0, 1, 0],
+    aipAmphibious: [0.2, 0.2, 0.1, 0.45],
+    aipBot: [0, 1, 0, 0],
+    aipFoundation: [0.025, 0.025, 0.55, 0.35],
+    aipLand: [0.5, 0.5, 0, 0],
+    aipLegonisMachina: [0.2, 0.2, 0.35, 0.2],
+    aipNaval: [0, 0, 0.25, 0.75],
+    aipOrbital: [0.025, 0.025, 0, 0],
+    aipRevenants: [0.075, 0.075, 0.15, 0.1],
+    aipSynchronous: [0.15, 0.15, 0.3, 0.05],
+    aipTactical: [0.25, 0.45, 0.2, 0.05],
+    aipTank: [1, 0, 0, 0],
+  };
+  const absurdMixes = [
+    ["no mix", {}],
+    ["a land mix", { percent_open_vehicle: 0.45, percent_open_bot: 0.25 }],
+    [
+      "a full mix",
+      {
+        percent_open_vehicle: 0.45,
+        percent_open_bot: 0.25,
+        percent_open_air: 0,
+        percent_open_naval: 0,
+      },
+    ],
+  ];
+  const openingValues = (personality) =>
+    Object.fromEntries(
+      Object.entries(personality).filter(([field]) =>
+        field.startsWith("percent_open_")
+      )
+    );
+
+  for (const [description, absurdMix] of absurdMixes) {
+    it(
+      "is a personality's own army mix, or else Absurd's, when Absurd has " +
+        description,
+      () => {
+        const table = stockPersonalities();
+        table.Absurd = { ...table.Absurd, ...absurdMix };
+        const { model } = load({ personalities: table });
+        const after = plain(model.aiPersonalities());
+
+        for (const key of PENCHANT_KEYS) {
+          const own = OWN_MIX[key];
+          const expected = own
+            ? {
+                percent_open_vehicle: own[0],
+                percent_open_bot: own[1],
+                percent_open_air: own[2],
+                percent_open_naval: own[3],
+              }
+            : absurdMix;
+          assert.deepEqual(openingValues(after[key]), expected, key);
+        }
+        assert.deepEqual(after.Absurd, table.Absurd);
+      }
+    );
+  }
+});
+
 describe("every Penchant personality", () => {
   const all = () => {
     const table = plain(load().model.aiPersonalities());
