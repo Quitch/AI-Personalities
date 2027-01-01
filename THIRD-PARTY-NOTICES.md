@@ -60,6 +60,8 @@ Penchant files:
 - `pa/ai/platoon_templates/penchants/no_percentage.json`
 - `pa/ai/platoon_templates/penchants/penchant_ai.json`
 
+Test files, which are not in the release ZIP. `test/new_game.test.js` holds a copy of the base game's `Absurd` personality (`ui/main/game/new_game/js/ai.js:244-281`) and a cut-down copy of its personality table (`ai.js:599-607`).
+
 ## Legion Expansion
 
 These files of [Penchant AI](https://github.com/Quitch/AI-Personalities) are derivatives of [Legion Expansion](https://github.com/Legion-Expansion/Legion-Expansion/) 1.34.4 by nicb1, Crembels, KillerKiwiJuice, Anonemous2, mgmetal13, zx0, Luther, Alpha2546, PRoeleert, wondible, mikeyh, Quitch, Stuart98, dom314, CptConundrum, Elodea, AndreasG, Clopse, Graushwein, N30N, Qzipco, WPMarshall, xankar, used under the [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-nc-sa/4.0/). They are licensed under the same licence by Quitch.
@@ -95,7 +97,7 @@ Twins:
 
 [Bug Faction](https://github.com/Ferret-Master/Bug-Faction) by Ferret-Master. Copyright (c) 2021 Ferret-Master. Licensed under the MIT License, which these files keep.
 
-The source is Bug Faction 1.40. Three shadows also hold changes from Bug Faction pull requests that are not yet released: `pa/ai/factory_builds/bugs/factory_land_builds.json` (#86, #88, and #93), `pa/ai/fabber_builds/bugs/fabber_defense_builds.json` (#96), and `pa/ai/platoon_builds/bugs/platoon_land_builds.json` (#89 and #105).
+The source is Bug Faction 1.41.
 
 Shadows:
 

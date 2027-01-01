@@ -1,0 +1,33 @@
+version: 2
+updates:
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    cooldown:
+      default-days: 7
+      semver-major-days: 30
+    groups:
+      dev-dependencies:
+        patterns:
+          - "*"
+    ignore:
+      # lodash 3.9.3 and knockout 3.5.1 are pinned to the versions the base game
+      # ships and loads at runtime. Only the Node test harness
+      # (scripts/lib/scene-loader.js) uses them, to stand in for the game's `_` and
+      # `ko`. They are never shipped to players, so upstream advisories do not apply.
+      - dependency-name: "lodash"
+      - dependency-name: "knockout"
+      # eslint, @eslint/js and eslint-plugin-es-x are held on 9.x: eslint-plugin-lodash
+      # calls context.getSourceCode, which ESLint 10 removed, and es-x 10.x requires
+      # ESLint >= 10.6. A major bump of any of the three breaks lint.
+      - dependency-name: "eslint"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@eslint/js"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "eslint-plugin-es-x"
+        update-types: ["version-update:semver-major"]
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
