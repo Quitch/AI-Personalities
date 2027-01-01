@@ -536,8 +536,8 @@ identical; leave it in place.
 ## Conventions
 
 - Shipped game code runs in PA's CEF (Chromium 150), so it may use ES2026 and nothing
-  later. `eslint.config.mjs` enforces this for `ui/**` with `eslint-plugin-es-x`'s
-  `no-new-in-esnext` rules, and `ecmaVersion: 2026` makes newer syntax a parse error.
+  later. `eslint.config.mjs` enforces this for `ui/**` with `eslint-plugin-es-x`, and
+  `ecmaVersion: 2026` makes newer syntax a parse error.
   It also bans a top-level `let`, `const` or `class`: every script in a scene shares
   one global scope, so a name another script also declares is a SyntaxError that
   stops the script. `lodash` (`_`) and jQuery are available as globals in shipped
