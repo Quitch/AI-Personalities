@@ -3,6 +3,8 @@
 ## Unreleased
 
 - Requires Mod Changelogs, which Community Mods installs with this mod
+- In Simplified Chinese, AIP Rush is now AIP 快攻, so it no longer has the same name as AIP Raider
+- Requires Mod Translations, which Community Mods installs with this mod
 
 ## v3.7.2 - 2026-12-24
 

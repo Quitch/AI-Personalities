@@ -106,10 +106,11 @@ map of personality objects, and already establishes the exact pattern this mod u
 Queller's personalities there are `_.assign(_.clone(paAI.Absurd), personality)`, i.e.
 a sparse diff layered over `Absurd`.
 
-`ui/mods/com.pa.quitch.qaipersonalities/new_game.js` is the whole of this mod's code.
-It is injected into the `new_game` scene (`modinfo.json`'s `scenes` block) as a plain
-script - not AMD - guarded by a `penchantAILoaded` flag against double-injection, and
-wrapped in a try/catch that logs rather than throwing. It:
+`ui/mods/com.pa.quitch.qaipersonalities/new_game.js` is all of this mod's code except
+`translations.js` (see Localisation). It is injected into the `new_game` scene
+(`modinfo.json`'s `scenes` block) as a plain script - not AMD - guarded by a
+`penchantAILoaded` flag against double-injection, and wrapped in a try/catch that logs
+rather than throwing. It:
 
 1. Declares `aipPersonalities`, one sparse object per personality, each merged over a
    clone of `model.aiPersonalities().Absurd`, then assigned back into
@@ -476,9 +477,15 @@ sees the string, and `loc()` (`ui/main/shared/js/localization.js`) uses everythi
 after `!LOC:` as the key, so the runtime key is `AIP Boomer (MLA, Legion, Bugs)`, and it
 changes whenever a personality's support changes.
 Stock `new_game.js` binds and `loc()`s `display_name` itself, so the suffix cannot be
-kept out of the key. The mod ships no locale file; a translation must use the full key.
-PA merges every locale file into one flat bundle, so a key added in a locale collides
-globally.
+kept out of the key. A translation must use the full key. PA merges every locale file
+into one flat bundle, so a key added in a locale collides globally.
+
+The game's own `ui/main/_i18n/locales/<lang>/ai-personalities.json` translates most of the
+names. `translations/<lang>.json` in this mod's `ui/mods/` folder holds only the corrections
+to it, which `translations.js` registers with the Mod Translations mod. Keep the `AIP `
+prefix in each one. Remove an entry once the base game has the same fix. `zh-CN.json`
+renames Rush because the game gives Raider and Rush the same name.
+`test/translations.test.js` fails if a key is no longer a lobby name.
 
 ## Relationship to GW-AI-Overhaul
 
