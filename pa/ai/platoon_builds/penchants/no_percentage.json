@@ -25,7 +25,7 @@
           { "test_type": "CanProvideLandUnitAssistance", "boolean": true },
           {
             "test_type": "UnitPoolCount",
-            "unit_type_string0": "((Tank | Bot | Hover) & Mobile) - Fabber - AirDefense - OrbitalDefense - Construction - NukeDefense - Titan",
+            "unit_type_string0": "((Tank | Bot | Hover) & Mobile) - Fabber - AirDefense - OrbitalDefense - Construction - NukeDefense - Titan - RadarJammer",
             "compare0": ">=",
             "value0": 5
           }
@@ -58,7 +58,7 @@
           { "test_type": "CanProvideLandUnitAssistance", "boolean": true },
           {
             "test_type": "UnitPoolCount",
-            "unit_type_string0": "((Tank | Bot | Hover) & Mobile) - Fabber - AirDefense - OrbitalDefense - Construction - NukeDefense - Titan",
+            "unit_type_string0": "((Tank | Bot | Hover) & Mobile) - Fabber - AirDefense - OrbitalDefense - Construction - NukeDefense - Titan - RadarJammer",
             "compare0": ">=",
             "value0": 5
           }
@@ -81,7 +81,7 @@
           { "test_type": "EnemySurfacePresenceOnPlanet", "boolean": true },
           {
             "test_type": "UnitPoolCount",
-            "unit_type_string0": "((Tank | Bot) & Mobile) - Fabber - AirDefense - OrbitalDefense - Construction - Deconstruction - NukeDefense - SelfDestruct - Titan",
+            "unit_type_string0": "((Tank | Bot) & Mobile) - Fabber - AirDefense - OrbitalDefense - Construction - Deconstruction - NukeDefense - SelfDestruct - Titan - RadarJammer",
             "compare0": ">=",
             "value0": 1
           },
@@ -110,7 +110,7 @@
           { "test_type": "EnemySurfacePresenceOnPlanet", "boolean": true },
           {
             "test_type": "UnitPoolCount",
-            "unit_type_string0": "((Tank | Bot) & Mobile) - Fabber - AirDefense - OrbitalDefense - Construction - Deconstruction - NukeDefense - SelfDestruct - Titan",
+            "unit_type_string0": "((Tank | Bot) & Mobile) - Fabber - AirDefense - OrbitalDefense - Construction - Deconstruction - NukeDefense - SelfDestruct - Titan - RadarJammer",
             "compare0": ">=",
             "value0": 4
           },
@@ -139,7 +139,7 @@
           { "test_type": "EnemySurfacePresenceOnPlanet", "boolean": true },
           {
             "test_type": "UnitPoolCount",
-            "unit_type_string0": "((Tank | Bot) & Mobile) - Fabber - AirDefense - OrbitalDefense - Construction - Deconstruction - NukeDefense - SelfDestruct - Titan",
+            "unit_type_string0": "((Tank | Bot) & Mobile) - Fabber - AirDefense - OrbitalDefense - Construction - Deconstruction - NukeDefense - SelfDestruct - Titan - RadarJammer",
             "compare0": ">=",
             "value0": 10
           },
@@ -168,7 +168,7 @@
           { "test_type": "EnemySurfacePresenceOnPlanet", "boolean": true },
           {
             "test_type": "UnitPoolCount",
-            "unit_type_string0": "((Tank | Bot) & Mobile) - Fabber - AirDefense - OrbitalDefense - Construction - Deconstruction - NukeDefense - SelfDestruct - Titan",
+            "unit_type_string0": "((Tank | Bot) & Mobile) - Fabber - AirDefense - OrbitalDefense - Construction - Deconstruction - NukeDefense - SelfDestruct - Titan - RadarJammer",
             "compare0": ">=",
             "value0": 20
           },
@@ -197,7 +197,7 @@
           { "test_type": "EnemySurfacePresenceOnPlanet", "boolean": true },
           {
             "test_type": "UnitPoolCount",
-            "unit_type_string0": "((Tank | Bot) & Mobile) - Fabber - AirDefense - OrbitalDefense - Construction - Deconstruction - NukeDefense - SelfDestruct - Titan",
+            "unit_type_string0": "((Tank | Bot) & Mobile) - Fabber - AirDefense - OrbitalDefense - Construction - Deconstruction - NukeDefense - SelfDestruct - Titan - RadarJammer",
             "compare0": ">=",
             "value0": 40
           },

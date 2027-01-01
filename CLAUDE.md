@@ -278,6 +278,12 @@ template (NoPercentage, and the Penchant AI Transfer templates) also subtracts
 `NukeDefense`, unlike base, so a platoon takes at most the one Ward its Defense row
 allows (#52). The NoPercentage and Platoon land attack builds subtract `SelfDestruct`
 from their pool count, unlike base, because their templates take no Booms (#56). The
+Penchant-owned land templates leave radar jammers (`RadarJammer`: the Nyx and the Exiles
+Cape) out of their `Fast` and `General` rows and take them with the scouts in their
+`Defense` row, and the land, amphibious, and hover pool counts in `penchants/` subtract
+them, unlike base, because they have no weapon (GWO #964). Bugs' Platoon twins do not:
+Bugs have no jammer. The Platoon builds form base templates, which still take a jammer
+as a fighter, as do the stock raids and attacks. The
 four "Platoon - Heavy Bomber Attack Platoon" builds in `penchants/platoon_air.json` form
 `HeavyBomber_Attack_*`, unlike the base entries they mirror, which form
 `BomberGunship_Attack_*`, whose `platoon_templates.json` definition takes no Hornet or
