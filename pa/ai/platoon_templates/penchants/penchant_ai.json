@@ -3,7 +3,7 @@
     "PenchantAI_Land_Attack_XLarge_Transfer": {
       "units": [
         {
-          "unit_types": "(Bot & Mobile) - Fabber - AirDefense - OrbitalDefense - Construction - Artillery - Tactical - Heavy - SelfDestruct - Deconstruction - Titan",
+          "unit_types": "(Bot & Mobile) - Fabber - AirDefense - OrbitalDefense - Construction - Artillery - Tactical - Heavy - SelfDestruct - Deconstruction - Titan - RadarJammer",
           "min_count": 0,
           "max_count": 40,
           "squad": "Fast"
@@ -21,7 +21,7 @@
           "squad": "Fast"
         },
         {
-          "unit_types": "((Tank | Bot | Hover) & Mobile) - Fabber - AirDefense - OrbitalDefense - Construction - Artillery - Tactical - Heavy - Scout - SelfDestruct - Deconstruction - Titan",
+          "unit_types": "((Tank | Bot | Hover) & Mobile) - Fabber - AirDefense - OrbitalDefense - Construction - Artillery - Tactical - Heavy - Scout - SelfDestruct - Deconstruction - Titan - RadarJammer",
           "min_count": 0,
           "max_count": 40,
           "squad": "General"
@@ -57,7 +57,7 @@
           "squad": "Defense"
         },
         {
-          "unit_types": "Land & Mobile & (Scout | Radar) - Titan",
+          "unit_types": "Land & Mobile & (Scout | Radar | RadarJammer) - Titan",
           "min_count": 0,
           "percent": 0.05,
           "squad": "Defense"
@@ -73,7 +73,7 @@
     "PenchantAI_Land_Attack_Max_Transfer": {
       "units": [
         {
-          "unit_types": "(Bot & Mobile) - Fabber - AirDefense - OrbitalDefense - Construction - Artillery - Tactical - Heavy - SelfDestruct - Deconstruction - Titan",
+          "unit_types": "(Bot & Mobile) - Fabber - AirDefense - OrbitalDefense - Construction - Artillery - Tactical - Heavy - SelfDestruct - Deconstruction - Titan - RadarJammer",
           "min_count": 0,
           "max_count": -1,
           "squad": "Fast"
@@ -91,7 +91,7 @@
           "squad": "Fast"
         },
         {
-          "unit_types": "((Tank | Bot | Hover) & Mobile) - Fabber - AirDefense - OrbitalDefense - Construction - Artillery - Tactical - Heavy - Scout - SelfDestruct - Deconstruction - Titan",
+          "unit_types": "((Tank | Bot | Hover) & Mobile) - Fabber - AirDefense - OrbitalDefense - Construction - Artillery - Tactical - Heavy - Scout - SelfDestruct - Deconstruction - Titan - RadarJammer",
           "min_count": 0,
           "max_count": -1,
           "squad": "General"
@@ -127,7 +127,7 @@
           "squad": "Defense"
         },
         {
-          "unit_types": "Land & Mobile & (Scout | Radar) - Titan",
+          "unit_types": "Land & Mobile & (Scout | Radar | RadarJammer) - Titan",
           "min_count": 0,
           "percent": 0.05,
           "squad": "Defense"

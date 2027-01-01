@@ -5,6 +5,8 @@
 - Requires Mod Changelogs, which Community Mods installs with this mod
 - In Simplified Chinese, AIP Rush is now AIP 快攻, so it no longer has the same name as AIP Raider
 - AIP personality names that had no translation, such as AIP Factory and the names that list their factions, now have one in German, Spanish, French, Italian, Japanese, Korean, Dutch, Polish, Russian, Simplified Chinese, and Traditional Chinese
+- AIP personalities no longer count the Nyx and the Exiles Cape, both unarmed radar jammers, as fighters when they send land units to another planet. They go along as escorts
+- AIP Heavy, Infernodier, Sniper, and Tactical also take them along on land attacks as escorts instead of fighters
 
 ## v3.7.2 - 2026-12-24
 
