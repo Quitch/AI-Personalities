@@ -106,11 +106,10 @@ map of personality objects, and already establishes the exact pattern this mod u
 Queller's personalities there are `_.assign(_.clone(paAI.Absurd), personality)`, i.e.
 a sparse diff layered over `Absurd`.
 
-`ui/mods/com.pa.quitch.qaipersonalities/new_game.js` is all of this mod's code except
-`translations.js` (see Localisation). It is injected into the `new_game` scene
-(`modinfo.json`'s `scenes` block) as a plain script - not AMD - guarded by a
-`penchantAILoaded` flag against double-injection, and wrapped in a try/catch that logs
-rather than throwing. It:
+`ui/mods/com.pa.quitch.qaipersonalities/new_game.js` is the whole of this mod's code.
+It is injected into the `new_game` scene (`modinfo.json`'s `scenes` block) as a plain
+script - not AMD - guarded by a `penchantAILoaded` flag against double-injection, and
+wrapped in a try/catch that logs rather than throwing. It:
 
 1. Declares `aipPersonalities`, one sparse object per personality, each merged over a
    clone of `model.aiPersonalities().Absurd`, then assigned back into
@@ -481,11 +480,23 @@ kept out of the key. A translation must use the full key. PA merges every locale
 into one flat bundle, so a key added in a locale collides globally.
 
 The game's own `ui/main/_i18n/locales/<lang>/ai-personalities.json` translates most of the
-names. `translations/<lang>.json` in this mod's `ui/mods/` folder holds only the names it
-lacks and the corrections to it, in the languages that `GW-AI-Overhaul` ships.
-`translations.js` registers the files with the Mod Translations mod; a language missing
-from its list never loads. `zh-CN.json` corrects Rush, because the game gives Raider and
-Rush the same name.
+names. This mod ships its own files in the same folders, in the languages that
+`GW-AI-Overhaul` ships. The game rebuilds its text tables from every file in the folder
+after it mounts the server mods, so the names show from the lobby on, and a player who
+joins gets them from the host. No script and no other mod is needed.
+
+This works for a server mod. A client mod that is loaded from a folder replaces the game's
+whole language folder instead, and the rest of the UI falls back to English.
+
+- `com.pa.quitch.qaipersonalities.json` adds the names the game lacks. Never put a key in
+  it that any of the game's files has: the order the game merges the files in is not
+  defined, so either text can show (on labs 124763 the game's did).
+- `zh-CN/ai-personalities.json` replaces the game's file, which is the only way to change
+  one of its entries. It is the game's file with one change, because the game gives Raider
+  and Rush the same name. Re-copy it when the game's file changes, and delete it once the
+  game tells the two apart.
+
+Rules for an entry:
 
 - **Wording.** Take the game's own translation of the name without its faction list where
   it has one. Otherwise take the word from `GW-AI-Overhaul`'s translation file, or from
@@ -496,11 +507,18 @@ Rush the same name.
 - **A new or renamed personality, or a change to `factionSupport`,** needs its entry in
   every file, unless the game already translates the new name. Check that no other name in
   that language, the game's included, is the same.
-- Remove an entry once the base game has the same text.
+- Remove an entry once the base game has that key.
 
-`test/translations.test.js` fails on a key that is no longer a lobby name, a name with a
-faction list that a file lacks, and a file that is not registered. It does not read the
-game's files, so it cannot see any other missing name or a duplicate of a game name.
+`test/translations.test.js` fails on a key that is no longer a lobby name and on a name
+with a faction list that a file lacks. With `PA_MEDIA` set to the base install's `media`
+folder it also reads the game's files. It then fails on a key the game has, a lobby name
+with no translation, two names with the same text, and a replaced file that no longer
+matches the game's. CI has no game, so run it that way after a game update and before a
+release:
+
+```bash
+PA_MEDIA=<media> npm test
+```
 
 ## Relationship to GW-AI-Overhaul
 
@@ -638,5 +656,7 @@ To release:
    `origin/master` and `develop` as parents, runs Prettier and `node --test` on it in a
    temporary worktree (with this checkout's `node_modules` on `NODE_PATH`, as the tests
    load lodash and knockout), and moves local `master`. It pushes nothing.
+   Set `PA_MEDIA` for it, so that its tests also check the translations against the game
+   (see Localisation).
 3. Run `git push origin master`, then the `gh release create` command it prints (notes
    from the CHANGELOG section, with an Announcements discussion).

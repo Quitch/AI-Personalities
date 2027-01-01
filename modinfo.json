@@ -22,16 +22,10 @@
   ],
   "icon": "https://raw.githubusercontent.com/Quitch/AI-Personalities/develop/images/icon.png",
   "scenes": {
-    "global_mod_list": [
-      "coui://ui/mods/com.pa.quitch.qaipersonalities/translations.js"
-    ],
     "new_game": ["coui://ui/mods/com.pa.quitch.qaipersonalities/new_game.js"]
   },
   "priority": 90,
   "titansOnly": true,
   "github": "https://github.com/Quitch/AI-Personalities",
-  "dependencies": [
-    "com.pa.quitch.modtranslations",
-    "com.pa.quitch.mod-changelogs"
-  ]
+  "dependencies": ["com.pa.quitch.mod-changelogs"]
 }
