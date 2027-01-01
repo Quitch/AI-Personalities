@@ -5,6 +5,7 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
 
+const { readJson } = require("../scripts/lib/ai-data.js");
 const {
   REPO_ROOT,
   createContext,
@@ -13,12 +14,15 @@ const {
   plain,
 } = require("../scripts/lib/scene-loader.js");
 
-const MOD_ID = "com.pa.quitch.qaipersonalities";
-const DIR = path.join(REPO_ROOT, "ui", "mods", MOD_ID, "translations");
+const LOCALES = path.join("ui", "main", "_i18n", "locales");
+const OWN_FILE = "com.pa.quitch.qaipersonalities.json";
+const GAME_FILE = "ai-personalities.json";
+const MEDIA = process.env.PA_MEDIA;
 
-const files = fs.readdirSync(DIR);
-const read = (name) =>
-  JSON.parse(fs.readFileSync(path.join(DIR, name), "utf8"));
+const languages = fs.readdirSync(path.join(REPO_ROOT, LOCALES));
+const shipped = (language, file) =>
+  path.join(REPO_ROOT, LOCALES, language, file);
+const readOwn = (language) => readJson(shipped(language, OWN_FILE));
 
 // The keys loc() looks up, with the faction suffixes that new_game.js adds.
 function lobbyNames() {
@@ -35,58 +39,118 @@ function lobbyNames() {
     .map((personality) => personality.display_name.replace("!LOC:", ""));
 }
 
-function page(translations) {
-  const ctx = createContext({ ModTranslations: translations });
-  return loadScene(ctx, "global_mod_list");
+// The factions listed at the end of a name, or null.
+function factionList(name) {
+  const match = / \(([^()]+)\)$/.exec(name);
+  return match && match[1].split(", ");
 }
 
 describe("the translation files", () => {
   it("translate only names the lobby shows, and keep the AIP prefix", () => {
     const names = lobbyNames();
+    assert.notEqual(languages.length, 0);
 
-    for (const name of files) {
-      for (const [key, entry] of Object.entries(read(name))) {
-        assert.equal(names.includes(key), true, name + " " + key);
-        assert.match(entry.message, /^AIP \S/, name + " " + key);
+    for (const language of languages) {
+      // The base game's German and Dutch names join the prefix with a hyphen.
+      const prefix = /^(de|nl)$/.test(language) ? /^AIP[ -]\S/ : /^AIP \S/;
+
+      for (const [key, entry] of Object.entries(readOwn(language))) {
+        assert.equal(names.includes(key), true, language + " " + key);
+        assert.match(entry.message, prefix, language + " " + key);
       }
     }
   });
 
-  it("give Rush its own name in Simplified Chinese", () => {
-    // What the base game's zh-CN ai-personalities.json calls both Raider and Rush.
-    const raider = "AIP 突袭";
-    const entries = read("zh-CN.json");
+  it("translate every name that lists its factions, and keep the list", () => {
+    const listed = lobbyNames().filter(factionList);
+    assert.notEqual(listed.length, 0);
 
-    assert.equal("AIP Raider" in entries, false);
-    assert.notEqual(entries["AIP Rush"].message, raider);
-  });
-});
-
-describe("the translation registration", () => {
-  it("registers the released identifier with the files the mod ships", () => {
-    const calls = [];
-    page({ register: (...args) => calls.push(plain(args)) });
-
-    assert.deepEqual(calls, [
-      [MOD_ID, { languages: files.map((name) => name.replace(/\.json$/, "")) }],
-    ]);
-  });
-
-  it("does nothing without Mod Translations or its register", () => {
-    for (const translations of [undefined, {}]) {
-      assert.deepEqual(page(translations).console.lines.error, []);
+    for (const language of languages) {
+      const entries = readOwn(language);
+      for (const key of listed) {
+        assert.equal(key in entries, true, language + " " + key);
+        assert.equal(
+          (factionList(entries[key].message) || []).length,
+          factionList(key).length,
+          language + " " + key
+        );
+      }
     }
   });
 
-  it("logs rather than throws when the register throws", () => {
-    const ctx = page({
-      register: () => {
-        throw new Error("bad root");
-      },
-    });
+  it("replace a game file in Simplified Chinese only, to rename Rush", () => {
+    const replaced = languages.filter((language) =>
+      fs.existsSync(shipped(language, GAME_FILE))
+    );
+    assert.deepEqual(replaced, ["zh-CN"]);
 
-    assert.deepEqual(ctx.console.lines.error, [
-      "Penchant AI: translations not registered: bad root",
-    ]);
+    const names = readJson(shipped("zh-CN", GAME_FILE));
+    assert.notEqual(names["AIP Rush"].message, names["AIP Raider"].message);
   });
 });
+
+describe(
+  "the translation files beside the game's",
+  { skip: !MEDIA && "set PA_MEDIA to the game's media folder" },
+  () => {
+    const gameFile = (language, file) =>
+      path.join(MEDIA, LOCALES, language, file);
+
+    // What the game merges for a language, without this mod.
+    function gameEntries(language) {
+      const folder = path.join(MEDIA, LOCALES, language);
+      return Object.assign(
+        {},
+        ...fs
+          .readdirSync(folder)
+          .filter((file) => file.endsWith(".json"))
+          .map((file) => readJson(path.join(folder, file)))
+      );
+    }
+
+    it("add no key the game has, as either text could then show", () => {
+      for (const language of languages) {
+        const game = gameEntries(language);
+        const shared = Object.keys(readOwn(language)).filter(
+          (key) => key in game
+        );
+        assert.deepEqual(shared, [], language);
+      }
+    });
+
+    it("give every lobby name a translation of its own", () => {
+      const names = lobbyNames();
+
+      for (const language of languages) {
+        const entries = Object.assign(
+          gameEntries(language),
+          fs.existsSync(shipped(language, GAME_FILE)) &&
+            readJson(shipped(language, GAME_FILE)),
+          readOwn(language)
+        );
+        assert.deepEqual(
+          names.filter((name) => !entries[name]),
+          [],
+          language
+        );
+        const messages = names.map((name) => entries[name].message);
+        assert.equal(new Set(messages).size, messages.length, language);
+      }
+    });
+
+    it("match the replaced game file in all but Rush", () => {
+      const game = readJson(gameFile("zh-CN", GAME_FILE));
+      const ours = readJson(shipped("zh-CN", GAME_FILE));
+
+      assert.equal(
+        game["AIP Rush"].message,
+        game["AIP Raider"].message,
+        "the game now tells Rush from Raider: delete this mod's copy"
+      );
+      assert.deepEqual(
+        { ...ours, "AIP Rush": null },
+        { ...game, "AIP Rush": null }
+      );
+    });
+  }
+);
