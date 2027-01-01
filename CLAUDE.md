@@ -37,8 +37,8 @@ npm test                # tests only (test/)
 npm run format:write    # apply formatting
 ```
 
-`verify` runs `lint:js` (ES5/Chrome 40 + correctness lint), `format:check`, and
-`test:coverage` (see Testing).
+`verify` runs `lint:js` (ES2026/Chromium 150 + correctness lint), `format:check`,
+and `test:coverage` (see Testing).
 
 The faction tooling under `scripts/` (dev-only, `export-ignore`) needs the faction's
 published server mod unpacked to a folder (`<source>`, holding its `pa/ai/` and
@@ -65,10 +65,8 @@ Both settings are load-bearing - do not drop the file and fall back to Prettier 
 defaults:
 
 - `"trailingComma": "es5"`. The default `"all"` puts trailing commas in _function call
-  arguments_, which is ES2017 syntax **Chrome 40 cannot parse** - Prettier would
-  silently reformat `ui/**/*.js` into a file the game fails to load.
-  `eslint.config.mjs`'s `ecmaVersion: 6` catches it as a parse error, which is the
-  backstop that config's comment refers to, but the Prettier setting is the real fix.
+  arguments_, which PA's old Chrome 40 UI could not parse. Chromium 150 can, but
+  changing the setting would reformat every file.
 - `"endOfLine": "auto"`. `.gitattributes` sets `* text=auto`, so the repo stores LF
   while a Windows checkout has CRLF in the working tree. Under the default `"lf"`,
   `prettier --check .` flags every file in the repo on Windows.
@@ -537,22 +535,14 @@ identical; leave it in place.
 
 ## Conventions
 
-- Shipped game code must be ES5/Chrome 40 compatible. `eslint.config.mjs` enforces this
-  as a **whitelist**, not a denylist: `eslint-plugin-es-x`'s `flat/restrict-to-es5`
-  applies to `ui/**`, then individual rules are switched off for what Chrome 40 really
-  supports. That whitelist is exhaustive rather than as-needed, so it doubles as the
-  answer to "may I use X?" - no entry means no. Each entry carries the Chrome version
-  that shipped the feature, from `@mdn/browser-compat-data`. Four restrictions are
-  restated as explicit errors with reasons: `let`/`const`, block-scoped function
-  declarations, and `String.prototype.startsWith`/`endsWith` (PA's engine polyfills
-  these in one-argument form, so a position argument is silently dropped and returns a
-  _wrong_ answer rather than throwing - use `_.startsWith`/`_.endsWith`). `ecmaVersion` is pinned
-  at 6 as a backstop and cannot be lowered to 5, since `for...of` would then become an
-  unsuppressible parse error that skips every other rule in the file. The config file's
-  own comments explain each decision in full - read them before changing it.
-  `lodash` (`_`) and jQuery are available as globals in shipped code and are the
-  idiomatic tools here.
-- The `eslint-plugin-lodash` `v3` rules apply to shipped code only, because `_` is a PA runtime global the Node tooling does not have. Every non-`prefer-*` rule is on. Of the `prefer-*` rules only `prefer-get`, `prefer-includes`, and `prefer-startswith` are kept, since there the lodash method stands in for a post-ES5 feature Chrome 40 lacks; the other fourteen are off as style preferences over ES5 equivalents. ESLint is held at **9.x**: `eslint-plugin-lodash` calls `context.getSourceCode`, which ESLint 10 removed. `eslint-plugin-es-x` is held at 9.x for the same reason (its 10.x needs ESLint >= 10.6).
+- Shipped game code runs in PA's CEF (Chromium 150), so it may use ES2026 and nothing
+  later. `eslint.config.mjs` enforces this for `ui/**` with `eslint-plugin-es-x`, and
+  `ecmaVersion: 2026` makes newer syntax a parse error.
+  It also bans a top-level `let`, `const` or `class`: every script in a scene shares
+  one global scope, so a name another script also declares is a SyntaxError that
+  stops the script. `lodash` (`_`) and jQuery are available as globals in shipped
+  code.
+- Write new code with native JS, not lodash. Replace an existing lodash call only when you change the code around it, and check the edge cases first: lodash methods accept `null` and `undefined`, and `_.forEach` stops when its callback returns `false`.
 - `pa/**` JSON on `develop` **is** Prettier-formatted (2-space), unlike
   `GW-AI-Overhaul` where the equivalent tree is intentionally minified and
   Prettier-ignored. Keep it that way; do not import GWO's minification convention.
