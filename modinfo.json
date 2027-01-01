@@ -32,6 +32,7 @@
   "github": "https://github.com/Quitch/AI-Personalities",
   "dependencies": [
     "com.pa.quitch.modtranslations",
-    "com.pa.quitch.mod-changelogs"
+    "com.pa.quitch.mod-changelogs",
+    "com.pa.quitch.lobby-ai-selector"
   ]
 }
