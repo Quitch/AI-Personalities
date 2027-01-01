@@ -1,0 +1,20 @@
+{
+  "AIP Artillery (MLA, Legion, Bugs)": {
+    "message": "AIP Artiglieria (MLA, Legion, Bugs)"
+  },
+  "AIP Boomer (MLA, Legion, Bugs)": {
+    "message": "AIP Esploditore (MLA, Legion, Bugs)"
+  },
+  "AIP Factory": {
+    "message": "AIP Fabbrica"
+  },
+  "AIP Minelayer (MLA, Legion)": {
+    "message": "AIP Posamine (MLA, Legion)"
+  },
+  "AIP Platoon": {
+    "message": "AIP Plotone"
+  },
+  "AIP Tactical (MLA, Legion, Bugs)": {
+    "message": "AIP Tattico (MLA, Legion, Bugs)"
+  }
+}

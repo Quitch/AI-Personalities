@@ -9,7 +9,19 @@
 
   try {
     translations.register("com.pa.quitch.qaipersonalities", {
-      languages: ["zh-CN"],
+      languages: [
+        "de",
+        "es-ES",
+        "fr",
+        "it",
+        "ja",
+        "ko",
+        "nl",
+        "pl-PL",
+        "ru",
+        "zh-CN",
+        "zh-TW",
+      ],
     });
   } catch (e) {
     console.error(

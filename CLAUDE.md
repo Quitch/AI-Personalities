@@ -481,11 +481,26 @@ kept out of the key. A translation must use the full key. PA merges every locale
 into one flat bundle, so a key added in a locale collides globally.
 
 The game's own `ui/main/_i18n/locales/<lang>/ai-personalities.json` translates most of the
-names. `translations/<lang>.json` in this mod's `ui/mods/` folder holds only the corrections
-to it, which `translations.js` registers with the Mod Translations mod. Keep the `AIP `
-prefix in each one. Remove an entry once the base game has the same fix. `zh-CN.json`
-renames Rush because the game gives Raider and Rush the same name.
-`test/translations.test.js` fails if a key is no longer a lobby name.
+names. `translations/<lang>.json` in this mod's `ui/mods/` folder holds only the names it
+lacks and the corrections to it, in the languages that `GW-AI-Overhaul` ships.
+`translations.js` registers the files with the Mod Translations mod; a language missing
+from its list never loads. `zh-CN.json` corrects Rush, because the game gives Raider and
+Rush the same name.
+
+- **Wording.** Take the game's own translation of the name without its faction list where
+  it has one. Otherwise take the word from `GW-AI-Overhaul`'s translation file, or from
+  the game's tables if that has none, so that both mods use one word.
+- **Form.** Write the prefix, capitals, and hyphens as `ai-personalities.json` does in that
+  language (`AIP-Artillerie`, `AIP artillería`). Faction names are as in
+  `GW-AI-Overhaul`'s file: only Japanese and Korean change them.
+- **A new or renamed personality, or a change to `factionSupport`,** needs its entry in
+  every file, unless the game already translates the new name. Check that no other name in
+  that language, the game's included, is the same.
+- Remove an entry once the base game has the same text.
+
+`test/translations.test.js` fails on a key that is no longer a lobby name, a name with a
+faction list that a file lacks, and a file that is not registered. It does not read the
+game's files, so it cannot see any other missing name or a duplicate of a game name.
 
 ## Relationship to GW-AI-Overhaul
 

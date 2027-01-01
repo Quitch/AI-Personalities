@@ -1,5 +1,23 @@
 {
+  "AIP Artillery (MLA, Legion, Bugs)": {
+    "message": "AIP 火炮 (MLA, Legion, Bugs)"
+  },
+  "AIP Boomer (MLA, Legion, Bugs)": {
+    "message": "AIP 轰炸 (MLA, Legion, Bugs)"
+  },
+  "AIP Factory": {
+    "message": "AIP 工厂"
+  },
+  "AIP Minelayer (MLA, Legion)": {
+    "message": "AIP 布雷手 (MLA, Legion)"
+  },
+  "AIP Platoon": {
+    "message": "AIP 野战排"
+  },
   "AIP Rush": {
     "message": "AIP 快攻"
+  },
+  "AIP Tactical (MLA, Legion, Bugs)": {
+    "message": "AIP 战术 (MLA, Legion, Bugs)"
   }
 }

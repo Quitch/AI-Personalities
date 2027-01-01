@@ -40,15 +40,48 @@ function page(translations) {
   return loadScene(ctx, "global_mod_list");
 }
 
+// The factions listed at the end of a name, or null.
+function factionList(name) {
+  const match = / \(([^()]+)\)$/.exec(name);
+  return match && match[1].split(", ");
+}
+
 describe("the translation files", () => {
   it("translate only names the lobby shows, and keep the AIP prefix", () => {
     const names = lobbyNames();
 
     for (const name of files) {
+      // The base game's German and Dutch names join the prefix with a hyphen.
+      const prefix = /^(de|nl)\./.test(name) ? /^AIP[ -]\S/ : /^AIP \S/;
+
       for (const [key, entry] of Object.entries(read(name))) {
         assert.equal(names.includes(key), true, name + " " + key);
-        assert.match(entry.message, /^AIP \S/, name + " " + key);
+        assert.match(entry.message, prefix, name + " " + key);
       }
+    }
+  });
+
+  it("translate every name that lists its factions, and keep the list", () => {
+    const listed = lobbyNames().filter(factionList);
+    assert.notEqual(listed.length, 0);
+
+    for (const name of files) {
+      const entries = read(name);
+      for (const key of listed) {
+        assert.equal(key in entries, true, name + " " + key);
+        assert.equal(
+          (factionList(entries[key].message) || []).length,
+          factionList(key).length,
+          name + " " + key
+        );
+      }
+    }
+  });
+
+  it("give no two personalities the same name", () => {
+    for (const name of files) {
+      const messages = Object.values(read(name)).map((entry) => entry.message);
+      assert.equal(new Set(messages).size, messages.length, name);
     }
   });
 

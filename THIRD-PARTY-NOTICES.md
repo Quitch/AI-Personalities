@@ -60,6 +60,8 @@ Penchant files:
 - `pa/ai/platoon_templates/penchants/no_percentage.json`
 - `pa/ai/platoon_templates/penchants/penchant_ai.json`
 
+Translations. The files in `ui/mods/com.pa.quitch.qaipersonalities/translations/` hold this mod's own text, except where the base game already translates a personality's name without its faction list, or a word in it. There the entry repeats the base game's translation.
+
 Test files, which are not in the release ZIP. `test/new_game.test.js` holds a copy of the base game's `Absurd` personality (`ui/main/game/new_game/js/ai.js:244-281`) and a cut-down copy of its personality table (`ai.js:599-607`).
 
 ## Legion Expansion

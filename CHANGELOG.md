@@ -5,6 +5,7 @@
 - Requires Mod Changelogs, which Community Mods installs with this mod
 - In Simplified Chinese, AIP Rush is now AIP 快攻, so it no longer has the same name as AIP Raider
 - Requires Mod Translations, which Community Mods installs with this mod
+- Every AIP personality name is translated into German, Spanish, French, Italian, Japanese, Korean, Dutch, Polish, Russian, Simplified Chinese, and Traditional Chinese, including the names that list their factions
 
 ## v3.7.2 - 2026-12-24
 
