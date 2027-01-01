@@ -1,0 +1,44 @@
+{
+  "AIP All-terrain": {
+    "message": "AIP 全地形"
+  },
+  "AIP Artillery (MLA, Legion, Bugs)": {
+    "message": "AIP 火砲 (MLA, Legion, Bugs)"
+  },
+  "AIP Assault": {
+    "message": "AIP 突擊"
+  },
+  "AIP Boomer (MLA, Legion, Bugs)": {
+    "message": "AIP 自爆者 (MLA, Legion, Bugs)"
+  },
+  "AIP Factory": {
+    "message": "AIP 工廠"
+  },
+  "AIP Fortress": {
+    "message": "AIP 堡壘"
+  },
+  "AIP Heavy": {
+    "message": "AIP 重型"
+  },
+  "AIP Infernodier": {
+    "message": "AIP 煉獄擲彈兵"
+  },
+  "AIP Minelayer (MLA, Legion)": {
+    "message": "AIP 佈雷 (MLA, Legion)"
+  },
+  "AIP Nuker": {
+    "message": "AIP 核武"
+  },
+  "AIP Platoon": {
+    "message": "AIP 排"
+  },
+  "AIP Raider": {
+    "message": "AIP 突襲"
+  },
+  "AIP Sniper": {
+    "message": "AIP 狙擊"
+  },
+  "AIP Tactical (MLA, Legion, Bugs)": {
+    "message": "AIP 戰術 (MLA, Legion, Bugs)"
+  }
+}

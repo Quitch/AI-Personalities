@@ -1,0 +1,44 @@
+{
+  "AIP All-terrain": {
+    "message": "AIP todoterreno"
+  },
+  "AIP Artillery (MLA, Legion, Bugs)": {
+    "message": "AIP artillería (MLA, Legion, Bugs)"
+  },
+  "AIP Assault": {
+    "message": "AIP asalto"
+  },
+  "AIP Boomer (MLA, Legion, Bugs)": {
+    "message": "AIP Boomer (MLA, Legion, Bugs)"
+  },
+  "AIP Factory": {
+    "message": "AIP fábrica"
+  },
+  "AIP Fortress": {
+    "message": "AIP fortaleza"
+  },
+  "AIP Heavy": {
+    "message": "AIP pesado"
+  },
+  "AIP Infernodier": {
+    "message": "AIP Infernodier"
+  },
+  "AIP Minelayer (MLA, Legion)": {
+    "message": "AIP minador (MLA, Legion)"
+  },
+  "AIP Nuker": {
+    "message": "AIP nuclear"
+  },
+  "AIP Platoon": {
+    "message": "AIP pelotón"
+  },
+  "AIP Raider": {
+    "message": "AIP incursor"
+  },
+  "AIP Sniper": {
+    "message": "AIP francotirador"
+  },
+  "AIP Tactical (MLA, Legion, Bugs)": {
+    "message": "AIP táctico (MLA, Legion, Bugs)"
+  }
+}

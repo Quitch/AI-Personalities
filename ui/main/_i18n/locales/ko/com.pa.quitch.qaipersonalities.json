@@ -1,0 +1,20 @@
+{
+  "AIP Artillery (MLA, Legion, Bugs)": {
+    "message": "AIP 포병 (MLA, 군단, 벅스)"
+  },
+  "AIP Boomer (MLA, Legion, Bugs)": {
+    "message": "AIP 부머 (MLA, 군단, 벅스)"
+  },
+  "AIP Factory": {
+    "message": "AIP 공장"
+  },
+  "AIP Minelayer (MLA, Legion)": {
+    "message": "AIP 지뢰형 (MLA, 군단)"
+  },
+  "AIP Platoon": {
+    "message": "AIP 소대형"
+  },
+  "AIP Tactical (MLA, Legion, Bugs)": {
+    "message": "AIP 전술형 (MLA, 군단, 벅스)"
+  }
+}
