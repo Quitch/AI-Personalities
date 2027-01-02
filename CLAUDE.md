@@ -253,7 +253,9 @@ counterpart and must be carried over by hand: "Frigate - AA" and "MissleShip - A
 `platoon_land_builds.json` and their `penchants/` copies carry
 `"target_layers": ["WL_AnySurface"]`, the PA dev team's change #1952 (#77), and "Land
 Attack Titan" carries none (#83). Base's own data has the same lists from labs build
-124750; on a re-sync against an older base, keep them. The three
+124750 on. The mod's two stock "Land Transfer To Planet" entries carry the
+`OtherPlanetCanReceiveLandUnitAssistance` test, which base has from labs build 124761 (PA
+issue #2401). On a re-sync against an older base, keep the lists and the test. The three
 `penchants/penchant_ai.json` files are base copies too (base entry or template plus the
 Penchant change), so re-sync them from the same base entries. Most other `penchants/`
 entries are also copies of a base entry with
@@ -299,9 +301,9 @@ dev team's reading, a teleport platoon drops a unit that cannot teleport, and th
 never returns to the pool (#63). The `CanAttackWithPoolUnits*` tests in the `penchants/`
 platoon builds carry no `unit_type_string0`, unlike the base entries they mirror: the
 engine takes the pool units from the template and does not read that key (#63). The four
-Penchant-owned transfer builds also test `OtherPlanetCanReceiveLandUnitAssistance`, which
-the stock entries lack (PA issue #2401), so they wait until a planet that asks for land
-units has a teleporter (#106). Fortress
+Penchant-owned transfer builds also test `OtherPlanetCanReceiveLandUnitAssistance`, as the
+stock entries do, so they wait until a planet that asks for land units has a teleporter
+(#106). Fortress
 has no wall build: `Fortress - Wall` had priority 0, which the engine never selects, and
 was deleted (#63).
 `modinfo.json`'s `build` field records the PA build the mod was last verified against.
@@ -619,8 +621,9 @@ identical; leave it in place.
   report, even when a Penchant personality also runs that entry and the defect blunts a
   Penchant fix. Do not ship a changed stock entry for it: the stock entries in shadowed
   files stay as the base game has them, apart from the base game's own later changes
-  that the re-sync steps above carry over (the `target_layers` lists, #77). Fix only the
-  files and entries this mod owns. Ruled 2026-12-03 in PR #65.
+  that the re-sync steps above carry over (the `target_layers` lists, #77, and the land
+  transfers' teleporter test). Fix only the files and entries this mod owns. Ruled
+  2026-12-03 in PR #65.
 - **Penchant personalities fill most of the stock `Random` pool, and that is intended.**
   The bug to look for is a `Random` or `aipRandom` slot that gets a personality without
   support for the slot's faction (see "`factionSupport` and `aipRandom`").
